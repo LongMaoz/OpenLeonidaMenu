@@ -1,0 +1,45 @@
+# Builds the payload on GitHub runners (no local toolchain needed) and uploads the ELF as an artifact.
+name: zh-build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [leonida-menu]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm python3 unzip
+          clang++ --version | head -1
+          ld.lld --version
+          llvm-nm --version | head -1
+
+      - name: Install PS5 payload SDK
+        run: |
+          curl -fsSL -o /tmp/sdk.zip https://github.com/ps5-payload-dev/sdk/releases/download/v0.50/ps5-payload-sdk.zip
+          sudo unzip -q -o /tmp/sdk.zip -d /opt
+          ls /opt/ps5-payload-sdk
+
+      - name: Build payload
+        env:
+          PS5_PAYLOAD_SDK: /opt/ps5-payload-sdk
+        run: make release
+
+      - name: Show result
+        run: ls -l build/release/ && sha256sum build/release/*.elf
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openleonidamenu-zh-elf
+          path: build/release/*.elf
+          if-no-files-found: error

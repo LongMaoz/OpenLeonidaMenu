@@ -64,24 +64,24 @@ using namespace ol;
 namespace {
 
 constexpr Item items[] = {
-    Submenu("Quick access", quickAccessPage).icon(icons::star),
-    Submenu("Self Menu", selfPage).icon(icons::heart),
-    Submenu("Stats Menu", statsPage).icon(icons::weights),
-    Submenu("Wanted Level Menu", wantedPage).icon(icons::star),
-    Submenu("Vehicle Menu", vehiclePage).icon(icons::car),
-    Submenu("Teleport Menu", teleportPage).icon(icons::pin),
-    Submenu("Weapon Menu", weaponPage).icon(icons::gun),
-    Submenu("World Menu", worldPage).icon(icons::umbrella),
-    Submenu("Object Spooner Menu", spoonerPage).icon(icons::backpack),
-    Submenu("Bodyguard Menu", bodyguardPage).icon(icons::people),
-    Submenu("Animations Menu", animationsPage).icon(icons::people),
-    Submenu("Particles Menu", particlesPage).icon(icons::umbrella),
-    Submenu("Misc Menu", miscPage).icon(icons::chest),
-    Submenu("Settings Menu", settingsPage).icon(icons::toolbox),
-    Submenu("About", aboutPage).icon(icons::starWrench),
+    Submenu("快捷入口", quickAccessPage).icon(icons::star),
+    Submenu("人物菜单", selfPage).icon(icons::heart),
+    Submenu("统计菜单", statsPage).icon(icons::weights),
+    Submenu("通缉菜单", wantedPage).icon(icons::star),
+    Submenu("载具菜单", vehiclePage).icon(icons::car),
+    Submenu("传送菜单", teleportPage).icon(icons::pin),
+    Submenu("武器菜单", weaponPage).icon(icons::gun),
+    Submenu("世界菜单", worldPage).icon(icons::umbrella),
+    Submenu("造物菜单", spoonerPage).icon(icons::backpack),
+    Submenu("保镖菜单", bodyguardPage).icon(icons::people),
+    Submenu("动作菜单", animationsPage).icon(icons::people),
+    Submenu("粒子菜单", particlesPage).icon(icons::umbrella),
+    Submenu("杂项菜单", miscPage).icon(icons::chest),
+    Submenu("设置菜单", settingsPage).icon(icons::toolbox),
+    Submenu("关于", aboutPage).icon(icons::starWrench),
 };
 
-constexpr Page mainPage = {.title = "Main Menu", .items = items};
+constexpr Page mainPage = {.title = "主菜单", .items = items};
 
 /* clang-format off */
 const Feature *const features[] = {
