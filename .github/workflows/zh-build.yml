@@ -16,10 +16,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install toolchain
+      - name: Install toolchain (LLVM 18.1.8, same as the official release build)
         run: |
+          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg
+          echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] https://apt.llvm.org/noble/ llvm-toolchain-noble-18 main" | sudo tee /etc/apt/sources.list.d/llvm18.list
           sudo apt-get update
-          sudo apt-get install -y clang lld llvm python3 unzip
+          sudo apt-get install -y clang-18 lld-18 llvm-18 python3 unzip
+          for t in clang clang++ ld.lld llvm-objcopy llvm-nm; do
+            src=$(ls /usr/bin/$t-18 2>/dev/null || true)
+            if [ -n "$src" ]; then sudo ln -sf "$src" /usr/local/bin/$t; fi
+          done
           clang++ --version | head -1
           ld.lld --version
           llvm-nm --version | head -1
