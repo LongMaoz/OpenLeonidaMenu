@@ -1,4 +1,5 @@
-# Builds the payload on GitHub runners (no local toolchain needed) and uploads the ELF as an artifact.
+# Builds the payload on a macOS runner with the same Homebrew LLVM 18.1.8 toolchain as the
+# official release (clang/LLD 18.1.8), and uploads the ELF as an artifact.
 name: zh-build
 
 on:
@@ -11,24 +12,20 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    runs-on: macos-14
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install toolchain (LLVM 18.1.8, same as the official release build)
+      - name: Install toolchain (Homebrew LLVM 18.1.8, same as the official release build)
         run: |
-          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg
-          echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] https://apt.llvm.org/noble/ llvm-toolchain-noble-18 main" | sudo tee /etc/apt/sources.list.d/llvm18.list
-          sudo apt-get update
-          sudo apt-get install -y clang-18 lld-18 llvm-18 python3 unzip
-          for t in clang clang++ ld.lld llvm-objcopy llvm-nm; do
-            src=$(ls /usr/bin/$t-18 2>/dev/null || true)
-            if [ -n "$src" ]; then sudo ln -sf "$src" /usr/local/bin/$t; fi
-          done
-          clang++ --version | head -1
-          ld.lld --version
-          llvm-nm --version | head -1
+          brew install llvm@18 lld@18
+          LLVM_BIN="$(brew --prefix llvm@18)/bin"
+          echo "LLVM_BIN=$LLVM_BIN" >> "$GITHUB_ENV"
+          echo "$LLVM_BIN" >> "$GITHUB_PATH"
+          "$LLVM_BIN/clang++" --version | head -1
+          "$LLVM_BIN/ld.lld" --version
+          "$LLVM_BIN/llvm-nm" --version | head -1
 
       - name: Install PS5 payload SDK
         run: |
@@ -39,10 +36,10 @@ jobs:
       - name: Build payload
         env:
           PS5_PAYLOAD_SDK: /opt/ps5-payload-sdk
-        run: make release
-
-      - name: Show result
-        run: ls -l build/release/ && sha256sum build/release/*.elf
+        run: |
+          make release
+          ls -l build/release/
+          shasum -a 256 build/release/*.elf
 
       - uses: actions/upload-artifact@v4
         with:
