@@ -161,7 +161,7 @@ void wearTone() {
         ownTones[character] = dresser.pieceIn(skinSlot).id;
     }
     if (character == noCharacter || ownTones[character] == 0 || !piece) {
-        showProblem("The skin tone cannot be changed now.");
+        showProblem("现在无法更改肤色。");
         return;
     }
     dresser.putOn(piece);
@@ -188,9 +188,9 @@ struct Preset {
 
 // NOLINTBEGIN(modernize-use-designated-initializers): a table in the order of Preset and FacePart
 constexpr Preset presets[] = {
-    {"Big head", {{100, 0, 0, 0, 0}}},        {"Tiny head", {{-100, 0, 0, 0, 0}}},
-    {"Elephant", {{50, 100, 100, 100, 100}}}, {"Mouse", {{-60, 100, 100, 100, 100}}},
-    {"Pinned ears", {{0, 0, 0, -100, -100}}}, {"Lopsided", {{20, 100, 0, 100, -100}}},
+    {"大头", {{100, 0, 0, 0, 0}}},        {"小头", {{-100, 0, 0, 0, 0}}},
+    {"大象", {{50, 100, 100, 100, 100}}}, {"老鼠", {{-60, 100, 100, 100, 100}}},
+    {"固定耳朵", {{0, 0, 0, -100, -100}}}, {"片面", {{20, 100, 0, 100, -100}}},
 };
 // NOLINTEND(modernize-use-designated-initializers)
 
@@ -218,12 +218,12 @@ constexpr Item items[] = {
         .needs(needs<shapeNeeds>)
         .about("头部和耳朵恢复正常；皮肤留下来"),
     Section("头部"),
-    slider("Head size", FacePart::HeadSize, bothWays),
+    slider("头部尺寸", FacePart::HeadSize, bothWays),
     Section("耳朵"),
-    slider("Left ear size", FacePart::LeftEarSize, onlyMore),
-    slider("Right ear size", FacePart::RightEarSize, onlyMore),
-    slider("Left ear sticks out", FacePart::LeftEarAngle, bothWays),
-    slider("Right ear sticks out", FacePart::RightEarAngle, bothWays),
+    slider("左耳尺寸", FacePart::LeftEarSize, onlyMore),
+    slider("右耳大小", FacePart::RightEarSize, onlyMore),
+    slider("左耳伸出来", FacePart::LeftEarAngle, bothWays),
+    slider("右耳伸出来", FacePart::RightEarAngle, bothWays),
     Section("皮肤"),
     Number("肤色", tone, toneRange).onChange(wearTone).needs(needs<Clothes::needs>).about("从亮到暗"),
     Action("使用我的肤色", wearOwnTone)

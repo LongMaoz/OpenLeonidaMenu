@@ -111,7 +111,7 @@ class ViewChanger {
         yaw_ = headingOf(forward.x, forward.y);
         if (!camera_.create()) {
             endViews();
-            showProblem("The game has no camera for this right now.");
+            showProblem("该游戏目前没有为此目的的相机。");
             return;
         }
         shown_ = wanted;
@@ -346,7 +346,7 @@ constexpr Item cameraItems[] = {
         .needs(needs<cameraNeeds, menu::natives::cameraSetRotation, menu::natives::cameraAttach,
                      menu::addresses::gameCamera, menu::values::gameCameraView>)
         .about("从正上方看着你；右摇杆可以改变视角"),
-    Number("俯视高度", height, heightRange, " m")
+    Number("俯视高度", height, heightRange, " 米")
         .partOf(topDown)
         .onChange([] { views.changeHeight(); })
         .about("视角离你有多高"),
@@ -355,7 +355,7 @@ constexpr Item cameraItems[] = {
         .onChange(chooseView)
         .needs(needs<cameraNeeds, menu::natives::cameraLookAt>)
         .about("视角绕着你转一圈"),
-    Number("环绕距离", distance, distanceRange, " m").partOf(orbit).about("视角离你有多远"),
+    Number("环绕距离", distance, distanceRange, " 米").partOf(orbit).about("视角离你有多远"),
     Number("环绕速度", turnSpeed, speedRange)
         .partOf(orbit)
         .about("一秒钟转了多少度；反方向转数小于 0"),

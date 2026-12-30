@@ -81,7 +81,7 @@ class WeaponGiver {
         }
         if (inventory().hasWeapon(expected_)) {
             if (isForGround_) {
-                showProblem("You carry this one already. Drop it first.");
+                showProblem("你已经带着这个了。先放下吧");
                 finish();
             } else {
                 replaceOwn();
@@ -116,7 +116,7 @@ class WeaponGiver {
             showHelp("已放在地上。");
             finish();
         } else if (waited > waitFrames) {
-            showProblem("You cannot drop it here, so you keep it.");
+            showProblem("你不能把它扔在这里，所以你保留它。");
             finish();
         } else if (waited > 0 && waited % retryFrames == 0 && inventory().currentWeapon() == expected_) {
             menu::natives::pedDropWeapon.call(player, true, 0, 0, 0);
@@ -132,7 +132,7 @@ class WeaponGiver {
     }
 
     void fail() {
-        showProblem("The game did not accept this weapon.");
+        showProblem("游戏不接受这种武器。");
         finish();
     }
 
@@ -205,7 +205,7 @@ void give(const CatalogEntry &entry) {
     if (!asPickup) {
         giver.start({&weapon, 1});
     } else if (Player::current().vehicle()) {
-        showProblem("Get out of the vehicle first.");
+        showProblem("先下车。");
     } else {
         giver.startDropping(weapon);
     }

@@ -157,7 +157,7 @@ bool findMarkAgain(MarkedVehicle &chosen) {
 void use(const Item &row) {
     MarkedVehicle chosen = row.context<MarkedVehicle>();
     if (!findMarkAgain(chosen)) {
-        showProblem("It has moved. Pick it again.");
+        showProblem("它已经移动了。再选一下吧");
     } else if (chosen.way == GoTo) {
         constexpr Vec3 beside = {.x = 3.0F};
         teleportToMark(chosen.mark.position + beside);
@@ -169,7 +169,7 @@ void use(const Item &row) {
 void writeLabel(MarkedVehicle &marked) {
     TextWriter label(marked.label);
     if (const char *const name = nameOf(marked.vehicle)) {
-        label.append(name, marked.vehicle.user == lucia ? " (Lucia)" : " (Jason)");
+        label.append(name, marked.vehicle.user == lucia ? "（露西娅）" : "（杰森）");
     } else if (const Vehicle vehicle = vehicleOf(marked)) {
         writeEntityName(label, vehicle);
     } else {
@@ -177,7 +177,7 @@ void writeLabel(MarkedVehicle &marked) {
         label.append(kind ? kind : "Vehicle");
     }
     const float distance = Player::current().position().distance(marked.mark.position);
-    label.append(", ", static_cast<int32_t>(distance), " m");
+    label.append(", ", static_cast<int32_t>(distance), " 米");
 }
 
 /* The rows are made anew now and then, which must not change what Cross does. */

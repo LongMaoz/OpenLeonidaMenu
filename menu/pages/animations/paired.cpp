@@ -79,14 +79,14 @@ void start() {
     constexpr float blendSeconds = 0.25F;
     const List<const Person> people = animated::readyPair();
     if (people.size() != 2) {
-        showProblem("Stand near somebody who is on foot too.");
+        showProblem("站在也步行的人附近。");
         return;
     }
     const Person &player = people[0];
     const Person &partner = people[1];
     const Vec3 ahead = player.forward().horizontal() * (static_cast<float>(distance) / 100.0F);
     if (!player.canMoveBy(ahead)) {
-        showProblem("There is no room in front of you.");
+        showProblem("你面前没有空间。");
         return;
     }
     natives::entitySetPosition.call(partner, player.position() + ahead, headingOf(-ahead.x, -ahead.y), 0, 0, 0, 0);
@@ -120,28 +120,28 @@ constexpr Setting settings[] = {
 constexpr Item items[] = {
     Action("停止动作", stop).needs(needs<natives::pedStopTasks>).about("你们又恢复正常行动了"),
     Choice("谁先开始", begins, beginner::names).about("开始的人对另一个人这样做"),
-    Number("距离", distance, distanceRange, " cm").about("一开始你们站的距离有多远"),
+    Number("距离", distance, distanceRange, " 厘米").about("一开始你们站的距离有多远"),
     Section("挑逗"),
-    animation("Flip the hat", hatFlip),
-    animation("Slap that misses", dodgedSlap),
-    animation("Push the head", headPush),
-    animation("Trip up", trip),
+    animation("翻转帽子", hatFlip),
+    animation("错过的一巴掌", dodgedSlap),
+    animation("推头", headPush),
+    animation("绊倒", trip),
     Section("推搡"),
-    animation("Light shove", lightShove),
-    animation("Shove", shove),
-    animation("Hard shove", hardShove),
-    animation("Shove back", shoveBack),
-    animation("Shove back harder", shoveBackHarder),
-    animation("Shove to the ground", shoveDown),
+    animation("轻推", lightShove),
+    animation("推", shove),
+    animation("猛推", hardShove),
+    animation("向后推", shoveBack),
+    animation("更用力地向后推", shoveBackHarder),
+    animation("推到地上", shoveDown),
     Section("打斗"),
-    animation("Countered grab", counteredGrab),
-    animation("Break free", breakFree),
-    animation("Counter a high punch", counterHigh),
-    animation("Counter a low punch", counterLow),
-    animation("Sucker punch", suckerPunch),
-    animation("Takedown", takedown),
-    animation("Knockout punch", knockoutPunch),
-    animation("Knockout uppercut", knockoutUppercut),
+    animation("反抢", counteredGrab),
+    animation("挣脱束缚", breakFree),
+    animation("反击高拳", counterHigh),
+    animation("反击低拳", counterLow),
+    animation("垂死挣扎", suckerPunch),
+    animation("记录下来", takedown),
+    animation("淘汰拳", knockoutPunch),
+    animation("击倒上勾拳", knockoutUppercut),
 };
 
 } // namespace

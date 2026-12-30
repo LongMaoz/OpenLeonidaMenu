@@ -45,98 +45,98 @@ struct StoryPiece {
 
 // NOLINTBEGIN(modernize-use-designated-initializers): tables in the order of Slot
 constexpr Slot hair[] = {
-    {"Hair styles", ClothesSlot::Hair},
-    {"Hair colour", ClothesSlot::HairColour, Emptied::Never},
-    {"Beard colour", ClothesSlot::BeardColour, Emptied::Never},
-    {"Moustache colour", ClothesSlot::MoustacheColour, Emptied::Never},
-    {"Chin colour", ClothesSlot::ChinColour, Emptied::Never},
-    {"Chops colour", ClothesSlot::ChopsColour, Emptied::Never},
-    {"Stubble colour", ClothesSlot::StubbleColour, Emptied::Never},
-    {"Chest hair", ClothesSlot::ChestHair, Emptied::Never, MadeFor::Men},
+    {"发型", ClothesSlot::Hair},
+    {"头发颜色", ClothesSlot::HairColour, Emptied::Never},
+    {"胡须颜色", ClothesSlot::BeardColour, Emptied::Never},
+    {"胡须颜色", ClothesSlot::MoustacheColour, Emptied::Never},
+    {"下巴颜色", ClothesSlot::ChinColour, Emptied::Never},
+    {"排骨颜色", ClothesSlot::ChopsColour, Emptied::Never},
+    {"茬色", ClothesSlot::StubbleColour, Emptied::Never},
+    {"胸毛", ClothesSlot::ChestHair, Emptied::Never, MadeFor::Men},
 };
 
 constexpr Slot face[] = {
-    {"Fingernails", ClothesSlot::Fingernails},
-    {"Toenails", ClothesSlot::Toenails},
+    {"指甲", ClothesSlot::Fingernails},
+    {"脚趾甲", ClothesSlot::Toenails},
 };
 
 constexpr Slot tops[] = {
-    {"T-shirts", ClothesSlot::TShirts, Emptied::ByMen},
-    {"Tank tops", ClothesSlot::TankTops, Emptied::ByMen},
-    {"Crop tops", ClothesSlot::CropTops, Emptied::Never, MadeFor::Women},
-    {"Corsets", ClothesSlot::Corsets, Emptied::Never, MadeFor::Women},
-    {"Base layers", ClothesSlot::BaseTops},
-    {"Shirts", ClothesSlot::Shirts, Emptied::ByMen},
-    {"Sweatshirts", ClothesSlot::Sweatshirts, Emptied::ByMen},
-    {"Hoodies", ClothesSlot::Hoodies, Emptied::ByMen},
-    {"Jackets", ClothesSlot::Jackets},
-    {"Gilets", ClothesSlot::Gilets, Emptied::Always, MadeFor::Men},
-    {"Body armour", ClothesSlot::BodyArmour},
+    {"T恤", ClothesSlot::TShirts, Emptied::ByMen},
+    {"背心", ClothesSlot::TankTops, Emptied::ByMen},
+    {"短款上衣", ClothesSlot::CropTops, Emptied::Never, MadeFor::Women},
+    {"紧身胸衣", ClothesSlot::Corsets, Emptied::Never, MadeFor::Women},
+    {"底层", ClothesSlot::BaseTops},
+    {"衬衫", ClothesSlot::Shirts, Emptied::ByMen},
+    {"运动衫", ClothesSlot::Sweatshirts, Emptied::ByMen},
+    {"连帽衫", ClothesSlot::Hoodies, Emptied::ByMen},
+    {"夹克", ClothesSlot::Jackets},
+    {"马甲", ClothesSlot::Gilets, Emptied::Always, MadeFor::Men},
+    {"防弹衣", ClothesSlot::BodyArmour},
 };
 
 constexpr Slot bottoms[] = {
-    {"Trousers", ClothesSlot::Trousers, Emptied::Never},
-    {"Shorts", ClothesSlot::Shorts, Emptied::Never},
-    {"Skirts", ClothesSlot::Skirts, Emptied::Never, MadeFor::Women},
-    {"Leggings", ClothesSlot::BaseBottoms, Emptied::Never},
-    {"Dresses", ClothesSlot::Dresses, Emptied::Never, MadeFor::Women},
-    {"Overalls", ClothesSlot::Overalls, Emptied::Never},
-    {"Swimsuits", ClothesSlot::Swimsuits, Emptied::Never, MadeFor::Women},
-    {"Costumes", ClothesSlot::Costumes, Emptied::Never, MadeFor::Women},
+    {"裤子", ClothesSlot::Trousers, Emptied::Never},
+    {"短裤", ClothesSlot::Shorts, Emptied::Never},
+    {"裙子", ClothesSlot::Skirts, Emptied::Never, MadeFor::Women},
+    {"绑腿", ClothesSlot::BaseBottoms, Emptied::Never},
+    {"连衣裙", ClothesSlot::Dresses, Emptied::Never, MadeFor::Women},
+    {"工作服", ClothesSlot::Overalls, Emptied::Never},
+    {"泳衣", ClothesSlot::Swimsuits, Emptied::Never, MadeFor::Women},
+    {"服装", ClothesSlot::Costumes, Emptied::Never, MadeFor::Women},
 };
 
 constexpr Slot feet[] = {
-    {"Shoes", ClothesSlot::Shoes},
-    {"Boots", ClothesSlot::Boots},
-    {"Socks", ClothesSlot::Socks},
+    {"鞋", ClothesSlot::Shoes},
+    {"靴子", ClothesSlot::Boots},
+    {"袜子", ClothesSlot::Socks},
 };
 
 constexpr Slot headwear[] = {
-    {"Hats", ClothesSlot::Hats},
-    {"Helmets", ClothesSlot::Helmets},
-    {"Masks", ClothesSlot::Masks},
-    {"Bandanas & balaclavas", ClothesSlot::FaceCloths},
-    {"Headbands", ClothesSlot::Headbands},
-    {"Headphones", ClothesSlot::Headphones},
-    {"Goggles", ClothesSlot::Goggles, Emptied::Always, MadeFor::Men},
-    {"Sunglasses", ClothesSlot::Sunglasses},
-    {"Glasses", ClothesSlot::Glasses},
+    {"帽子", ClothesSlot::Hats},
+    {"头盔", ClothesSlot::Helmets},
+    {"面具", ClothesSlot::Masks},
+    {"头巾和巴拉克拉法帽", ClothesSlot::FaceCloths},
+    {"头带", ClothesSlot::Headbands},
+    {"耳机", ClothesSlot::Headphones},
+    {"风镜", ClothesSlot::Goggles, Emptied::Always, MadeFor::Men},
+    {"太阳镜", ClothesSlot::Sunglasses},
+    {"眼镜", ClothesSlot::Glasses},
 };
 
 constexpr Slot accessories[] = {
-    {"Watches", ClothesSlot::Watches},
-    {"Bracelets", ClothesSlot::Bracelets},
-    {"Left bracelets", ClothesSlot::LeftBracelets},
-    {"Rings", ClothesSlot::Rings},
-    {"Gloves", ClothesSlot::Gloves},
-    {"Necklaces", ClothesSlot::Necklaces},
-    {"Earrings", ClothesSlot::Earrings, Emptied::Always, MadeFor::Women},
-    {"Piercings: earlobes", ClothesSlot::LobePiercings},
-    {"Piercings: left ear", ClothesSlot::LeftEarPiercings},
-    {"Piercings: right ear", ClothesSlot::RightEarPiercings},
-    {"Piercings: nose", ClothesSlot::NosePiercings},
-    {"Piercings: lip", ClothesSlot::LipPiercings},
-    {"Piercings: left brow", ClothesSlot::LeftBrowPiercings},
-    {"Piercings: right brow", ClothesSlot::RightBrowPiercings},
-    {"Grillz", ClothesSlot::Grillz},
+    {"手表", ClothesSlot::Watches},
+    {"手链", ClothesSlot::Bracelets},
+    {"左手镯", ClothesSlot::LeftBracelets},
+    {"戒指", ClothesSlot::Rings},
+    {"手套", ClothesSlot::Gloves},
+    {"项链", ClothesSlot::Necklaces},
+    {"耳环", ClothesSlot::Earrings, Emptied::Always, MadeFor::Women},
+    {"穿孔：耳垂", ClothesSlot::LobePiercings},
+    {"穿孔：左耳", ClothesSlot::LeftEarPiercings},
+    {"穿孔：右耳", ClothesSlot::RightEarPiercings},
+    {"穿孔：鼻子", ClothesSlot::NosePiercings},
+    {"穿孔：唇部", ClothesSlot::LipPiercings},
+    {"穿孔：左眉", ClothesSlot::LeftBrowPiercings},
+    {"穿孔：右眉", ClothesSlot::RightBrowPiercings},
+    {"格里兹", ClothesSlot::Grillz},
 };
 
 /* The ties for the bodies of men are in lent_ties.hpp. */
 constexpr StoryPiece fromStory[] = {
-    {"Red scarf", 0xebdc77de, MadeFor::Women, "From an outfit of the story"},
+    {"红领巾", 0xebdc77de, MadeFor::Women, "从故事的服装来看"},
 };
 
 constexpr NumberedSlot beards[] = {
-    {"Beard", ClothesSlot::Beard},          {"Moustache", ClothesSlot::Moustache},
-    {"Chin beard", ClothesSlot::ChinBeard}, {"Chops", ClothesSlot::Chops},
-    {"Stubble", ClothesSlot::Stubble},      {"Eyebrows", ClothesSlot::Brows, Emptied::Never},
+    {"胡须", ClothesSlot::Beard},          {"胡子", ClothesSlot::Moustache},
+    {"下巴胡子", ClothesSlot::ChinBeard}, {"排骨", ClothesSlot::Chops},
+    {"胡茬", ClothesSlot::Stubble},      {"眉毛", ClothesSlot::Brows, Emptied::Never},
 };
 
 constexpr NumberedSlot makeup[] = {
-    {"Eyes", ClothesSlot::Eyes, Emptied::Never}, {"Lashes", ClothesSlot::Lashes, Emptied::Never},
-    {"Full make-up", ClothesSlot::FullMakeup},   {"Blush", ClothesSlot::Blush},
-    {"Eyeliner", ClothesSlot::Eyeliner},         {"Eyeshadow", ClothesSlot::Eyeshadow},
-    {"Lipstick", ClothesSlot::Lipstick},         {"Eyebrow make-up", ClothesSlot::BrowMakeup},
+    {"眼睛", ClothesSlot::Eyes, Emptied::Never}, {"睫毛", ClothesSlot::Lashes, Emptied::Never},
+    {"完整妆容", ClothesSlot::FullMakeup},   {"脸红", ClothesSlot::Blush},
+    {"眼线笔", ClothesSlot::Eyeliner},         {"眼影", ClothesSlot::Eyeshadow},
+    {"口红", ClothesSlot::Lipstick},         {"眉妆", ClothesSlot::BrowMakeup},
 };
 
 struct Area {
@@ -145,10 +145,10 @@ struct Area {
 };
 
 constexpr Area areas[] = {
-    {"Head", TattooArea::Head},          {"Neck", TattooArea::Neck},          {"Chest", TattooArea::Chest},
-    {"Stomach", TattooArea::Stomach},    {"Back", TattooArea::Back},          {"Left arm", TattooArea::LeftArm},
-    {"Right arm", TattooArea::RightArm}, {"Hands", TattooArea::Hands},        {"Left leg", TattooArea::LeftLeg},
-    {"Right leg", TattooArea::RightLeg}, {"Other places", TattooArea::Other},
+    {"Head", TattooArea::Head},          {"脖子", TattooArea::Neck},          {"Chest", TattooArea::Chest},
+    {"胃", TattooArea::Stomach},    {"返回", TattooArea::Back},          {"左臂", TattooArea::LeftArm},
+    {"右臂", TattooArea::RightArm}, {"手", TattooArea::Hands},        {"左腿", TattooArea::LeftLeg},
+    {"右腿", TattooArea::RightLeg}, {"其他地方", TattooArea::Other},
 };
 // NOLINTEND(modernize-use-designated-initializers)
 
@@ -162,14 +162,14 @@ struct Group {
 };
 
 constexpr Group groups[] = {
-    {.label = "Hair & beard", .icon = icons::person, .numbered = beards, .slots = hair, .storyPieces = {}},
-    {.label = "Make-up, eyes & nails", .icon = icons::brush, .numbered = makeup, .slots = face, .storyPieces = {}},
-    {.label = "Tops", .icon = icons::hanger, .numbered = {}, .slots = tops, .storyPieces = {}},
-    {.label = "Bottoms & dresses", .icon = icons::hanger, .numbered = {}, .slots = bottoms, .storyPieces = {}},
-    {.label = "Shoes", .icon = icons::hanger, .numbered = {}, .slots = feet, .storyPieces = {}},
-    {.label = "Hats, masks & glasses", .icon = icons::hanger, .numbered = {}, .slots = headwear, .storyPieces = {}},
+    {.label = "头发和胡须", .icon = icons::person, .numbered = beards, .slots = hair, .storyPieces = {}},
+    {.label = "化妆、眼睛和指甲", .icon = icons::brush, .numbered = makeup, .slots = face, .storyPieces = {}},
+    {.label = "最高额", .icon = icons::hanger, .numbered = {}, .slots = tops, .storyPieces = {}},
+    {.label = "下装和连衣裙", .icon = icons::hanger, .numbered = {}, .slots = bottoms, .storyPieces = {}},
+    {.label = "鞋", .icon = icons::hanger, .numbered = {}, .slots = feet, .storyPieces = {}},
+    {.label = "帽子、口罩和眼镜", .icon = icons::hanger, .numbered = {}, .slots = headwear, .storyPieces = {}},
     {
-        .label = "Accessories",
+        .label = "配件",
         .icon = icons::hanger,
         .hasTies = true,
         .numbered = {},
@@ -618,7 +618,7 @@ bool isPlayerBare() {
 
 void makeOthersLookLikeMe() {
     if (isPlayerBare()) {
-        showProblem("Put some clothes on first.");
+        showProblem("先穿上衣服吧。");
         return;
     }
     for (const Person &person : who::others()) {
@@ -633,7 +633,7 @@ void giveBackOwnClothes() {
         isAnyChanged |= othersDresser.giveBackOwn(person);
     }
     if (!isAnyChanged) {
-        showProblem("There is nothing to give back.");
+        showProblem("没有什么可以回报的。");
     }
 }
 
@@ -707,7 +707,7 @@ SavedOutfit remembered;
 
 void wearOutfit(const SavedOutfit &outfit) {
     if (outfit.madeFor() != Dresser::clothes().madeFor()) {
-        showProblem("This outfit does not fit this character.");
+        showProblem("这套衣服不适合这个角色。");
     } else {
         outfit.load();
     }
@@ -727,13 +727,13 @@ void dressOthersIn(const SavedOutfit &outfit) {
         });
     }
     if (!isAnyDressed) {
-        showProblem("This outfit does not fit anybody you chose.");
+        showProblem("这件衣服不适合您选择的任何人。");
     }
 }
 
 bool isAboutPlayer() {
     if (!who::isPlayer()) {
-        showProblem("Only your own outfit can be saved. Choose yourself first.");
+        showProblem("只能保存您自己的服装。首先选择你自己。");
         return false;
     }
     return true;
@@ -741,14 +741,14 @@ bool isAboutPlayer() {
 
 void writeSavedOutfit(TextWriter &out, int32_t slot) {
     const SavedOutfit &outfit = outfits[slot];
-    out.append("Outfit ", slot + 1, outfit.madeFor() == MadeFor::Women ? " (for women, " : " (for men, ");
-    out.append(outfit.size(), " pieces)");
+    out.append("全套服装", slot + 1, outfit.madeFor() == MadeFor::Women ? "（对女性来说，" : "（对于男性来说，");
+    out.append(outfit.size(), "件）");
 }
 
 constinit SavedList<count(outfits)> outfitList({
-    .useName = "Wear it",
-    .saveName = "Save the outfit I have now",
-    .saveAbout = "An outfit for women only fits a woman, and one for men only a man",
+    .useName = "穿上它",
+    .saveName = "保存我现在拥有的衣服",
+    .saveAbout = "女装只适合女人，男装只适合男人",
     .use = [](int32_t slot) { who::isPlayer() ? wearOutfit(outfits[slot]) : dressOthersIn(outfits[slot]); },
     .save = [](int32_t slot) { outfits[slot].save(); },
     .clear = [](int32_t slot) { outfits[slot].clear(); },

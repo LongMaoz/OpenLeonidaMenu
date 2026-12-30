@@ -51,12 +51,12 @@ int32_t size() {
 void change(const Clip &clip) {
     const int32_t place = find(clip);
     if (!clip) {
-        showProblem("Play an animation first.");
+        showProblem("先播放一个动画。");
     } else if (place < size()) {
         remove(place);
         showHelp("已取消收藏。");
     } else if (place == most) {
-        showProblem("There is no room for more favourites.");
+        showProblem("没有空间容纳更多的最爱。");
     } else {
         put(place, clip);
         showHelp("已加入收藏。");
@@ -76,5 +76,5 @@ const char *nameOf(const Clip &clip) {
             }
         }
     }
-    return "Without a name";
+    return "没有名字";
 }

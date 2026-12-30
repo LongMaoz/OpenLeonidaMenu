@@ -124,7 +124,7 @@ void fireMachineGun(const Vehicle &vehicle) {
     constexpr float flashStrength = 10.0F;
     static bool isLeft;
     if (!canFire(gun)) {
-        showProblem("The game has not loaded this weapon yet.");
+        showProblem("游戏尚未加载该武器。");
         return;
     }
     isLeft = !isLeft;
@@ -158,7 +158,7 @@ void dropBomb(const Vehicle &vehicle) {
     constexpr float lowest = 20.0F; /* metres, to be out of its reach */
     constexpr float below = 1.0F;
     if (vehicle.height() < lowest) {
-        showProblem("Fly higher to drop bombs.");
+        showProblem("飞得更高以投掷炸弹。");
         return;
     }
     const Vec3 belly = vehicle.position() + Vec3{.z = propBounds(vehicle).min.z - below};
@@ -183,7 +183,7 @@ constexpr CarWeapon weapons[] = {
 
 int32_t weapon;
 const char *const weaponNames[] = {
-    "Off", "Machine gun", "Grenade", "Rocket", "Molotov", "Flare", "Bombs", nullptr,
+    "Off", "机枪", "手榴弹", "火箭", "莫洛托夫", "Flare", "炸弹", nullptr,
 };
 static_assert(count(weaponNames) == count(weapons) + 2, "one name for each weapon");
 

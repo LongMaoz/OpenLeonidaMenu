@@ -3,8 +3,8 @@
 using namespace ol;
 
 const char *const crosshairNames[] = {
-    "Game's own",       "None",       "Dot",   "Simple", "Pistol", "Automatic", "Shotgun", "Sniper", "Rocket launcher",
-    "Grenade launcher", "Centre dot", nullptr,
+    "Game's own",       "None",       "点",   "简单的", "Pistol", "自动的", "霰弹枪", "狙击手", "火箭发射器",
+    "榴弹发射器", "中心点", nullptr,
 };
 int32_t crosshair; /* 0 leaves it to the game */
 
@@ -12,15 +12,15 @@ namespace {
 
 constexpr uint32_t styles[] = {
     textKeyOf("None"),
-    textKeyOf("Dot"),
-    textKeyOf("Simple"),
+    textKeyOf("点"),
+    textKeyOf("简单的"),
     textKeyOf("Pistol"),
     textKeyOf("Auto"),
-    textKeyOf("Shotgun"),
-    textKeyOf("Sniper"),
+    textKeyOf("霰弹枪"),
+    textKeyOf("狙击手"),
     textKeyOf("Rocket_Launcher"),
     textKeyOf("Grenade_Launcher"),
-    textKeyOf("Center"),
+    textKeyOf("中心"),
 };
 
 static_assert(count(styles) == 10, "one for each name after the first");

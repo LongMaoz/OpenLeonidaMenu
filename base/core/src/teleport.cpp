@@ -136,7 +136,7 @@ class Teleport {
     void goBack() {
         target_ = origin_;
         finish();
-        showProblem("There is nothing to stand on there.");
+        showProblem("那里没有什么可以站立的。");
     }
 
     void finish() {

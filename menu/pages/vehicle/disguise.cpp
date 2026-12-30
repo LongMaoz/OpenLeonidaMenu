@@ -9,34 +9,34 @@ namespace disguise {
 int32_t choice;
 const char *const names[] = {
     "Off",
-    "Sofa",
-    "Bed",
-    "Pool table",
-    "Table tennis table",
-    "Picnic table",
-    "Food cart",
-    "Dumpster",
-    "Portable toilet",
-    "Phone booth",
-    "Bus stop",
-    "Tent",
-    "Hay bale",
-    "Shipping container",
-    "Rowboat",
-    "Horse statue",
-    "Hospital bed",
-    "Coffin",
-    "Inflatable flamingo",
-    "Piano",
-    "Giant skull",
-    "Bike ramp",
-    "Bowling ramp",
-    "Giant tyre",
-    "Shopping cart",
-    "Dinghy",
-    "Inflatable alligator",
-    "Drum kit",
-    "Toilet",
+    "沙发",
+    "床",
+    "台球桌",
+    "乒乓球桌",
+    "野餐桌",
+    "餐车",
+    "垃圾箱",
+    "移动厕所",
+    "电话亭",
+    "巴士站",
+    "帐篷",
+    "干草捆",
+    "海运集装箱",
+    "划艇",
+    "马雕像",
+    "病床",
+    "棺材",
+    "充气火烈鸟",
+    "钢琴",
+    "巨型头骨",
+    "自行车坡道",
+    "保龄球坡道",
+    "巨型轮胎",
+    "购物车",
+    "小艇",
+    "充气鳄鱼",
+    "架子鼓",
+    "洗手间",
     nullptr,
 };
 
@@ -160,7 +160,7 @@ void objectCame(const Entity &object) {
     isLoading = false;
     const Vehicle vehicle = wanted();
     if (!object) {
-        showProblem("The disguise did not load. Try again.");
+        showProblem("伪装未加载。再试一次。");
         disguise::choice = 0;
     } else if (!vehicle || worn != disguise::choice) {
         object.remove();

@@ -164,14 +164,14 @@ constexpr const OffsetId *waterNeeds = needs<borrowedChangeNeeds, menu::values::
 constexpr Item items[] = {
     Choice("波浪", waves, waveNames).needs(waterNeeds).about("海浪有多高"),
     Choice("水色", color, colorNames).color(waterSample).needs(waterNeeds).about("水看起来如何"),
-    Number("水位", height, heightRange, " m")
+    Number("水位", height, heightRange, " 米")
         .shows(firstIs<"Normal">)
         .needs(needs<menu::natives::waterHeight>)
         .about("升高或降低水位，也适用于船只；旱地通常不会被淹没"),
     Toggle("水体力场", forceField)
         .needs(needs<menu::addresses::waterPush>)
         .about("水流离你而去，流到地面"),
-    Number("力场大小", fieldSize, fieldRange, " m")
+    Number("力场大小", fieldSize, fieldRange, " 米")
         .partOf(forceField)
         .needs(needs<menu::addresses::waterPush>)
         .about("水在你周围移动多远"),

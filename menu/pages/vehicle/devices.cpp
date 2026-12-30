@@ -89,7 +89,7 @@ void setAlarm(const Vehicle &vehicle, bool on) {
 }
 
 const char *const neonNames[] = {
-    "Off", "White", "Purple", "Blue", "Red", "Hot pink", "Gold", "Cyan", "Orange", "Green", "Yellow", "Mint", nullptr,
+    "Off", "White", "Purple", "Blue", "Red", "Hot pink", "金子", "Cyan", "Orange", "Green", "Yellow", "薄荷", nullptr,
 };
 static_assert(count(neonNames) == count(neonParts) + 1, "one name for each colour");
 

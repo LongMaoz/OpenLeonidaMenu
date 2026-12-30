@@ -356,7 +356,7 @@ bool arrange(const Input &input) {
 
 constexpr Item items[] = {
     Choice("按住打开", buttonChoice, buttonNames).about("跳过打开菜单的按钮"),
-    Info("行数", [](TextWriter &out) { out.append(wheelRows.size(), " of ", mostOnWheel); })
+    Info("行数", [](TextWriter &out) { out.append(wheelRows.size(), " / ", mostOnWheel); })
         .about("五页，每页八个"),
     Action("调整轮盘", [] { arrangeWheel({}); }).about("移动其行，或将其取下"),
 };
@@ -379,7 +379,7 @@ void avoidOpenCombo(uint32_t openCombo) {
         buttonChoice = wrap(buttonChoice + (goesBack ? -1 : 1), size);
         if (!isByPlayer) {
             char text[96];
-            showNotice(TextWriter(text).append("The quick wheel is on ", buttonNames[buttonChoice], " now").text());
+            showNotice(TextWriter(text).append("快捷轮盘现在位于 ", buttonNames[buttonChoice], " 上").text());
         }
     }
     choiceBefore = buttonChoice;
@@ -401,15 +401,15 @@ namespace {
 /* What letting go does with a row. */
 void writeUse(TextWriter &out, const Item &item) {
     if (!item.isAvailable()) {
-        out.append("Does not work in this version of the game");
+        out.append("在此版本的游戏中不起作用");
     } else if (item.confirmFunction() || item.kind() == ItemKind::Action) {
-        out.append("Let go to use it");
+        out.append("松开即可使用");
     } else if (item.kind() == ItemKind::Toggle) {
-        out.append("Let go to switch it ", item.toggle() ? "off" : "on");
+        out.append("松开即可切换为 ", item.toggle() ? "off" : "on");
     } else if (item.kind() == ItemKind::Choice) {
-        out.append("Let go for ", nextNameOf(item.choice()));
+        out.append("松开即可 ", nextNameOf(item.choice()));
     } else {
-        out.append("Let go to open");
+        out.append("松开即可打开");
     }
 }
 
@@ -418,15 +418,15 @@ void writeUse(TextWriter &out, const Item &item) {
 void writeWheelNotes(TextWriter &first, TextWriter &second, WheelMode mode, const Item *chosen) {
     const Item *const waiting = wheelView.added.load();
     if (mode == WheelMode::Replacing && waiting) {
-        first.append(chosen ? "Cross: put here" : "Full: choose a place for");
+        first.append(chosen ? "×键：放在这里" : "已满：请先腾出位置给");
         second.append(waiting->label());
     } else if (wheelView.size.load() == 0) {
-        first.append("Nothing on this page");
+        first.append("此页暂无内容");
     } else if (!chosen) {
-        first.append("Point with the right stick");
+        first.append("用右摇杆指向上方");
     } else if (mode == WheelMode::Arranging) {
         first.append("Left / Right: move it");
-        second.append("Square: take off, Cross: done");
+        second.append("□键：脱下，×键：完成");
     } else {
         writeUse(first, *chosen);
     }

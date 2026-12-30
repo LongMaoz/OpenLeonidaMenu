@@ -303,7 +303,7 @@ void dropFromSky() {
     constexpr float height = 1200.0F; /* metres */
     const Player player = Player::current();
     if (player.vehicle()) {
-        showProblem("Get out of the vehicle first.");
+        showProblem("先下车。");
         return;
     }
     if (player.inventory().amountOf(ItemId::Parachute) <= 0) {
@@ -430,7 +430,7 @@ constexpr Item runJumpItems[] = {
         .needs(runNeeds)
         .about("你跑得快多少"),
     Toggle("超级跳跃", superJump).needs(jumpNeeds).about("你跳得更高"),
-    Number("跳跃高度", jumpHeight, heightRange, " m").partOf(superJump).needs(jumpNeeds).about("你跳多高"),
+    Number("跳跃高度", jumpHeight, heightRange, " 米").partOf(superJump).needs(jumpNeeds).about("你跳多高"),
     Choice("多段跳", airJumps, airJumpNames)
         .needs(airNeeds)
         .about("当你在空中时再次按下跳跃按钮"),

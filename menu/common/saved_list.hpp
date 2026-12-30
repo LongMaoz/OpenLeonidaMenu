@@ -107,7 +107,7 @@ class SavedSlots {
 
     ol::List<Slot> slots_;
     SavedKind kind_;
-    const char *actNames_[ActCount + 1] = {kind_.useName, "Replace", "Rename", "Clear", nullptr};
+    const char *actNames_[ActCount + 1] = {kind_.useName, "替换", "重命名", "清除", nullptr};
     SlotChanges changes_;
 };
 

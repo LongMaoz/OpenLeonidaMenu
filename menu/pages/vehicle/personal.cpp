@@ -43,7 +43,7 @@ Vec3 placeNear(const Player &player) {
 
 void made(const Vehicle &again, VehicleResult /*result*/) {
     if (!again) {
-        showProblem("Your personal vehicle did not load. Try again.");
+        showProblem("您的私人载具未加载。再试一次。");
         return;
     }
     onceFinished([again] {
@@ -62,7 +62,7 @@ void makeAgain(const Player &player) {
         .forward = player.forward(),
     };
     if (!requestVehicle(request, made)) {
-        showProblem("Wait for the last vehicle to appear.");
+        showProblem("等待最后一辆车出现。");
     }
 }
 
@@ -93,7 +93,7 @@ namespace personal {
 void choose() {
     const Vehicle chosen = Player::current().lastVehicle();
     if (!chosen) {
-        showProblem("Get in a vehicle first.");
+        showProblem("先上车。");
         return;
     }
     vehicle = chosen;
@@ -111,7 +111,7 @@ void bring() {
         return;
     }
     if (!vehicle) {
-        showProblem("You have no personal vehicle.");
+        showProblem("您没有私人载具。");
         return;
     }
     bringVehicle(vehicle);

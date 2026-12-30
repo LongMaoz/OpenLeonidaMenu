@@ -39,7 +39,7 @@ class WheelHandling {
 
     static_assert(sharedPlace + offsetof(Shared, others) == 0xb4, "the first number after it that a slider changes");
     static_assert(sharedPlace + sizeof(Shared) == 0x1b8 && axlePlace + sizeof(Axle) == axleSize,
-                  "handling must match the game");
+                  "操控性必须与游戏相匹配");
 
     static int32_t axlesIn(uintptr_t section);
 

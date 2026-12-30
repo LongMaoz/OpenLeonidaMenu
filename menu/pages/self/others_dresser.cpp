@@ -231,7 +231,7 @@ void OthersDresser::change(Customer &customer) {
     customer.changedAt = frameNumber();
     if (!clothes.change({room, added}, {emptied, emptiedCount})) {
         customer.changedAt = 0;
-        showProblem("The game did not accept these clothes.");
+        showProblem("游戏不接受这些衣服。");
     }
 }
 
@@ -246,7 +246,7 @@ void OthersDresser::check(Customer &customer) {
         return;
     }
     if (customer.lostClothes ? giveBackOwn(customer.person) : wishBefore(customer)) {
-        showProblem("These clothes do not go on them. They keep the old ones.");
+        showProblem("这些衣服穿不进去。他们保留旧的。");
     }
 }
 

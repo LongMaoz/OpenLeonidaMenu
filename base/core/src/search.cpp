@@ -344,7 +344,7 @@ const Page &search(const Page &page, const char *text) {
         start->opened(*start); /* its rows may have changed since */
     }
     TextWriter(searched).append(text);
-    TextWriter(title).append("Search: ", searched);
+    TextWriter(title).append("搜索：", searched);
     Finder finder;
     finder.visitAll(*start, Finder::Rows::All);
     if (finder.hasNamedRow()) {

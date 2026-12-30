@@ -134,7 +134,7 @@ void drawLabel(const ScreenBox &box, const Target &target) {
         const Vehicle vehicle = target.entity.asVehicle();
         const VehicleInfo *const info = vehicle ? infoOf(static_cast<VehicleModel>(vehicle.model())) : nullptr;
         out.append(info ? nameOf(*info) : "", info ? "  " : "");
-        out.append(static_cast<int32_t>(target.distance)).append(" m");
+        out.append(static_cast<int32_t>(target.distance)).append(" 米");
     }
     if (const Person person = target.entity.asPerson(); person && showWeapons) {
         const WeaponInfo *const weapon = infoOf(person.inventory().currentWeapon());
@@ -257,7 +257,7 @@ constexpr Item items[] = {
         .partOf(marksSomething)
         .needs(markNeeds)
         .about("也标记已死亡的人和动物"),
-    Number("距离", range, rangeRange, " m").partOf(marksSomething).about("更远的地方没有人被标记"),
+    Number("距离", range, rangeRange, " 米").partOf(marksSomething).about("更远的地方没有人被标记"),
     Number("单次数量", mostMarks, mostRange)
         .partOf(marksSomething)
         .about("仅标记最近的；帧率越少越好"),

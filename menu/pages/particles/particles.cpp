@@ -266,7 +266,7 @@ constexpr Item moreParticleItems[] = {
         .foundBy("one-shot fx loop")
         .needs(effectNeeds)
         .about("一次又一次地展示"),
-    Number("重复间隔", repeatEvery, repeatRange, " s").partOf(repeat).about("两次短暂效应之间的时间"),
+    Number("重复间隔", repeatEvery, repeatRange, " 秒").partOf(repeat).about("两次短暂效应之间的时间"),
     Choice("对目标施加效果", aimedEffect, loopNames)
         .foundBy("looped fx")
         .needs(needs<particleNeeds, cameraRayNeeds>)

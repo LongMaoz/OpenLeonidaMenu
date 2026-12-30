@@ -14,16 +14,16 @@ void switchScript(const MissionPart &part, bool on) {
 /* Why the game could not offer it again, or nullptr. */
 const char *reasonAgainst(const MissionPart &part) {
     if (!part.isDone()) {
-        return "Only a mission that is done can be replayed.";
+        return "只有完成的任务才可以重玩。";
     }
     if (part.script == 0 || part.isHeldBack() || !part.isOpen()) {
-        return "The game holds this mission back.";
+        return "游戏阻碍了这一任务。";
     }
     if (part.isOffered) {
-        return "The game already offers this one.";
+        return "游戏已经提供了这一功能。";
     }
     if (isAnyMissionRunning()) {
-        return "Finish the current mission first.";
+        return "先完成当前任务。";
     }
     return nullptr;
 }
@@ -42,7 +42,7 @@ void MissionReplay::start(const MissionPart &part) {
     switchScript(part_, true);
     if (!readPart().isOffered) {
         forget();
-        showProblem("The game did not accept it.");
+        showProblem("游戏没有接受。");
         return;
     }
     menu::natives::missionFlagClear.call(part_.record, doneFlag);
@@ -52,17 +52,17 @@ void MissionReplay::start(const MissionPart &part) {
 
 void MissionReplay::putBack() {
     if (!isPending()) {
-        showProblem("No mission is replayed.");
+        showProblem("没有任务被重播。");
         return;
     }
     if (readPart().isRunning) {
-        showProblem("Leave the mission first.");
+        showProblem("先离开任务吧。");
         return;
     }
     if (!part_.isOpen()) {
         /* Another save was loaded, in which it was not reached yet. */
         forget();
-        showProblem("The game changed this mission since. It stays as it is.");
+        showProblem("游戏从此改变了这个任务。它保持原样。");
         return;
     }
     if (isUndone() && !part_.isDone()) {
@@ -104,9 +104,9 @@ void MissionReplay::writeStatus(TextWriter &out) {
     if (part.isRunning) {
         out.append("running");
     } else if (part.isWaiting) {
-        out.append("waits at its start");
+        out.append("等待开始");
     } else {
-        out.append("not now: other time or character");
+        out.append("不是现在：其他时间或角色");
     }
 }
 

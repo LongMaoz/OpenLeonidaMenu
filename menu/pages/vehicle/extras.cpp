@@ -140,9 +140,9 @@ struct Seating {
 template <bool (*move)(const Seating &seating)> void changeSeat() {
     const Seating seating;
     if (!seating.vehicle) {
-        showProblem("Get in a vehicle first.");
+        showProblem("先上车。");
     } else if (!move(seating)) {
-        showProblem("There is no free seat.");
+        showProblem("没有空闲座位。");
     }
 }
 
@@ -188,7 +188,7 @@ void bringVehicle() {
     const Player player = Player::current();
     const Vehicle vehicle = player.lastVehicle();
     if (!vehicle || player.vehicle()) {
-        showProblem("Get out of a vehicle first.");
+        showProblem("先下车。");
         return;
     }
     vehicle.setPosition(alongGround(player.position(), player.forward().horizontal() * distance) + above);
@@ -199,7 +199,7 @@ void clone() {
     if (const Vehicle vehicle = Player::current().lastVehicle()) {
         spawnVehicle(static_cast<VehicleModel>(vehicle.model()));
     } else {
-        showProblem("You have not used a vehicle yet.");
+        showProblem("您还没有使用过载具。");
     }
 }
 

@@ -33,7 +33,7 @@ void getIn(const Player &player) {
         player.enter(fetched);
         next(Step::GettingIn);
     } else if (++waited > patience) {
-        giveUp("The vehicle is not there.");
+        giveUp("载具不在那儿。");
     }
 }
 
@@ -42,7 +42,7 @@ void comeBack(const Player &player) {
         next(Step::None);
         Player::teleportBack();
     } else if (++waited > patience) {
-        giveUp("You could not get in the vehicle.");
+        giveUp("你无法上车。");
     }
 }
 
@@ -79,7 +79,7 @@ Vehicle vehicleAt(const Vec3 &itsPlace, const VehicleModel *model, float reach) 
 void fetchVehicle(const Vec3 &itsPlace) {
     constexpr Vec3 beside = {.x = 3.0F};
     if (Player::current().vehicle()) {
-        showProblem("Get out of your vehicle first.");
+        showProblem("首先下车。");
         return;
     }
     place = itsPlace;

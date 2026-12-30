@@ -54,9 +54,9 @@ void startFlying(const Vehicle &vehicle) {
 /* Tells the player when there is no new vehicle. */
 void showResult(const Vehicle & /*vehicle*/, VehicleResult result) {
     if (result == VehicleResult::NotLoaded) {
-        showProblem("The vehicle did not load. Try again.");
+        showProblem("载具未装载。再试一次。");
     } else if (result == VehicleResult::Refused) {
-        showProblem("The game did not accept this vehicle.");
+        showProblem("游戏不接受此载具。");
     }
 }
 
@@ -96,7 +96,7 @@ void spawned(const Vehicle &vehicle, VehicleResult result) {
 
 void deleteLast() {
     if (!lastSpawned.remove()) {
-        showProblem("There is nothing to remove, or you are in it.");
+        showProblem("没有什么可以移除，或者你就在其中。");
     }
 }
 

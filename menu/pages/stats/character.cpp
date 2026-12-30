@@ -158,7 +158,7 @@ struct Sheet {
             changeAttribute(i);
         }
         if (!isFitnessKnown) {
-            showProblem("The game has no fitness to change yet.");
+            showProblem("游戏暂时没有可更改的体能数据。");
             return;
         }
         for (const Skill skill : allSkills) {
@@ -361,23 +361,23 @@ constexpr Item sheetItems[] = {
         .needs(profileNeeds)
         .about("返回常用配置文件并关闭“锁定配置文件”"),
     Section("属性"),
-    healthBadge(attribute<sheet, 0>("Max health").about("该角色可以拥有的最大生命值")),
-    staminaBadge(attribute<sheet, 1>("Max stamina").about("该角色所能拥有的最大耐力")),
-    staminaBadge(attribute<sheet, 2>("Max fighting stamina")
+    healthBadge(attribute<sheet, 0>("最大生命值").about("该角色可以拥有的最大生命值")),
+    staminaBadge(attribute<sheet, 1>("最大耐力").about("该角色所能拥有的最大耐力")),
+    staminaBadge(attribute<sheet, 2>("最大格斗耐力")
                      .foundBy("melee")
                      .about("该角色在没有枪的情况下可以拥有的最大耐力")),
-    focusBadge(attribute<sheet, 3>("Max focus").about("这个角色最受关注的")),
+    focusBadge(attribute<sheet, 3>("最大专注").about("这个角色最受关注的")),
     Section("体能"),
-    level<sheet, Skill::Strength>("Strength level").about("只有露西亚可以达到5级"),
-    progress<sheet, Skill::Strength>("Strength progress").about("到达下一个级别的路已经完成了多少"),
-    window<sheet, Skill::Strength>("Strength time left")
+    level<sheet, Skill::Strength>("力量等级").about("只有露西亚可以达到5级"),
+    progress<sheet, Skill::Strength>("力量进度").about("到达下一个级别的路已经完成了多少"),
+    window<sheet, Skill::Strength>("力量剩余时间")
         .about("在你失去进步之前你可以等待多长时间的训练"),
-    level<sheet, Skill::Cardio>("Cardio level").about("从 1 到 4"),
-    progress<sheet, Skill::Cardio>("Cardio progress").about("到达下一个级别的路已经完成了多少"),
-    window<sheet, Skill::Cardio>("Cardio time left")
+    level<sheet, Skill::Cardio>("心肺等级").about("从 1 到 4"),
+    progress<sheet, Skill::Cardio>("心肺进度").about("到达下一个级别的路已经完成了多少"),
+    window<sheet, Skill::Cardio>("心肺剩余时间")
         .about("在你失去进步之前你可以等待多长时间的训练"),
-    level<sheet, Skill::Focus>("Focus level").about("从 1 到 4"),
-    progress<sheet, Skill::Focus>("Focus progress").about("到达下一个级别的路已经完成了多少"),
+    level<sheet, Skill::Focus>("专注等级").about("从 1 到 4"),
+    progress<sheet, Skill::Focus>("专注进度").about("到达下一个级别的路已经完成了多少"),
     Section("身体与营养"),
     muscleRating<sheet>().icon(icons::weights).needs(skillNeeds),
     Choice("体脂等级", sheet.body.fat, bodyRatingNames)

@@ -97,7 +97,7 @@ void writeName(TextWriter &out) {
     if (name) {
         out.append(name);
     } else if (target.kind() != EntityKind::Object || !writeModelName(out, target.object())) {
-        out.append("Not in the lists");
+        out.append("不在列表中");
     }
 }
 
@@ -110,7 +110,7 @@ void writeHealth(TextWriter &out) {
 }
 
 void writeDistance(TextWriter &out) {
-    out.appendFixed(target.distanceTo(Player::current()), 1).append(" m");
+    out.appendFixed(target.distanceTo(Player::current()), 1).append(" 米");
 }
 
 void writeSpeed(TextWriter &out) {
@@ -133,7 +133,7 @@ void showOnScreen() {
     writeModel(out);
     out.append("   ");
     writeDistance(out);
-    out.append("   health ");
+    out.append("健康");
     writeHealth(out);
     const TextSpan moreSpans[] = {{.text = more, .size = 30, .color = grey}};
     showOverlayText(moreBox, moreSpans);
@@ -157,13 +157,13 @@ template <void (*act)()> void withTarget() {
     if (target) {
         act();
     } else {
-        showProblem("There is nothing to use this on.");
+        showProblem("没有什么可以用这个的。");
     }
 }
 
 void remove() {
     if (!target.remove()) {
-        showProblem("The vehicle you are in stays.");
+        showProblem("您所在的载具将停留。");
     }
 }
 
@@ -211,12 +211,12 @@ constexpr Item items[] = {
         .needs(needs<findNeeds>)
         .about("菜单关闭时也会在准星下方显示它"),
     Section("对象信息"),
-    about<writeKind>("Kind").needs(needs<findNeeds>).about("无论是人、动物、载具还是物体"),
-    about<writeName>("Name").needs(needs<findNeeds>),
-    about<writeModel>("Model").needs(needs<findNeeds>).about("游戏知道的数字"),
+    about<writeKind>("类型").needs(needs<findNeeds>).about("无论是人、动物、载具还是物体"),
+    about<writeName>("名称").needs(needs<findNeeds>),
+    about<writeModel>("模型").needs(needs<findNeeds>).about("游戏知道的数字"),
     about<writeHealth>("Health").needs(needs<findNeeds>),
     about<writeDistance>("Distance").needs(needs<findNeeds>),
-    about<writeSpeed>("Speed").needs(needs<findNeeds>),
+    about<writeSpeed>("速度").needs(needs<findNeeds>),
     Section("操作"),
     Action("复制", withTarget<copy>)
         .needs(needs<findNeeds, vehicleNeeds, personNeeds, propNeeds>)

@@ -36,7 +36,7 @@ void AttackVehicle::sendCar() {
     }
     vehicle_ = findParkedCar(nearest);
     if (!vehicle_) {
-        showProblem("There is no parked vehicle nearby.");
+        showProblem("附近没有停放载具。");
         return;
     }
     step_ = Step::Boarding;
@@ -62,7 +62,7 @@ void AttackVehicle::sendHelicopter() {
         vehicle_ = {}; /* the last one may still be there */
         step_ = Step::Coming;
     } else {
-        showProblem("Wait for the last vehicle to appear.");
+        showProblem("等待最后一辆车出现。");
     }
 }
 
@@ -75,7 +75,7 @@ void AttackVehicle::helicopterAppeared(const Vehicle &vehicle) {
         return;
     }
     if (!vehicle) {
-        giveUp("The helicopter did not load. Try again.");
+        giveUp("直升机没有装载。再试一次。");
         return;
     }
     helicopter_.add(vehicle);
@@ -108,7 +108,7 @@ void AttackVehicle::riderAppeared(const Person &person) {
     }
     if (!person || !vehicle_) {
         person.remove();
-        giveUp("The attackers did not get their vehicle. Try again.");
+        giveUp("袭击者没有得到他们的载具。再试一次。");
         return;
     }
     person.enter(vehicle_, seat_);

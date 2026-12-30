@@ -135,9 +135,9 @@ Sensor fan(fanSpeed, {.fair = 60, .poor = 85});
 
 void writeDegrees(TextWriter &out, int32_t degrees) {
     if (degreeUnit == 0) {
-        out.append(degrees, " \u00b0C");
+        out.append(degrees, "℃");
     } else {
-        out.append((degrees * 9 / 5) + 32, " \u00b0F");
+        out.append((degrees * 9 / 5) + 32, "华氏度");
     }
 }
 
@@ -165,13 +165,13 @@ void drawSensor(Sensor &sensor, const char *name, void (*write)(TextWriter &out,
 /* Above the frame rate. */
 void drawSensors() {
     if (showFan) {
-        drawSensor(fan, "FAN  ", writePercent, 1600.0F);
+        drawSensor(fan, "扇子", writePercent, 1600.0F);
     }
     if (showCpu) {
-        drawSensor(cpu, "CPU  ", writeDegrees, 1650.0F);
+        drawSensor(cpu, "中央处理器", writeDegrees, 1650.0F);
     }
     if (showChip) {
-        drawSensor(chip, "GPU  ", writeDegrees, 1700.0F);
+        drawSensor(chip, "图形处理器", writeDegrees, 1700.0F);
     }
 }
 
@@ -193,19 +193,19 @@ void drawPolice() {
         out.append("Calm");
     } else {
         if (stars > 0) {
-            out.append(stars, stars == 1 ? " star, " : " stars, ");
+            out.append(stars, stars == 1 ? "星星，" : "星星,");
         }
         const auto hidden = menu::natives::policeHiddenTime.call<float>(player, 0, 1);
         if (hidden > lostSight) {
-            out.append("searching for you, ", static_cast<int32_t>(hidden), " s");
+            out.append("寻找你，", static_cast<int32_t>(hidden), " 秒");
             color = fair;
         } else {
-            out.append("chasing you");
+            out.append("追你");
             color = poor;
         }
     }
     const TextSpan spans[] = {
-        {.text = "POLICE  ", .size = 26, .color = 0xD2D2D2},
+        {.text = "警察", .size = 26, .color = 0xD2D2D2},
         {.text = status, .size = 32, .color = color},
     };
     showOverlayText(box, spans);
@@ -231,9 +231,9 @@ void drawRate() {
     } else {
         numberText.appendFixed(meter.milliseconds(), 1);
     }
-    unitText.append(showRate ? "  FPS" : "  ms");
+    unitText.append(showRate ? "FPS" : "多发性硬化症");
     if (showRate && showFrameTime && rate > 0) {
-        unitText.append("  ").appendFixed(meter.milliseconds(), 1).append(" ms");
+        unitText.append("  ").appendFixed(meter.milliseconds(), 1).append("多发性硬化症");
     }
     const TextSpan spans[] = {
         {.text = number, .size = 46, .color = colorOf(rate)},

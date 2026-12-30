@@ -87,7 +87,7 @@ inline constexpr ol::Item placeItem = ol::Submenu("哪一个", listPage<pick>)
                                           .needs(ol::needs<needed>)
                                           .about("世界上的黄色方框告诉你它是谁或是什么");
 
-inline constexpr ol::Item radiusItem = ol::Number("距离", radius, radiusRange, " m")
+inline constexpr ol::Item radiusItem = ol::Number("距离", radius, radiusRange, " 米")
                                            .needs(ol::needs<needed>)
                                            .about("谁或什么更远的不算数");
 

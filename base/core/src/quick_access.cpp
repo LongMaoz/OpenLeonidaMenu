@@ -185,11 +185,11 @@ void fillPage(const Page & /*page*/) {
         ownCopies[i].update(paths.at(i));
         addRow(ownCopies[i].item, {.copy = &ownCopies[i]});
     }
-    addList("On now", {activeCopies, activeCount}, Group::Active);
+    addList("现在开启", {activeCopies, activeCount}, Group::Active);
     if (!areAllActive) {
         addRow(Info("已达上限：请先关闭一些", nullptr), {.group = Group::Active});
     }
-    addList("Used last", {usedCopies, usedCount}, Group::Used);
+    addList("最后使用的", {usedCopies, usedCount}, Group::Used);
     if (rowCount == 0) {
         addRow(Info("在任意行按三角键可添加到这里", nullptr), {});
     }

@@ -161,8 +161,8 @@ class BuildKeeper {
         }
         if (tries_++ == mostTries) {
             list_.close();
-            log("[body rating] the game does not keep the build, giving up");
-            showProblem("The game does not keep the body of this rating.");
+            log("[本体评价]游戏不保留build，放弃");
+            showProblem("游戏不保留此评级的主体。");
             return;
         }
         for (const uint32_t build : allBuilds_[0]) {

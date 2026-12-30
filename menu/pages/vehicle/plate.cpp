@@ -108,7 +108,7 @@ char ownText[characters + 1];
 
 void useText(const char *text) {
     if (!plate::write(Player::current().lastVehicle(), text)) {
-        showProblem("There is no vehicle with a license plate.");
+        showProblem("没有任何有车牌的载具。");
     }
 }
 
@@ -122,9 +122,9 @@ namespace plate {
 
 int32_t choice;
 const char *const texts[] = {
-    "HELLO",  "BOSS",     "KING",    "QUEEN",    "TURBO",    "DRIFT",    "TOO FAST",
-    "SLOW",   "LATE",     "LUCKY 7", "NUMBER 1", "SUNSHINE", "BEACH",    "HOLIDAY",
-    "4 SALE", "NOT MINE", "OOPS",    "BYE BYE",  "NO PLATE", "00000000", nullptr,
+    "HELLO",  "BOSS",     "KING",    "QUEEN",    "TURBO",    "DRIFT",    "太快了",
+    "SLOW",   "LATE",     "幸运7", "1号", "SUNSHINE", "BEACH",    "HOLIDAY",
+    "4 销售", "不是我的", "OOPS",    "再见",  "无盘子", "00000000", nullptr,
 };
 
 bool write(const Vehicle &vehicle, const char *text) {

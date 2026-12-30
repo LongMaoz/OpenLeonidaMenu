@@ -141,7 +141,7 @@ void fallOver() {
     constexpr Vec3 below = {.z = 0.5F};
     const Player player = Player::current();
     if (player.vehicle()) {
-        showProblem("Get out of the vehicle first.");
+        showProblem("先下车。");
     } else {
         knockOverAt(player.position() - below);
     }
@@ -201,7 +201,7 @@ constexpr Item powerItems[] = {
         .needs(needs<particleNeeds>)
         .about("您和您的载具上有火焰；他们什么也不烧"),
     Choice("光环", aura, auraNames).needs(needs<menu::natives::light>).about("与你一起移动的光"),
-    Number("光环范围", auraRange, auraRanges, " m")
+    Number("光环范围", auraRange, auraRanges, " 米")
         .partOf([] { return aura != 0; })
         .needs(needs<menu::natives::light>)
         .about("光能到达多远"),

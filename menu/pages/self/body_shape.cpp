@@ -237,7 +237,7 @@ class BodyChanger {
         player_ = Player::current();
         list_ = isPlayerCharacter() ? PartList::open() : PartList();
         if (!list_) {
-            showProblem("The game cannot change the body now.");
+            showProblem("游戏现在无法改变身体。");
             return;
         }
         list_.copyWorn(player_);
@@ -251,7 +251,7 @@ class BodyChanger {
         isLoading_ = static_cast<bool>(body_);
         if (!isLoading_) {
             list_.close();
-            showProblem("The game does not have this body.");
+            showProblem("游戏没有这个本体。");
         }
     }
 
@@ -273,7 +273,7 @@ class BodyChanger {
             } else if (frameNumber() - loadStart_ < loadFrames) {
                 return;
             } else {
-                showProblem("The body did not load. Try again.");
+                showProblem("身体没有加载。再试一次。");
             }
         }
         list_.close();
@@ -397,7 +397,7 @@ bool canReadBody() {
             return true;
         }
     }
-    showProblem("The game cannot change the body now.");
+    showProblem("游戏现在无法改变身体。");
     return false;
 }
 
@@ -406,23 +406,23 @@ SavedBody savedBodies[10];
 void useBody(int32_t slot) {
     const SavedBody &body = savedBodies[slot];
     if (body.character() != playerCharacter()) {
-        showProblem("This body does not fit this character.");
+        showProblem("这身材不符合这个性格。");
     } else if (canReadBody()) {
         body.use();
     }
 }
 
 void writeBody(TextWriter &out, int32_t slot) {
-    constexpr const char *owners[characterCount] = {" (for women)", " (for men)"};
-    out.append("Body ", slot + 1, owners[savedBodies[slot].character()]);
+    constexpr const char *owners[characterCount] = {"（女）", "（男）"};
+    out.append("体型 ", slot + 1, owners[savedBodies[slot].character()]);
 }
 
 constexpr const OffsetId *bodyNeeds = needs<outfitNeeds, partListNeeds, shapeNeeds>;
 
 constinit SavedList<count(savedBodies)> bodies({
-    .useName = "Use it",
-    .saveName = "Save the body I have now",
-    .saveAbout = "Using it again also brings back what is lost after a restart of the game",
+    .useName = "使用它",
+    .saveName = "拯救我现在拥有的身体",
+    .saveAbout = "再次使用它还可以恢复游戏重新启动后丢失的内容",
     .use = useBody,
     .save = [](int32_t slot) { savedBodies[slot].save(playerCharacter()); },
     .clear = [](int32_t slot) { savedBodies[slot].clear(); },
@@ -509,55 +509,55 @@ constexpr Item partItems[] = {
     savedItem,
     lostItem,
     Section("全身"),
-    part("Build", BodyPart::Build).about("故事和进度下的肌肉或身体脂肪评级位于此之前"),
-    slider("Body size", bodyNow.size, sizeRange).about("使整个身体变大"),
-    part("Body fat", BodyPart::BodyFat),
+    part("建造", BodyPart::Build).about("故事和进度下的肌肉或身体脂肪评级位于此之前"),
+    slider("机身尺寸", bodyNow.size, sizeRange).about("使整个身体变大"),
+    part("身体脂肪", BodyPart::BodyFat),
     part("Muscle", BodyPart::Muscle),
-    part("Muscle look", BodyPart::MuscleLook),
+    part("肌肉外观", BodyPart::MuscleLook),
     Section("胸部"),
-    part("Chest fat", BodyPart::ChestFat),
-    part("Chest muscle", BodyPart::ChestMuscle),
-    part("Breast size", BodyPart::BreastSize),
-    part("Breast volume", BodyPart::BreastVolume),
-    part("Breast lift", BodyPart::BreastLift),
-    part("Breast spacing", BodyPart::BreastSpacing),
-    part("Chest height", BodyPart::ChestHeight),
-    slider("Cleavage", bodyNow[BodySlider::Cleavage], fatRange),
+    part("胸部脂肪", BodyPart::ChestFat),
+    part("胸肌", BodyPart::ChestMuscle),
+    part("乳房尺寸", BodyPart::BreastSize),
+    part("乳房体积", BodyPart::BreastVolume),
+    part("乳房提升术", BodyPart::BreastLift),
+    part("乳房间距", BodyPart::BreastSpacing),
+    part("胸高", BodyPart::ChestHeight),
+    slider("乳沟", bodyNow[BodySlider::Cleavage], fatRange),
     Section("腹部与腰部"),
-    part("Belly fat", BodyPart::BellyFat),
-    part("Belly muscle", BodyPart::BellyMuscle),
-    part("Belly roundness", BodyPart::BellyRoundness),
-    part("Belly shape", BodyPart::BellyShape),
-    part("Love handles fat", BodyPart::LoveHandlesFat),
-    part("Love handles muscle", BodyPart::LoveHandlesMuscle),
+    part("腹部脂肪", BodyPart::BellyFat),
+    part("腹部肌肉", BodyPart::BellyMuscle),
+    part("肚圆度", BodyPart::BellyRoundness),
+    part("肚子形状", BodyPart::BellyShape),
+    part("爱可以控制脂肪", BodyPart::LoveHandlesFat),
+    part("爱掌控肌肉", BodyPart::LoveHandlesMuscle),
     Section("臀部"),
-    part("Hip fat", BodyPart::HipFat),
-    part("Hip muscle", BodyPart::HipMuscle),
-    part("Hip height", BodyPart::HipHeight),
-    part("Butt fat", BodyPart::ButtFat),
-    part("Butt muscle", BodyPart::ButtMuscle),
-    part("Butt volume", BodyPart::ButtVolume),
+    part("臀部脂肪", BodyPart::HipFat),
+    part("臀部肌肉", BodyPart::HipMuscle),
+    part("臀高", BodyPart::HipHeight),
+    part("屁股脂肪", BodyPart::ButtFat),
+    part("臀部肌肉", BodyPart::ButtMuscle),
+    part("屁股体积", BodyPart::ButtVolume),
     Section("腿部"),
-    part("Thigh fat", BodyPart::ThighFat),
-    part("Thigh muscle", BodyPart::ThighMuscle),
-    part("Upper thigh width", BodyPart::ThighWidth),
-    part("Calf fat", BodyPart::CalfFat),
-    part("Calf muscle", BodyPart::CalfMuscle),
+    part("大腿脂肪", BodyPart::ThighFat),
+    part("大腿肌肉", BodyPart::ThighMuscle),
+    part("大腿上部宽度", BodyPart::ThighWidth),
+    part("小牛脂肪", BodyPart::CalfFat),
+    part("小腿肌肉", BodyPart::CalfMuscle),
     Section("手臂与肩膀"),
-    part("Shoulder fat", BodyPart::ShoulderFat),
-    part("Shoulder muscle", BodyPart::ShoulderMuscle),
-    part("Upper arm fat", BodyPart::UpperArmFat),
-    part("Upper arm muscle", BodyPart::UpperArmMuscle),
-    slider("Biceps", bodyNow[BodySlider::Biceps], muscleRange),
-    slider("Triceps", bodyNow[BodySlider::Triceps], muscleRange),
-    part("Arm muscle", BodyPart::ArmMuscle),
-    part("Forearm fat", BodyPart::ForearmFat),
-    part("Forearm muscle", BodyPart::ForearmMuscle),
+    part("肩部脂肪", BodyPart::ShoulderFat),
+    part("肩部肌肉", BodyPart::ShoulderMuscle),
+    part("上臂脂肪", BodyPart::UpperArmFat),
+    part("上臂肌肉", BodyPart::UpperArmMuscle),
+    slider("二头肌", bodyNow[BodySlider::Biceps], muscleRange),
+    slider("三头肌", bodyNow[BodySlider::Triceps], muscleRange),
+    part("手臂肌肉", BodyPart::ArmMuscle),
+    part("前臂脂肪", BodyPart::ForearmFat),
+    part("前臂肌肉", BodyPart::ForearmMuscle),
     Section("背部与颈部"),
-    part("Back fat", BodyPart::BackFat),
-    part("Back muscle", BodyPart::BackMuscle),
-    part("Neck fat", BodyPart::NeckFat),
-    part("Neck muscle", BodyPart::NeckMuscle),
+    part("背部脂肪", BodyPart::BackFat),
+    part("背部肌肉", BodyPart::BackMuscle),
+    part("颈部脂肪", BodyPart::NeckFat),
+    part("颈部肌肉", BodyPart::NeckMuscle),
 };
 
 constexpr Item sliderItems[] = {
@@ -566,51 +566,51 @@ constexpr Item sliderItems[] = {
     resetItem,
     lostItem,
     Section("全身"),
-    slider("Body fat", bodyNow.fat, allFatRange),
-    slider("Body muscle", bodyNow.muscle, allMuscleRange),
-    slider("Body size", bodyNow.size, sizeRange).about("使整个身体变大"),
+    slider("身体脂肪", bodyNow.fat, allFatRange),
+    slider("身体肌肉", bodyNow.muscle, allMuscleRange),
+    slider("机身尺寸", bodyNow.size, sizeRange).about("使整个身体变大"),
     Section("胸部"),
-    slider("Chest fat", bodyNow[BodySlider::ChestFat], fatRange),
-    slider("Chest muscle", bodyNow[BodySlider::ChestMuscle], muscleRange),
-    slider("Breast size", bodyNow[BodySlider::BreastSize], fatRange),
-    slider("Breast height", bodyNow[BodySlider::BreastHeight], fatRange),
-    slider("Breast spacing", bodyNow[BodySlider::BreastSpacing], fatRange),
-    slider("Breast roundness", bodyNow[BodySlider::BreastRoundness], fatRange),
-    slider("Cleavage", bodyNow[BodySlider::Cleavage], fatRange),
-    slider("Chest height", bodyNow[BodySlider::ChestHeight], fatRange),
+    slider("胸部脂肪", bodyNow[BodySlider::ChestFat], fatRange),
+    slider("胸肌", bodyNow[BodySlider::ChestMuscle], muscleRange),
+    slider("乳房尺寸", bodyNow[BodySlider::BreastSize], fatRange),
+    slider("胸高", bodyNow[BodySlider::BreastHeight], fatRange),
+    slider("乳房间距", bodyNow[BodySlider::BreastSpacing], fatRange),
+    slider("乳房圆度", bodyNow[BodySlider::BreastRoundness], fatRange),
+    slider("乳沟", bodyNow[BodySlider::Cleavage], fatRange),
+    slider("胸高", bodyNow[BodySlider::ChestHeight], fatRange),
     Section("腹部与腰部"),
-    slider("Belly fat", bodyNow[BodySlider::BellyFat], fatRange),
-    slider("Belly muscle", bodyNow[BodySlider::BellyMuscle], muscleRange),
-    slider("Belly roundness", bodyNow[BodySlider::BellyRoundness], muscleRange),
-    slider("Love handles", bodyNow[BodySlider::LoveHandles], fatRange),
-    slider("Love handles muscle", bodyNow[BodySlider::LoveHandlesMuscle], muscleRange),
+    slider("腹部脂肪", bodyNow[BodySlider::BellyFat], fatRange),
+    slider("腹部肌肉", bodyNow[BodySlider::BellyMuscle], muscleRange),
+    slider("肚圆度", bodyNow[BodySlider::BellyRoundness], muscleRange),
+    slider("爱心手柄", bodyNow[BodySlider::LoveHandles], fatRange),
+    slider("爱掌控肌肉", bodyNow[BodySlider::LoveHandlesMuscle], muscleRange),
     Section("臀部"),
-    slider("Hip fat", bodyNow[BodySlider::HipFat], fatRange),
-    slider("Hip muscle", bodyNow[BodySlider::HipMuscle], muscleRange),
-    slider("Hip width", bodyNow[BodySlider::HipWidth], muscleRange),
-    slider("Hip height", bodyNow[BodySlider::HipHeight], fatRange),
-    slider("Butt fat", bodyNow[BodySlider::ButtFat], fatRange),
-    slider("Butt muscle", bodyNow[BodySlider::ButtMuscle], muscleRange),
-    slider("Butt size", bodyNow[BodySlider::ButtSize], muscleRange),
+    slider("臀部脂肪", bodyNow[BodySlider::HipFat], fatRange),
+    slider("臀部肌肉", bodyNow[BodySlider::HipMuscle], muscleRange),
+    slider("臀宽", bodyNow[BodySlider::HipWidth], muscleRange),
+    slider("臀高", bodyNow[BodySlider::HipHeight], fatRange),
+    slider("屁股脂肪", bodyNow[BodySlider::ButtFat], fatRange),
+    slider("臀部肌肉", bodyNow[BodySlider::ButtMuscle], muscleRange),
+    slider("屁股尺寸", bodyNow[BodySlider::ButtSize], muscleRange),
     Section("腿部"),
-    slider("Thigh fat", bodyNow[BodySlider::ThighFat], fatRange),
-    slider("Thigh muscle", bodyNow[BodySlider::ThighMuscle], muscleRange),
-    slider("Calf fat", bodyNow[BodySlider::CalfFat], fatRange),
-    slider("Calf muscle", bodyNow[BodySlider::CalfMuscle], muscleRange),
+    slider("大腿脂肪", bodyNow[BodySlider::ThighFat], fatRange),
+    slider("大腿肌肉", bodyNow[BodySlider::ThighMuscle], muscleRange),
+    slider("小牛脂肪", bodyNow[BodySlider::CalfFat], fatRange),
+    slider("小腿肌肉", bodyNow[BodySlider::CalfMuscle], muscleRange),
     Section("手臂与肩膀"),
-    slider("Shoulder fat", bodyNow[BodySlider::ShoulderFat], fatRange),
-    slider("Shoulder muscle", bodyNow[BodySlider::ShoulderMuscle], muscleRange),
-    slider("Upper arm fat", bodyNow[BodySlider::UpperArmFat], fatRange),
-    slider("Upper arm muscle", bodyNow[BodySlider::UpperArmMuscle], muscleRange),
-    slider("Biceps", bodyNow[BodySlider::Biceps], muscleRange),
-    slider("Triceps", bodyNow[BodySlider::Triceps], muscleRange),
-    slider("Forearm fat", bodyNow[BodySlider::ForearmFat], fatRange),
-    slider("Forearm muscle", bodyNow[BodySlider::ForearmMuscle], muscleRange),
+    slider("肩部脂肪", bodyNow[BodySlider::ShoulderFat], fatRange),
+    slider("肩部肌肉", bodyNow[BodySlider::ShoulderMuscle], muscleRange),
+    slider("上臂脂肪", bodyNow[BodySlider::UpperArmFat], fatRange),
+    slider("上臂肌肉", bodyNow[BodySlider::UpperArmMuscle], muscleRange),
+    slider("二头肌", bodyNow[BodySlider::Biceps], muscleRange),
+    slider("三头肌", bodyNow[BodySlider::Triceps], muscleRange),
+    slider("前臂脂肪", bodyNow[BodySlider::ForearmFat], fatRange),
+    slider("前臂肌肉", bodyNow[BodySlider::ForearmMuscle], muscleRange),
     Section("背部与颈部"),
-    slider("Back fat", bodyNow[BodySlider::BackFat], fatRange),
-    slider("Back muscle", bodyNow[BodySlider::BackMuscle], muscleRange),
-    slider("Neck fat", bodyNow[BodySlider::NeckFat], fatRange),
-    slider("Neck muscle", bodyNow[BodySlider::NeckMuscle], muscleRange),
+    slider("背部脂肪", bodyNow[BodySlider::BackFat], fatRange),
+    slider("背部肌肉", bodyNow[BodySlider::BackMuscle], muscleRange),
+    slider("颈部脂肪", bodyNow[BodySlider::NeckFat], fatRange),
+    slider("颈部肌肉", bodyNow[BodySlider::NeckMuscle], muscleRange),
 };
 
 void showControls() {

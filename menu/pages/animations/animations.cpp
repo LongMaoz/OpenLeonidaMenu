@@ -141,7 +141,7 @@ void openFavourites(const Page & /*page*/) {
     favourites = {.groups = {&group, 1}, .choose = choose, .needs = playNeeds};
     favourites.openGroup(favouritesPage, 0);
     if (size == 0) {
-        showProblem("You have no favourite animations yet.");
+        showProblem("您还没有最喜欢的动画。");
     }
 }
 

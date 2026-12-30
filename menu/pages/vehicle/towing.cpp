@@ -32,23 +32,23 @@ void showResult() {
     if (hasTrailer(Player::current().lastVehicle())) {
         showHelp("拖车已连接。");
     } else {
-        showProblem("The trailer does not fit on this vehicle.");
+        showProblem("拖车不适合该载具。");
     }
 }
 
 void attach() {
     const Vehicle vehicle = Player::current().lastVehicle();
     if (!vehicle) {
-        showProblem("Get in a vehicle first.");
+        showProblem("先上车。");
         return;
     }
     if (hasTrailer(vehicle)) {
-        showProblem("There is a trailer on this vehicle already.");
+        showProblem("这辆车上已经有一辆拖车。");
         return;
     }
     const Vehicle trailer = nearestTrailer();
     if (!trailer) {
-        showProblem("There is no trailer close to you.");
+        showProblem("您附近没有拖车。");
         return;
     }
     menu::natives::vehicleAttachTrailer.call(vehicle, trailer, 0);
@@ -60,7 +60,7 @@ void detach() {
     if (hasTrailer(vehicle)) {
         menu::natives::vehicleDetachTrailer.call(vehicle);
     } else {
-        showProblem("There is no trailer on this vehicle.");
+        showProblem("这辆车上没有拖车。");
     }
 }
 

@@ -77,7 +77,7 @@ Task settling;
 void setPoints() {
     const GameRelationship game;
     if (!game) {
-        showProblem("The game has no relationship to change yet.");
+        showProblem("游戏暂时没有可更改的关系数据。");
         return;
     }
     game.setPoints(relationship::points);
@@ -93,7 +93,7 @@ int32_t points;
 int32_t tier;
 
 const char *const tierNames[] = {
-    "Running on Empty", "Partners in Crime", "Crazy in Love", "Hot Together", nullptr,
+    "勉力维持", "犯罪同伙", "疯狂相爱", "激情似火", nullptr,
 };
 static_assert(count(tierNames) == count(tiers) + 1, "one name for each tier");
 

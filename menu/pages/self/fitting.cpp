@@ -29,7 +29,7 @@ void putOn(const ClothesPiece &piece) {
         isAnyDressed |= othersDresser.putOn(person, piece);
     }
     if (!isAnyDressed) {
-        showProblem(who::isNobody ? "Nobody is chosen." : "This does not fit anybody you chose.");
+        showProblem(who::isNobody ? "没有人被选中。" : "这不适合您选择的任何人。");
     }
 }
 
@@ -53,7 +53,7 @@ void undo() {
         isAnyChanged |= othersDresser.undo(person);
     }
     if (!isAnyChanged) {
-        showProblem("There is nothing to undo.");
+        showProblem("没有什么可以撤销的。");
     }
 }
 

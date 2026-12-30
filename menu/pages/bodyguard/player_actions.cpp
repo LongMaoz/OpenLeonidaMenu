@@ -38,7 +38,7 @@ void walkToWaypoint() {
     const Player player = Player::current();
     if (!findWaypoint(destination)) {
         stop();
-        showProblem("Set a waypoint on the map first.");
+        showProblem("首先在地图上设置一个航点。");
         return;
     }
     destination.z = player.position().z;
@@ -51,7 +51,7 @@ void changeWalk() {
         stop();
     } else if (Player::current().vehicle()) {
         stop();
-        showProblem("Get out of the vehicle first.");
+        showProblem("先下车。");
     } else if (choice == walk::wander) {
         wander();
     } else {

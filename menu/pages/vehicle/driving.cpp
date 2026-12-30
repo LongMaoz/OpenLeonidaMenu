@@ -40,7 +40,7 @@ void boost() {
     if (const Vehicle vehicle = Player::current().vehicle()) {
         vehicle.push(vehicle.forward(), speed);
     } else {
-        showProblem("Get in a vehicle first.");
+        showProblem("先上车。");
     }
 }
 
@@ -262,7 +262,7 @@ constexpr Item boostItems[] = {
     Toggle("空中驾驶", airDrive)
         .needs(needs<Entity::velocityNeeds, natives::entitySpin>)
         .about("载具保持在其高度； R2和L2驱动，左摇杆转动"),
-    Number("空中高度", lift, liftRange, " m")
+    Number("空中高度", lift, liftRange, " 米")
         .partOf(airDrive)
         .about("离你出发的地方有多远"),
     Toggle("水面行驶", waterDrive)

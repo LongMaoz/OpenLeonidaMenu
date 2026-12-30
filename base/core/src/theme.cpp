@@ -40,12 +40,12 @@ constexpr OpenButton rightButtons[] = {
 Config config;
 
 const char *const openLeftNames[] = {
-    "D-pad Right", "D-pad Left", "D-pad Up", "D-pad Down", "L1", "L2", "L3", nullptr,
+    "方向键右", "方向键左", "方向键上", "方向键下", "L1", "L2", "L3", nullptr,
 };
-const char *const openRightNames[] = {"R3", "R1", "R2", "Square", "Triangle", nullptr};
-const char *const menuStyleNames[] = {"Classic", "Categories", nullptr};
-const char *const anchorNames[] = {"Right", "Centre", "Left", nullptr};
-const char *const hintPlaceNames[] = {"Off", "In the menu", "Bottom of screen", nullptr};
+const char *const openRightNames[] = {"R3", "R1", "R2", "□键", "△键", nullptr};
+const char *const menuStyleNames[] = {"Classic", "类别", nullptr};
+const char *const anchorNames[] = {"Right", "居中", "Left", nullptr};
+const char *const hintPlaceNames[] = {"Off", "菜单中", "屏幕底部", nullptr};
 
 static_assert(count(openLeftNames) == count(leftButtons) + 1, "every button needs a name");
 static_assert(count(openRightNames) == count(rightButtons) + 1, "every button needs a name");

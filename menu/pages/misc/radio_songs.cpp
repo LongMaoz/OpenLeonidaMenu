@@ -35,7 +35,7 @@ class SongPlayer {
             stop();
         } else if (state_ != State::Nothing && frameNumber() - began_ > patience) {
             stop();
-            showProblem("This song cannot play now.");
+            showProblem("这首歌现在无法播放。");
         }
     }
 
@@ -123,7 +123,7 @@ class SongRows {
 
     [[nodiscard]] List<const Item> items() {
         static constexpr Item none[] = {
-            Info("无歌曲", [](TextWriter &out) { out.append("known by the game"); }),
+            Info("无歌曲", [](TextWriter &out) { out.append("游戏中已知的"); }),
         };
         for (int32_t i = 0; i < size_; i++) {
             songRowItems[i] = Action(rows_[i].label, [](const Item &item) {
@@ -257,11 +257,11 @@ Page allSongsPage = {.title = "所有电台歌曲", .opened = openLetters};
 void skipSong() {
     const StationId station = stationNow();
     if (station == 0) {
-        showProblem("No radio is on.");
+        showProblem("收音机没有打开。");
         return;
     }
     if (!menu::natives::radioSkip.call<bool>(station, menu::natives::radioSongLeft.call<float>(station))) {
-        showProblem("This song cannot be skipped now.");
+        showProblem("现在无法跳过这首歌。");
     }
 }
 

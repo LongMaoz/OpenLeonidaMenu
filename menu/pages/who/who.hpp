@@ -43,10 +43,10 @@ constexpr ol::Item forPlayer(const ol::Item &item) {
     return item.shownWhile(isPlayer);
 }
 constexpr ol::Item forOthers(const ol::Item &item) {
-    return item.shownWhile(isOthers).disabledWhile(isNobody, "Nobody is chosen");
+    return item.shownWhile(isOthers).disabledWhile(isNobody, "没有人被选中");
 }
 constexpr ol::Item forEverybody(const ol::Item &item) {
-    return item.disabledWhile(isNobody, "Nobody is chosen");
+    return item.disabledWhile(isNobody, "没有人被选中");
 }
 
 inline constexpr auto needed = ol::listOf<ol::nearbyNeeds, screenBoxNeeds, menu::natives::pedGroup>;

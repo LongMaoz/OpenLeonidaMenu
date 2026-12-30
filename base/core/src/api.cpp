@@ -68,25 +68,25 @@ struct Refusal {
         : status(status), error(error), message(message) {}
 };
 
-constexpr Refusal pageGone = {404, "page_gone", "This page is not there any more."};
-constexpr Refusal rowGone = {404, "row_gone", "This row is not there any more."};
-constexpr Refusal notInGame = {409, "not_in_game", "The player is not in the game now."};
+constexpr Refusal pageGone = {404, "page_gone", "此页面不再存在。"};
+constexpr Refusal rowGone = {404, "row_gone", "这一行已经不存在了。"};
+constexpr Refusal notInGame = {409, "not_in_game", "该玩家现在不在游戏中。"};
 constexpr Refusal notAvailable = {409, "not_available", "This does not work in this version of the game."};
-constexpr Refusal pictureGone = {404, "picture_gone", "The game does not have this picture."};
-constexpr Refusal menuClosed = {409, "not_now", "The menu is closed."};
-constexpr Refusal buttonUnused = {409, "not_now", "The menu does not use this button now."};
-constexpr Refusal typing = {409, "not_now", "The player is typing on the TV."};
-constexpr Refusal wheelShown = {409, "not_now", "The player is using the wheel."};
-constexpr Refusal listFull = {409, "full", "There is no room for more rows."};
+constexpr Refusal pictureGone = {404, "picture_gone", "游戏里没有这个图。"};
+constexpr Refusal menuClosed = {409, "not_now", "菜单已关闭。"};
+constexpr Refusal buttonUnused = {409, "not_now", "菜单现在不使用此按钮。"};
+constexpr Refusal typing = {409, "not_now", "玩家正在电视上打字。"};
+constexpr Refusal wheelShown = {409, "not_now", "玩家正在使用轮盘。"};
+constexpr Refusal listFull = {409, "full", "没有空间容纳更多行。"};
 constexpr Refusal notAddable = {409, "not_addable",
-                                "This row does not fit there, or its page has other rows each time."};
-constexpr Refusal notListed = {404, "row_gone", "This row is not in the list."};
-constexpr Refusal unknownList = {400, "bad_request", "The menu does not have this list."};
-constexpr Refusal teleporting = {409, "not_now", "The player cannot be moved now."};
-constexpr Refusal unknownButton = {400, "bad_request", "There is no such button."};
-constexpr Refusal unknownWheelPage = {400, "bad_request", "The wheel does not have this page."};
-constexpr Refusal wrongValue = {400, "bad_request", "This row does not take this value."};
-constexpr Refusal nothingToPress = {400, "bad_request", "Pressing does nothing on this row."};
+                                "该行不适合放在那里，或者它的页面每次都有其他行。"};
+constexpr Refusal notListed = {404, "row_gone", "该行不在列表中。"};
+constexpr Refusal unknownList = {400, "bad_request", "菜单上没有这个列表。"};
+constexpr Refusal teleporting = {409, "not_now", "玩家现在无法移动。"};
+constexpr Refusal unknownButton = {400, "bad_request", "没有这样的按钮。"};
+constexpr Refusal unknownWheelPage = {400, "bad_request", "轮子没有这个页面。"};
+constexpr Refusal wrongValue = {400, "bad_request", "该行不采用该值。"};
+constexpr Refusal nothingToPress = {400, "bad_request", "按此行不会执行任何操作。"};
 
 uint32_t pressedButtons;
 bool wasClosed;
@@ -371,7 +371,7 @@ void answerRequest(Navigation &navigation, bool canShow) {
     JsonWriter json(out);
     Refusal refusal = answer(json, navigation, request, canShow);
     if (out.isFull()) {
-        refusal = {500, "too_long", "This page is too long to send."};
+        refusal = {500, "too_long", "此页太长，无法发送。"};
     }
     finishRequest(refusal, out);
 }

@@ -114,12 +114,12 @@ void Chauffeur::call() {
     constexpr float distance = 4.0F; /* metres */
     const Player player = Player::current();
     if (step_ != Step::None) {
-        showProblem("Your chauffeur is already there.");
+        showProblem("你的司机已经在那里了。");
         return;
     }
     vehicle_ = player.vehicle();
     if (!vehicle_ || freeSeat(vehicle_) == seats::driver) {
-        showProblem("Get in a vehicle with a free seat first.");
+        showProblem("首先登上有空座的载具。");
         return;
     }
     const bool isAccepted = requestPerson(
@@ -139,7 +139,7 @@ void Chauffeur::appear(const Person &person) {
     if (!person || step_ != Step::Coming || player.vehicle() != vehicle_) {
         person.remove();
         forget();
-        showProblem("Your chauffeur could not come. Try again.");
+        showProblem("你的司机不能来。再试一次。");
         return;
     }
     driver_ = person;
@@ -162,13 +162,13 @@ void Chauffeur::swap() {
         driver_.enter(vehicle_);
     } else if (isLate()) {
         sendAway();
-        showProblem("There is no room at the wheel.");
+        showProblem("方向盘上没有空间。");
     }
 }
 
 void Chauffeur::sendAway() {
     if (step_ == Step::None) {
-        showProblem("You have no chauffeur.");
+        showProblem("你没有司机。");
         return;
     }
     vehicle_.letEngineStop();
@@ -216,7 +216,7 @@ void Chauffeur::driveToWaypoint() {
     Vec3 waypoint;
     if (!findWaypoint(waypoint)) {
         if (!isOrdered_) {
-            wait("Set a waypoint on the map for your chauffeur.");
+            wait("在地图上为您的司机设置一个路径点。");
             return;
         }
         waypoint = destination_; /* the game takes it off the map close to the end */

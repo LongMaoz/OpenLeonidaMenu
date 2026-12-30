@@ -62,7 +62,7 @@ void RowCopy::update(const RowPath &from) {
     looksUp = nullptr;
     own = {};
     if (!isThere) {
-        TextWriter(label).append(path.name(), " (gone)");
+        TextWriter(label).append(path.name(), "（已失效）");
         item = Info(label, nullptr);
         picture = {};
         return;
@@ -138,7 +138,7 @@ char pinLabel[96];
 const Page *requestedPage;
 bool isBackRequested;
 
-constexpr const char *notForNumbers = "Not for a number";
+constexpr const char *notForNumbers = "不是为了一个号码";
 
 void changeList(RowPaths &paths, bool isOn, const char *full) {
     if (!isOn) {
@@ -183,7 +183,7 @@ void showsWheel(TextWriter &out) {
         out.append(notForNumbers);
         return;
     }
-    out.append(wheelRows.find(added) ? "On" : "Off", ", ", wheelRows.size(), " of ", mostOnWheel, " used");
+    out.append(wheelRows.find(added) ? "On" : "Off", ", ", wheelRows.size(), " / ", mostOnWheel, " 已使用");
 }
 
 Item items[4];
@@ -197,7 +197,7 @@ void openAddTo(const Page & /*page*/) {
     if (isInMenu(quickAccessFeature)) {
         items[size++] = Toggle("快捷入口", isOnQuickAccess)
                             .onChange([] {
-                                changeList(quickAccessPaths(), isOnQuickAccess, "Quick access is full");
+                                changeList(quickAccessPaths(), isOnQuickAccess, "快速访问已满");
                                 isOnQuickAccess = quickAccessPaths().find(added) >= 0;
                             })
                             .about("一个页面有您自己的行，位于主菜单的第一个");
@@ -214,7 +214,7 @@ void openAddTo(const Page & /*page*/) {
         items[size++] = Toggle(pinLabel, isPinned)
                             .id("pin")
                             .onChange([] {
-                                changeList(pinnedPaths(), isPinned, "There is no room for more pinned rows");
+                                changeList(pinnedPaths(), isPinned, "没有空间容纳更多固定行");
                                 isPinned = pinnedPaths().find(added) >= 0;
                             })
                             .about("首先在其自己的页面上显示该行");
@@ -249,7 +249,7 @@ void showAddTo(Navigation &navigation) {
         return;
     }
     if (!canAddRow(navigation)) {
-        showNotice(level.isSteady ? "This row only shows something" : "The rows here change, so they cannot be added");
+        showNotice(level.isSteady ? "这一行只显示一些东西" : "这里的行发生变化，所以无法添加");
         return;
     }
     {
@@ -269,8 +269,8 @@ void showAddTo(Navigation &navigation) {
         }
         isAtOnce = isUsedAtOnce(*row.item);
         TextWriter(addedLabel).append(row.item->label());
-        TextWriter(title).append("Add to: ", addedLabel);
-        TextWriter(pinLabel).append("Pin to top of ", row.on.page->title);
+        TextWriter(title).append("添加到：", addedLabel);
+        TextWriter(pinLabel).append("置顶到 ", row.on.page->title);
     }
     navigation.show(addToPage);
 }

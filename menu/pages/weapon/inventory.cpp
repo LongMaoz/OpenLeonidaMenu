@@ -27,7 +27,7 @@ class Storing {
             triesLeft_ += isWanted(carried) ? 1 : 0;
         }
         if (triesLeft_ == 0) {
-            showProblem("You carry no other guns of your own.");
+            showProblem("您自己没有携带其他枪支。");
         }
     }
 
@@ -44,7 +44,7 @@ class Storing {
             if (stored_ > 0) {
                 showHelp("你的其他武器已存入仓库。");
             } else {
-                showProblem("The game did not accept it.");
+                showProblem("游戏没有接受。");
             }
         }
     }
@@ -77,7 +77,7 @@ void equipNext() {
     const CarriedWeapons carried = carriedWeapons();
     const Weapon held = inventory.currentWeapon();
     if (carried.isEmpty()) {
-        showProblem("You carry no weapon.");
+        showProblem("你没有携带武器。");
         return;
     }
     int32_t next = 0;
@@ -92,7 +92,7 @@ void equipNext() {
 void saveLoadout() {
     const Loadout carried = playerLoadout();
     if (carried.isEmpty()) {
-        showProblem("You carry no weapon.");
+        showProblem("你没有携带武器。");
         return;
     }
     const List<uint32_t> places = loadout;
@@ -110,7 +110,7 @@ void restoreLoadout() {
         }
     }
     if (weapons.isEmpty()) {
-        showProblem("Save a loadout first.");
+        showProblem("首先保存加载。");
     } else {
         giveMissingWeapons(weapons);
     }
@@ -118,7 +118,7 @@ void restoreLoadout() {
 
 void giveParachute() {
     if (!Player::current().inventory().giveItem(ItemId::Parachute)) {
-        showProblem("You have no room for a parachute.");
+        showProblem("你没有空间放降落伞。");
     }
 }
 

@@ -74,7 +74,7 @@ void strikeAim() {
     if (cameraRay(reach, end) && end.hit) {
         strike(end.position);
     } else {
-        showProblem("Look at something closer.");
+        showProblem("看看近一些的东西。");
     }
 }
 
@@ -148,7 +148,7 @@ class Nuke {
         if (blastWaypoint(ExplosionKind::Plane, 1.0F, 0.0F)) {
             blastsLeft_ = blasts;
         } else {
-            showProblem("Set a waypoint on the map first.");
+            showProblem("首先在地图上设置一个航点。");
         }
     }
 
@@ -225,7 +225,7 @@ constexpr Item chaosItems[] = {
     Toggle("混乱模式", chaosOn)
         .needs(needs<launchNeeds, strikeNeeds, natives::vehicleStartEngine>)
         .about("不好的事情一次又一次发生，例如闪电或爆炸"),
-    Number("混乱间隔", chaosSeconds, chaosRange, " s").partOf(chaosOn).about("两个事件之间的时间"),
+    Number("混乱间隔", chaosSeconds, chaosRange, " 秒").partOf(chaosOn).about("两个事件之间的时间"),
     Choice("狂暴行人", pedChaos::choice, pedChaos::names)
         .foundBy("ped chaos riot")
         .needs(needs<nearbyNeeds, fightNeeds>)

@@ -189,13 +189,13 @@ void restore(const Vehicle &vehicle) {
 void copyHandling() {
     const Vehicle vehicle = Player::current().vehicle();
     if (!vehicle) {
-        showProblem("Get in a vehicle first.");
+        showProblem("先上车。");
         return;
     }
     restore(current); /* the sliders come on top of it again */
     handlingCopy.take(vehicle.object());
     if (handlingCopy.isEmpty()) {
-        showProblem("This vehicle has no handling to copy.");
+        showProblem("该载具没有可复制的处理。");
     } else {
         showHelp("已复制。进入另一辆载具并开启“使用复制的操控”。");
     }
@@ -204,7 +204,7 @@ void copyHandling() {
 void changeUseCopied() {
     if (useCopied && handlingCopy.isEmpty()) {
         useCopied = false;
-        showProblem("Copy the handling of a vehicle first.");
+        showProblem("首先复制载具的操作。");
     }
 }
 

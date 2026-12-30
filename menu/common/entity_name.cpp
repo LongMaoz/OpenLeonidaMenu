@@ -25,9 +25,9 @@ const char *kindOf(const Entity &entity) {
     case EntityKind::Vehicle:
         return "Vehicle";
     case EntityKind::Person:
-        return entity.asPerson().isAnimal() ? "Animal" : "Person";
+        return entity.asPerson().isAnimal() ? "Animal" : "人物";
     default:
-        return "Object";
+        return "物体";
     }
 }
 

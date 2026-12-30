@@ -124,7 +124,7 @@ constexpr Item gravityGunItems[] = {
         .needs(needs<cameraRayNeeds, natives::entitySetVelocity, addresses::entityObject>)
         .about("按住R2可以举起你看到的东西，松开则可以扔掉它；只能步行"),
     Number("发射力度", launchPower, powerRange).partOf(gravityGun).about("重力枪投掷的力度有多大"),
-    Number("抓取距离", grabReach, reachRange, " m")
+    Number("抓取距离", grabReach, reachRange, " 米")
         .partOf(gravityGun)
         .about("重力枪能抓取多远的东西"),
     Toggle("拉近或推开", canPull)

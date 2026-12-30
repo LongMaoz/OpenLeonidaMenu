@@ -22,7 +22,7 @@ Lookalike lookalike;
 
 void cloneAppeared(const Person &clone) {
     if (!clone) {
-        showProblem("Your clone did not load. Try again.");
+        showProblem("您的克隆未加载。再试一次。");
         return;
     }
     clones.add(clone);
@@ -50,14 +50,14 @@ void makeClone() {
         .forward = forward * -1.0F,
     };
     if (!requestPerson(request, cloneAppeared)) {
-        showProblem("Wait for the last one to appear.");
+        showProblem("等待最后一位出现。");
     }
 }
 
 void deleteClones() {
     const bool wereOthers = deleteCloneOfMyself();
     if (!clones.removeAll() && !wereOthers) {
-        showProblem("There are no clones.");
+        showProblem("没有克隆人。");
     }
 }
 
@@ -137,18 +137,18 @@ Passengers passengers;
 void Passengers::fillSeats() {
     const Vehicle vehicle = Player::current().vehicle();
     if (!vehicle) {
-        showProblem("Get in a vehicle first.");
+        showProblem("先上车。");
         return;
     }
     if (isLeaving_) {
-        showProblem("Wait until the last ones are out.");
+        showProblem("等到最后一批都出来了。");
         return;
     }
     vehicle_ = vehicle;
     firstSeat_ = seats::passenger;
     isFilling_ = freeSeat() != noSeat;
     if (!isFilling_) {
-        showProblem("There is no free seat.");
+        showProblem("没有空闲座位。");
     }
 }
 
@@ -266,7 +266,7 @@ constexpr Item passengerItems[] = {
     Action("让他们下车",
            [] {
                if (passengers.isEmpty()) {
-                   showProblem("You have no passengers.");
+                   showProblem("你没有乘客。");
                }
                passengers.letOut();
            })

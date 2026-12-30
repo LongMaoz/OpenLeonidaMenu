@@ -303,7 +303,7 @@ void appeared(const Vehicle &vehicle, VehicleResult /*result*/) {
     if (!vehicle) {
         isOn = false;
         giveUpAll();
-        showProblem("The vehicle for your bodyguards did not load. Try another one.");
+        showProblem("你的保镖的载具没有装载。尝试另一个。");
     } else if (!isOn || !cars.add(ConvoyCar(vehicle, false))) {
         vehicle.remove();
     } else if (newPartCount > 0) {
@@ -477,16 +477,16 @@ void addNearestCar() {
     constexpr float nearest = 1.0F; /* metres */
     ConvoyCar *const old = carToReplace();
     if (cars.isFull()) {
-        showProblem("The convoy has no room for another vehicle.");
+        showProblem("车队没有空间容纳另一辆车。");
         return;
     }
     if (!old && !hasGuardWithoutCar()) {
-        showProblem("You need another bodyguard for another vehicle.");
+        showProblem("您需要为另一辆车配备另一名保镖。");
         return;
     }
     const Vehicle vehicle = findParkedCar(nearest, isFreeForConvoy);
     if (!vehicle) {
-        showProblem("There is no empty vehicle nearby.");
+        showProblem("附近没有空车。");
         return;
     }
     if (old) {
@@ -566,7 +566,7 @@ constexpr Item convoyItems[] = {
     Number("每辆载具的保镖数", ridersPerCar, ridersRange)
         .partOf(isOn)
         .about("一辆多少人坐，连司机"),
-    Number("车辆间距", spacing, spacingRange, " m").partOf(isOn).about("他们开车相距多远"),
+    Number("车辆间距", spacing, spacingRange, " 米").partOf(isOn).about("他们开车相距多远"),
     Toggle("掉队时追赶", catchesUp)
         .partOf(isOn)
         .about("当他们迷路时将它们放在您身后的路上"),

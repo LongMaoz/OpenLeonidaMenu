@@ -16,7 +16,7 @@ bool typeSlotName(SlotName &name, void (*named)()) {
     }
     typed = &name;
     whenNamed = named;
-    return typeText("Name", name, [](const char *text) {
+    return typeText("名称", name, [](const char *text) {
         while (*text == ' ') {
             text++;
         }

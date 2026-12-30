@@ -10,16 +10,16 @@ constexpr int32_t none = -1;
 
 /* The right thumb holds R3, so the first ones are for the left hand. */
 constexpr HotkeyButton allButtons[] = {
-    {.button = buttons::padUp, .label = "D-pad Up", .name = "up"},
-    {.button = buttons::padDown, .label = "D-pad Down", .name = "down"},
-    {.button = buttons::padLeft, .label = "D-pad Left", .name = "left"},
-    {.button = buttons::padRight, .label = "D-pad Right", .name = "right"},
+    {.button = buttons::padUp, .label = "方向键上", .name = "up"},
+    {.button = buttons::padDown, .label = "方向键下", .name = "down"},
+    {.button = buttons::padLeft, .label = "方向键左", .name = "left"},
+    {.button = buttons::padRight, .label = "方向键右", .name = "right"},
     {.button = buttons::l1, .label = "L1", .name = "l1"},
     {.button = buttons::l2, .label = "L2", .name = "l2"},
-    {.button = buttons::cross, .label = "Cross", .name = "cross"},
-    {.button = buttons::circle, .label = "Circle", .name = "circle"},
-    {.button = buttons::square, .label = "Square", .name = "square"},
-    {.button = buttons::triangle, .label = "Triangle", .name = "triangle"},
+    {.button = buttons::cross, .label = "×键", .name = "cross"},
+    {.button = buttons::circle, .label = "○键", .name = "circle"},
+    {.button = buttons::square, .label = "□键", .name = "square"},
+    {.button = buttons::triangle, .label = "△键", .name = "triangle"},
 };
 constexpr int32_t buttonCount = count(allButtons);
 
@@ -42,9 +42,9 @@ RowCopy copies[buttonCount];
 
 template <int32_t index> void showsRow(TextWriter &out) {
     if (!RowPath(saved[index])) {
-        out.append("Free");
+        out.append("空闲");
     } else if (asked == index) {
-        out.append(picked ? "Replace " : "Take off ", copies[index].label, "?");
+        out.append(picked ? "替换 " : "脱下 ", copies[index].label, "?");
     } else {
         out.append(copies[index].label);
     }
@@ -52,7 +52,7 @@ template <int32_t index> void showsRow(TextWriter &out) {
 
 void choose(const Item &item);
 
-constexpr const char *explanation = "Hold R3 and R1, in any order, and press the button";
+constexpr const char *explanation = "按住 R3 和 R1（顺序任意），然后按下目标按键";
 
 template <int32_t index> constexpr Item rowFor() {
     return Info(allButtons[index].label, showsRow<index>).onConfirm(choose).about(explanation);
@@ -96,14 +96,14 @@ void choose(const Item &item) {
         showNotice("在菜单任意行按三角键可为该行设置热键");
     } else if (now && now != picked && asked != index) {
         asked = index;
-        say("Press Cross again to ", picked ? "replace" : "take off", " what is there");
+        say("再按 × 键以", picked ? "replace" : "脱下", "当前内容");
     } else if (!picked || now == picked) {
         setHotkey(index, {});
         asked = none;
-        say("R3 + R1 + ", label, " is free now");
+        say("R3 + R1 + ", label, " 现在空闲");
     } else {
         setHotkey(index, picked);
-        say("Now on R3 + R1 + ", label, "");
+        say("现在绑定于 R3 + R1 + ", label, "");
         requestBack();
     }
 }
@@ -134,7 +134,7 @@ Page hotkeyPickPage = {
 
 void pickHotkeyFor(const RowPath &path, const char *label) {
     picked = path;
-    TextWriter(pickTitle).append("Hotkey: ", label);
+    TextWriter(pickTitle).append("快捷键：", label);
     requestPage(hotkeyPickPage);
 }
 

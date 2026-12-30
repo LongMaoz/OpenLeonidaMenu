@@ -33,7 +33,7 @@ People chosenGuards() {
 }
 
 void showNobody() {
-    showProblem(chosenGuard == 0 ? "There are no bodyguards." : "There is no bodyguard with this number.");
+    showProblem(chosenGuard == 0 ? "没有保镖。" : "这个号码没有保镖。");
 }
 
 /* Shows in the world who it is. */
@@ -96,7 +96,7 @@ void dressChosen(uint32_t variant) {
 
 void wearChosen() {
     if (outfits.variant() == 0) {
-        showProblem("There are no other clothes for this one.");
+        showProblem("没有其他衣服适合这一件。");
     } else {
         dressChosen(outfits.variant());
     }
@@ -172,7 +172,7 @@ void WeaponCopy::start() {
     forget();
     weapon_ = Player::current().inventory().currentWeapon();
     if (weapon_ == Weapon::None) {
-        showProblem("Take a weapon in your hands first.");
+        showProblem("先把武器拿在手里。");
         return;
     }
     guards_ = chosenGuards();
@@ -183,7 +183,7 @@ void WeaponCopy::start() {
         }
     }
     if (step_ == Step::None) {
-        showProblem("There is no bodyguard who can carry it.");
+        showProblem("没有保镖可以扛得住。");
     }
 }
 

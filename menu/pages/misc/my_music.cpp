@@ -130,7 +130,7 @@ class MyMusic {
         }
         if (Music::songCount() == 0) {
             char text[96];
-            TextWriter(text).append("Put songs into ", files::music, " first.");
+            TextWriter(text).append("将歌曲放入", files::music, "第一的。");
             showProblem(text);
             return false;
         }
@@ -204,8 +204,8 @@ class MyMusic {
             begin(State::On);
         } else if (hasWaited()) {
             turnOff();
-            showProblem(Player::current().vehicle() ? "The radio did not change to your music."
-                                                    : "On foot this works once a radio has played in a vehicle.");
+            showProblem(Player::current().vehicle() ? "收音机没有改变你的音乐。"
+                                                    : "步行时，一旦收音机在车内播放，此功能就可以工作。");
         }
     }
 
@@ -225,7 +225,7 @@ class MyMusic {
         } else {
             failures_ = 0;
             turnOff();
-            showProblem("None of the songs can be played.");
+            showProblem("所有歌曲都无法播放。");
         }
     }
 
@@ -315,7 +315,7 @@ Page songsPage = {.title = "选择歌曲", .opened = openSongs};
 
 void openSongs(const Page & /*page*/) {
     static constexpr Item none[] = {
-        Info("无歌曲", [](TextWriter &out) { out.append("in the folder"); }),
+        Info("无歌曲", [](TextWriter &out) { out.append("在文件夹中"); }),
     };
     const auto count = clamp<int32_t>(Music::songCount(), 0, mostSongRows);
     for (int32_t i = 0; i < count; i++) {

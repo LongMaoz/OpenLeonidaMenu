@@ -17,7 +17,7 @@ void SavedSlots::open() {
 
 void SavedSlots::write(TextWriter &out, int32_t slot) const {
     if (kind_.isEmpty(slot)) {
-        out.append("Empty");
+        out.append("空");
     } else if (slots_[slot].name[0] != '\0') {
         out.append(slots_[slot].name);
     } else {
@@ -39,7 +39,7 @@ void SavedSlots::confirm(int32_t number) {
     Slot &slot = slots_[number];
     const int32_t act = isMenuOpen() ? slot.act : Use;
     if (kind_.isEmpty(number)) {
-        showProblem("This slot is empty.");
+        showProblem("该插槽是空的。");
     } else if (act == Replace) {
         replace(slot);
     } else if (act == Rename) {
@@ -65,7 +65,7 @@ void SavedSlots::rename(Slot &slot) {
     slot.act = Use;
     named = this;
     if (!typeSlotName(slot.name, [] { named->writeLabels(); })) {
-        showProblem("The keyboard cannot open now.");
+        showProblem("现在键盘打不开。");
     }
 }
 
@@ -100,13 +100,13 @@ void SavedSlots::saveNew() {
         return;
     }
     if (slot == slots_.size()) {
-        showProblem("There is no room for more. Replace or clear one of them.");
+        showProblem("没有空间容纳更多了。更换或清除其中之一。");
         return;
     }
     kind_.save(slot);
     slots_[slot].name[0] = '\0';
     writeLabels();
     char text[sizeof(SlotName) + 16];
-    TextWriter(text).append("Saved: ", slots_[slot].label);
+    TextWriter(text).append("已保存：", slots_[slot].label);
     showHelp(text);
 }

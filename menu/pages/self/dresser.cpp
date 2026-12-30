@@ -35,7 +35,7 @@ void Dresser::want(const ClothesPiece &piece) {
 void Dresser::undo() {
     static ClothesPiece room[mostClothesOnPerson];
     if (before_.isEmpty() || Player::current() != wornBy_) {
-        showProblem("There is nothing to undo.");
+        showProblem("没有什么可以撤销的。");
         return;
     }
     for (const ClothesPiece &piece : clothes().pieces(room)) {
@@ -132,6 +132,6 @@ void Dresser::frame() {
     wanted_.clear();
     changes_++;
     if (!clothes().change({room, added}, {emptied, emptiedCount})) {
-        showProblem("The game did not accept these clothes.");
+        showProblem("游戏不接受这些衣服。");
     }
 }

@@ -100,7 +100,7 @@ void prepareDelivery() {
 void orderDelivery(const OwnedVehicle &vehicle, VehicleModel model) {
     constexpr uint32_t orderEvent = 0x8ae82c70;
     if (service != 0 && (memory::read<uint32_t>(service + serviceState) & isDelivering) != 0) {
-        showProblem("Another vehicle is on its way. Wait a moment.");
+        showProblem("另一辆车正在路上。稍等。");
         return;
     }
     const DeliveryOrder order = {

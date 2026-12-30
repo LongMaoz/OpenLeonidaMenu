@@ -37,7 +37,7 @@ void fillWhenWorn() {
             filling.cancel();
         } else if (++tries == mostTries) {
             filling.cancel();
-            showProblem("The game did not fill this armour.");
+            showProblem("游戏并没有填补这个盔甲。");
         }
     });
 }
@@ -50,7 +50,7 @@ void refillArmour() {
     if (putOnArmour(player)) {
         fillWhenWorn();
     } else {
-        showProblem("You cannot put on armour now.");
+        showProblem("现在你不能穿上盔甲。");
     }
 }
 

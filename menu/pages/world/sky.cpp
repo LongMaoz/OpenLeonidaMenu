@@ -346,7 +346,7 @@ constexpr Item blackHoleItems[] = {
         .partOf(holeOn)
         .needs(holeNeeds)
         .about("黑洞不顾一切"),
-    Number("黑洞距离", holeDistance, distanceRange, " m")
+    Number("黑洞距离", holeDistance, distanceRange, " 米")
         .partOf(holeOn)
         .needs(holeNeeds)
         .about("距离你有多远"),

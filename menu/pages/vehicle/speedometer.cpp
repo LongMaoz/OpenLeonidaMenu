@@ -27,7 +27,7 @@ const char *const unitNames[] = {"Off", "km/h", "mph", nullptr};
 
 int32_t place;
 const char *const placeNames[] = {
-    "Bottom right", "Bottom centre", "Right, middle", "Top right", "Left, above the map", nullptr,
+    "右下角", "底部中心", "右、中", "右上", "地图上方左侧", nullptr,
 };
 static_assert(count(placeNames) == count(boxes) + 1, "one name for each place");
 
@@ -50,7 +50,7 @@ void draw() {
     box.y -= static_cast<float>(height) * step;
     const TextSpan spans[] = {
         {.text = number, .size = 110, .color = white},
-        {.text = unit == inKmh ? " km/h" : " mph", .size = 48, .color = grey},
+        {.text = unit == inKmh ? " km/h" : "英里/小时", .size = 48, .color = grey},
     };
     showOverlayText(box, spans);
 }

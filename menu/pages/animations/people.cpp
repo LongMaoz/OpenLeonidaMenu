@@ -182,7 +182,7 @@ Doing doingOf(const Person &person) {
 }
 
 void explainNobody() {
-    showProblem(who::isNobody ? "Nobody is chosen." : "There is nobody on foot to do it.");
+    showProblem(who::isNobody ? "没有人被选中。" : "没有人步行去做这件事。");
 }
 
 void stopPeople() {

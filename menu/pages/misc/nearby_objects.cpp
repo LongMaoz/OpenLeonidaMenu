@@ -49,7 +49,7 @@ void goThere() {
     if (const Entity object = pick.one()) {
         Player::teleport(objectPosition(object.object()) + beside);
     } else {
-        showProblem("There is nothing nearby to use this on.");
+        showProblem("附近没有什么可以使用这个的。");
     }
 }
 
@@ -67,7 +67,7 @@ void copy() {
     if (const Entity object = pick.one()) {
         spawnObject(object.model());
     } else {
-        showProblem("There is nothing nearby to use this on.");
+        showProblem("附近没有什么可以使用这个的。");
     }
 }
 
@@ -134,31 +134,31 @@ constexpr Item items[] = {
     nearbyPick::radiusItem,
     nearbyPick::who<pick>,
     Section("移动"),
-    NearbySwitch::item<carried>("Carry in front of me", moveNeeds).about("它会一直伴随着您，直到您将其关闭为止"),
-    action<pick, bring>("Teleport to me", needs<needed, natives::entitySetPosition>),
+    NearbySwitch::item<carried>("带到我面前", moveNeeds).about("它会一直伴随着您，直到您将其关闭为止"),
+    action<pick, bring>("传送到我身边", needs<needed, natives::entitySetPosition>),
     Action("将我传送到此", goThere)
         .needs(needs<needed, Player::teleportNeeds>)
         .about("只有你在移动，物体却没有移动"),
-    action<pick, kick>("Kick", moveNeeds).about("它飞离你而去"),
+    action<pick, kick>("踢", moveNeeds).about("它飞离你而去"),
     action<pick, jump>("Jump", moveNeeds).about("它跳到空中一次"),
     action<pick, launch>("Launch into the sky", moveNeeds),
-    action<pick, putOnGround>("Put on the ground", needs<needed, natives::entitySetPosition, natives::surfaceHeight>)
+    action<pick, putOnGround>("放在地上", needs<needed, natives::entitySetPosition, natives::surfaceHeight>)
         .about("对于一个悬挂在空中的人来说"),
-    NearbySwitch::item<orbiting>("Fly around me", moveNeeds).about("它在 4 m 外围绕着您转"),
-    NearbySwitch::item<pulled>("Pull to me", moveNeeds).about("它飞向你并停在 5 m 外"),
+    NearbySwitch::item<orbiting>("在我周围飞翔", moveNeeds).about("它在 4 m 外围绕着您转"),
+    NearbySwitch::item<pulled>("拉到我身边", moveNeeds).about("它飞向你并停在 5 m 外"),
     NearbySwitch::item<floating>("No gravity", moveNeeds).foundBy("zero").about("它漂浮在它所在的地方"),
     NearbySwitch::item<spinning>("Spin", moveNeeds),
     Section("开关"),
     NearbySwitch::item<frozen>("Freeze", needs<needed, menu::natives::entityHold>)
         .about("它停留在原处，也在空中"),
-    NearbySwitch::item<passable>("Walk through it", needs<needed, menu::natives::entityCollision>)
+    NearbySwitch::item<passable>("走过它", needs<needed, menu::natives::entityCollision>)
         .about("人、车、子弹也穿过它"),
     NearbySwitch::item<invisible>("Invisible", needs<needed, natives::entityVisible>),
     NearbySwitch::item<seeThrough>("See-through", needs<nearbyActs::seeThroughNeeds>),
     Section("摧毁"),
     action<pick, nearbyActs::explode>("Explode", needs<needed, natives::pedExplosion>),
-    action<pick, nearbyActs::setOnFire>("Set on fire", needs<nearbyActs::burnNeeds>),
-    action<pick, nearbyActs::putOut>("Put out the fire", needs<nearbyActs::burnNeeds>),
+    action<pick, nearbyActs::setOnFire>("放火烧", needs<nearbyActs::burnNeeds>),
+    action<pick, nearbyActs::putOut>("把火扑灭", needs<nearbyActs::burnNeeds>),
     Section("其他"),
     Action("复制", copy).needs(needs<needed, propNeeds>).about("在它旁边放另一张"),
     action<pick, nearbyActs::remove>("Remove", needs<needed, Entity::removeNeeds>).about("把它带离世界"),

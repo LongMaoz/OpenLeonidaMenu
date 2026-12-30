@@ -124,19 +124,19 @@ bool spin;
 
 int32_t trick;
 const char *const trickNames[] = {
-    "Kickflip", "Backflip", "Bunny hop", "360 spin", "Launch", "Front flip", "Slingshot", nullptr,
+    "踢脚翻", "后空翻", "兔子跳", "360 度旋转", "发射", "前翻", "弹弓", nullptr,
 };
 static_assert(count(trickNames) == count(tricks) + 2, "one name for each trick, and the slingshot");
 
 int32_t speedLimit;
 
 int32_t balance;
-const char *const balanceNames[] = {"Off", "Wheelie", "Stoppie", "Two wheels, left", "Two wheels, right", nullptr};
+const char *const balanceNames[] = {"Off", "前轮离地", "斯托皮", "两个轮子，左边", "两个轮子，右侧", nullptr};
 
 void runTrick() {
     const Vehicle vehicle = Player::current().vehicle();
     if (!vehicle) {
-        showProblem("Get in a vehicle first.");
+        showProblem("先上车。");
         return;
     }
     doTrick(vehicle, trick);

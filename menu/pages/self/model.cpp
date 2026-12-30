@@ -178,7 +178,7 @@ bool wear(uint64_t model, uint32_t variant) {
         return false;
     }
     if (loading || isBodyLoading()) {
-        showProblem("Wait for the last one to load.");
+        showProblem("等待最后一张加载。");
         return false;
     }
     wanted = {.model = model, .variant = variant};
@@ -190,7 +190,7 @@ bool wear(uint64_t model, uint32_t variant) {
     loading = Outfit::startLoading(model, variant);
     loadStart = frameNumber();
     if (!loading) {
-        showProblem("The game does not have this one.");
+        showProblem("游戏里没有这个。");
         return false;
     }
     return true;
@@ -218,7 +218,7 @@ void wearLoaded() {
         return;
     }
     if (Player::current() != wearer) {
-        showProblem("You are somebody else now. Choose again.");
+        showProblem("你现在是另一个人了。再次选择。");
     } else if (loading.isLoaded()) {
         if (keepWeapons) {
             weaponKeeper.remember();
@@ -232,7 +232,7 @@ void wearLoaded() {
     } else if (frameNumber() - loadStart < mostLoadFrames) {
         return;
     } else {
-        showProblem("It did not load. Try again.");
+        showProblem("它没有加载。再试一次。");
     }
     loading.release();
     loading = {};
@@ -250,7 +250,7 @@ Task afterReturn; /* what waits until the player is in their own body */
 
 void becomeWhole(uint64_t model, void (*before)() = nullptr) {
     if (loading || dressing || isBodyLoading()) {
-        showProblem("Wait for the last one to load.");
+        showProblem("等待最后一张加载。");
     } else if (playAsWhole(model, before)) {
         afterReturn.cancel();
     }
@@ -275,7 +275,7 @@ void playAs(uint64_t model, uint32_t variant) {
     } else if (const char *const reason = reasonToStay()) {
         showProblem(reason);
     } else if (loading || isBodyLoading()) {
-        showProblem("Wait for the last one to load.");
+        showProblem("等待最后一张加载。");
     } else if (returnToOwnBody()) {
         next = {.model = model, .variant = variant};
         afterReturn = Scheduler::later({.frames = returnFrames}, [] { wear(next.model, next.variant); });
@@ -673,7 +673,7 @@ const char *nameOfModel(uint64_t model) {
             }
         }
     }
-    return "Without a name";
+    return "没有名字";
 }
 
 void changeFavourite() {
@@ -686,7 +686,7 @@ void changeFavourite() {
         if (favourites::add(model)) {
             showHelp("已加入收藏。");
         } else {
-            showProblem("There is no room for more favourites.");
+            showProblem("没有空间容纳更多的最爱。");
         }
     }
 }
@@ -708,7 +708,7 @@ void openFavourites(const Page & /*page*/) {
     };
     catalog.openGroup(favouritesPage, 0);
     if (size == 0) {
-        showProblem("You have no favourite characters yet.");
+        showProblem("您还没有最喜欢的角色。");
     }
 }
 
@@ -731,7 +731,7 @@ void wearReadyMade(const CatalogEntry &entry) {
         isAnyDressed |= othersDresser.wear(person, variant);
     }
     if (!isAnyDressed) {
-        showProblem("Nobody you chose has these clothes.");
+        showProblem("你选择的人都没有这些衣服。");
     }
 }
 

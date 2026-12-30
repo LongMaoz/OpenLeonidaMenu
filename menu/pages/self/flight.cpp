@@ -189,7 +189,7 @@ class Smash {
     void start() {
         const Player player = Player::current();
         if (player.vehicle()) {
-            showProblem("Get out of the vehicle first.");
+            showProblem("先下车。");
         } else if (step_ == Step::None) {
             player.setFrozen(true);
             lifted_ = 0.0F;
@@ -296,7 +296,7 @@ void throwAll() {
     constexpr float speed = 45.0F; /* metres per second */
     constexpr Vec3 upwards = {.z = 3.0F};
     if (floating.isEmpty()) {
-        showProblem("No vehicles float around you.");
+        showProblem("您周围没有载具漂浮。");
     }
     for (const Entity &vehicle : floating) {
         vehicle.setVelocity((cameraForward() * speed) + upwards);

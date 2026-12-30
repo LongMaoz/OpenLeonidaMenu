@@ -230,7 +230,7 @@ void open(const Page & /*page*/) {
 /* The vehicle to change, or an empty one. */
 Vehicle vehicleToChange() {
     if (!shown) {
-        showProblem("Get in a vehicle first.");
+        showProblem("先上车。");
     }
     return shown;
 }
@@ -314,12 +314,12 @@ constexpr Item items[] = {
         .onChange(showValues)
         .needs(partNeeds)
         .about("下面的行改变的轮子"),
-    measureItem("Ride height", 0).about("您的载具距道路有多高"),
-    measureItem("Camber", 1).about("车轮向内或向外倾斜多远"),
-    measureItem("Track width", 2).about("左右轮距离是多少"),
-    measureItem("Rim size", 3).about("车轮的金属部分，不含轮胎"),
-    measureItem("Wheel size", 4).about("整个轮子，连轮胎"),
-    measureItem("Wheel width", widthMeasure).about("每个轮子有多宽"),
+    measureItem("行驶高度", 0).about("您的载具距道路有多高"),
+    measureItem("外倾角", 1).about("车轮向内或向外倾斜多远"),
+    measureItem("轨道宽度", 2).about("左右轮距离是多少"),
+    measureItem("轮圈尺寸", 3).about("车轮的金属部分，不含轮胎"),
+    measureItem("车轮尺寸", 4).about("整个轮子，连轮胎"),
+    measureItem("轮宽", widthMeasure).about("每个轮子有多宽"),
     Section("轮胎"),
     Choice("轮胎颜色", tyreColour, tyreColourNames)
         .onChange(changeTyreColour)

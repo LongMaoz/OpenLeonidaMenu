@@ -58,13 +58,13 @@ class ClothesChange {
                 remember(person);
             }
             if (!person.clothes().strip()) {
-                showProblem("No ped was stripped");
+                showProblem("没有 ped 被剥离");
             }
             return;
         }
         const Undressed *const saved = savedFor(person);
         if (saved && !person.clothes().change(saved->garments, {})) {
-            showProblem("The game did not accept these clothes.");
+            showProblem("游戏不接受这些衣服。");
         }
     }
 
@@ -153,7 +153,7 @@ void stripMe() {
 
 void dressMe() {
     if (!clothesChange.dress(Player::current())) {
-        showProblem("There are no clothes to put back.");
+        showProblem("没有衣服可以放回去。");
     }
 }
 
@@ -161,7 +161,7 @@ void stripBodyguards() {
     strippedGuards = 0;
     eachGuard(addGuardToStrip);
     if (strippedGuards == 0) {
-        showProblem("There are no bodyguards.");
+        showProblem("没有保镖。");
     }
 }
 
@@ -212,7 +212,7 @@ void chooseTwerk() {
         }
     }
     if (twerkPeople.isEmpty()) {
-        showProblem("There is nothing nearby to use this on.");
+        showProblem("附近没有什么可以使用这个的。");
         return;
     }
     twerkLoader.load(twerkClip);

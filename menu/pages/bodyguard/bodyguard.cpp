@@ -78,7 +78,7 @@ void appeared(const Person &guard) {
         }
     } else {
         wanted = 0;
-        showProblem("The bodyguard did not load. Try again.");
+        showProblem("保镖没有加载。再试一次。");
     }
 }
 
@@ -294,7 +294,7 @@ void changeFollowing() {
 void giveWeapon() {
     guards.forgetGone();
     if (guards.isEmpty() || guardWeapon() == Weapon::None) {
-        showProblem("Choose a weapon and get a bodyguard first.");
+        showProblem("首先选择武器并获得保镖。");
     }
     eachGuard([](const Person &guard) { arming.give(guard, guardWeapon()); });
 }
@@ -311,21 +311,21 @@ void reviveNear() {
         }
     });
     if (!any) {
-        showProblem("There is nobody dead next to you.");
+        showProblem("你身边没有人死。");
     }
 }
 
 void deleteOne() {
     guards.forgetGone();
     if (!guards.remove(chosen - 1)) {
-        showProblem("There is no bodyguard with that number.");
+        showProblem("这个号码没有保镖。");
     }
 }
 
 void deleteAll() {
     wanted = 0;
     if (!guards.removeAll()) {
-        showProblem("There are no bodyguards.");
+        showProblem("没有保镖。");
     }
 }
 
@@ -365,7 +365,7 @@ void sendAway() {
     }
     forgetOrders();
     if (people.isEmpty()) {
-        showProblem("Nobody follows you.");
+        showProblem("没有人跟随你。");
     }
 }
 
@@ -375,7 +375,7 @@ void deleteCompanions() {
         person.remove();
     }
     if (people.isEmpty()) {
-        showProblem("Nobody follows you.");
+        showProblem("没有人跟随你。");
     }
 }
 
@@ -385,7 +385,7 @@ void takeAlong() {
     vehicle = Player::current().vehicle();
     guards.forgetGone();
     if (!vehicle || guards.isEmpty()) {
-        showProblem("Get in a vehicle and get a bodyguard first.");
+        showProblem("上车并先找保镖。");
         return;
     }
     eachGuard([](const Person &guard) {
@@ -449,7 +449,7 @@ void chooseModel(const CatalogEntry &entry) {
 }
 
 void writeModel(TextWriter &out) {
-    out.append(model && !randomModels ? personName(model->id) : "Random");
+    out.append(model && !randomModels ? personName(model->id) : "随机");
 }
 
 extern Page modelPage;
@@ -511,10 +511,10 @@ constexpr Item guardBehaviourItems[] = {
     Toggle("等我开火后再开火", holdFire)
         .needs(needs<menu::natives::pedShooting>)
         .about("他们在您最后一次射击后 10 秒再次停止"),
-    Number("保持在范围内", chaseDistance, chaseRange, " m")
+    Number("保持在范围内", chaseDistance, chaseRange, " 米")
         .about("当他们离你比这更远时他们就会回来"),
     Choice("队形", formation, formationNames).needs(needs<formationNeeds>).about("他们如何与你同行"),
-    Number("彼此间距", spacing, spacingRange, " m")
+    Number("彼此间距", spacing, spacingRange, " 米")
         .partOf([] { return formation != 0; })
         .about("对于队形：他们彼此走多远"),
 };

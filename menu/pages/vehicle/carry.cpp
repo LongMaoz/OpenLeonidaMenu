@@ -88,14 +88,14 @@ void drop() {
 bool pickUp(Mode wanted) {
     const Vehicle carrier = Player::current().lastVehicle();
     if (wanted != Mode::Above && !carrier) {
-        showProblem("Get in a vehicle first.");
+        showProblem("先上车。");
         return false;
     }
     if (!carried) {
         carried = nearestVehicle();
     }
     if (!carried) {
-        showProblem("There is no vehicle near you.");
+        showProblem("您附近没有载具。");
         return false;
     }
     if (wanted != Mode::Above) {
@@ -133,7 +133,7 @@ void dropWhatIsLeft() {
 } // namespace
 
 int32_t mode;
-const char *const modeNames[] = {"Off", "Above me", "On my roof", "Behind me", nullptr};
+const char *const modeNames[] = {"Off", "在我之上", "在我的屋顶上", "在我身后", nullptr};
 
 void reset() {
     carried = {};

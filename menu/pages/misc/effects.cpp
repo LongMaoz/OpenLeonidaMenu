@@ -135,19 +135,19 @@ constexpr Item slider(const char *label, PictureEffect &effect, const IntRange &
 
 constexpr Item pictureItems[] = {
     Action("重置画面", reset).needs(pictureNeeds).about("下面的每个滑块又恢复正常了"),
-    slider("Exposure", exposure, fromMiddle).about("图片有多亮"),
-    slider("Contrast", contrast, fromMiddle).about("亮与暗的区别"),
-    slider("Highlights", highlights, fromMiddle).about("图片中明亮的部分"),
-    slider("Shadows", shadows, fromHalf).about("图片的暗部"),
-    slider("Saturation", saturation, fromHalf).about("颜色有多浓"),
-    slider("Sharpness", sharpness, fromZero).about("让边缘更清晰"),
-    slider("Grain", grain, fromZero).about("小点，就像老电影中一样"),
-    slider("Temperature", temperature, fromMiddle).about("从冷蓝色到暖橙色"),
-    slider("Tint", tint, fromMiddle).about("从绿色到粉色"),
-    slider("Gamma", gamma, fromHalf).about("明与暗之间的东西有多亮"),
-    slider("Lens flare", lensFlare, fromHalf).about("当您看太阳或灯时出现光斑"),
-    slider("Bloom", bloom, fromHalf).about("有多少明亮的东西会发光"),
-    slider("Coloured edges", aberration, fromZero)
+    slider("接触", exposure, fromMiddle).about("图片有多亮"),
+    slider("对比", contrast, fromMiddle).about("亮与暗的区别"),
+    slider("亮点", highlights, fromMiddle).about("图片中明亮的部分"),
+    slider("阴影", shadows, fromHalf).about("图片的暗部"),
+    slider("饱和", saturation, fromHalf).about("颜色有多浓"),
+    slider("清晰度", sharpness, fromZero).about("让边缘更清晰"),
+    slider("粮食", grain, fromZero).about("小点，就像老电影中一样"),
+    slider("温度", temperature, fromMiddle).about("从冷蓝色到暖橙色"),
+    slider("着色", tint, fromMiddle).about("从绿色到粉色"),
+    slider("伽玛", gamma, fromHalf).about("明与暗之间的东西有多亮"),
+    slider("镜头光晕", lensFlare, fromHalf).about("当您看太阳或灯时出现光斑"),
+    slider("盛开", bloom, fromHalf).about("有多少明亮的东西会发光"),
+    slider("彩色边缘", aberration, fromZero)
         .foundBy("chromatic aberration")
         .about("物体周围有一条颜色线，就像廉价视角一样"),
 };

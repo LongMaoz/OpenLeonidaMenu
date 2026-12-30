@@ -126,7 +126,7 @@ static_assert(sizeof(SafeGroup) == 0x890, "a group must match the game");
 class SafeCodes {
   public:
     void press() {
-        if (isRunning_ || !question_.confirms("This stays in your save. Press again to learn all safe codes.")) {
+        if (isRunning_ || !question_.confirms("这会保留在您的保存中。再按一次即可了解所有安全代码。")) {
             return;
         }
         isRunning_ = true;
@@ -150,7 +150,7 @@ class SafeCodes {
         }
         if (next_ >= places) {
             isRunning_ = false;
-            showHelp(learned_ > 0 ? "You know all safe codes now." : "There is no safe code left to learn.");
+            showHelp(learned_ > 0 ? "您现在知道所有安全密码了。" : "没有安全代码可供学习。");
         }
     }
 

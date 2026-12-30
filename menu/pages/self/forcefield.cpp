@@ -101,10 +101,10 @@ constexpr Item forcefieldItems[] = {
         .needs(needs<nearbyNeeds, natives::entitySetVelocity, natives::vehicleExplode, natives::entitySetHealth,
                      natives::explosion>)
         .about("适用于您周围的载具和人员"),
-    Number("载具范围", vehicleRange, vehicleRanges, " m")
+    Number("载具范围", vehicleRange, vehicleRanges, " 米")
         .partOf(isForcefieldOn)
         .about("停放距离超过约20m的载具不移动"),
-    Number("人物范围", personRange, personRanges, " m")
+    Number("人物范围", personRange, personRanges, " 米")
         .partOf(isForcefieldOn)
         .about("人们必须离得有多近才能感受到它"),
     Number("推动速度", pushSpeed, speedRange, " m/s")

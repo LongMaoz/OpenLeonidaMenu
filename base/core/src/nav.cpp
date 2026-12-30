@@ -682,7 +682,7 @@ uint32_t hashOfValue(const Item &item) {
 
 void writeItemValue(const Item &item, TextWriter &out) {
     if (!item.isAvailable()) {
-        out.append("Unavailable");
+        out.append("不可用");
         return;
     }
     if (item.shownText()) {

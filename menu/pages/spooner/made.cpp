@@ -30,7 +30,7 @@ void bring(const Entity &entity) {
     constexpr Vec3 above = {.z = 1.0F};
     const Player player = Player::current();
     if (entity == player.vehicle()) {
-        showProblem("You are in it.");
+        showProblem("你就在其中。");
         return;
     }
     entity.setPosition(alongGround(player.position(), player.forward().horizontal() * distance) + above);
@@ -58,7 +58,7 @@ class MadeRows {
                 Choice(row.label, row.act, acts).with(&row).onConfirm(use).needs(needs<madeNeeds, natives::entityMove>);
         }
         if (rows_.isEmpty()) {
-            items_[used++] = Info("无", [](TextWriter &out) { out.append("added yet"); });
+            items_[used++] = Info("无", [](TextWriter &out) { out.append("尚未添加"); });
         }
         items_[used++] = Action("再看一次", collectAgain).needs(needs<madeNeeds>).about("再次填写此列表");
         items_[used++] = Action("全部移除", removeAll)
@@ -100,8 +100,8 @@ class MadeRows {
     static void removeAll() {
         static SecondPress press;
         if (rows().rows_.isEmpty()) {
-            showProblem("There is nothing to remove.");
-        } else if (press.confirms("Press again to remove all of them.")) {
+            showProblem("没有什么可以删除的。");
+        } else if (press.confirms("再次按下即可将其全部删除。")) {
             for (const Row &row : rows().rows_) {
                 row.entity.remove();
             }
@@ -118,7 +118,7 @@ class MadeRows {
         } else if (row.act == Bring) {
             bring(row.entity);
         } else if (!row.entity.remove()) {
-            showProblem("You are in it.");
+            showProblem("你就在其中。");
         }
     }
 

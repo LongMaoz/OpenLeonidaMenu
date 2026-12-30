@@ -22,7 +22,7 @@ int32_t dirt; /* percent */
 Vehicle vehicleToFix() {
     const Vehicle vehicle = Player::current().lastVehicle();
     if (!vehicle) {
-        showProblem("Get in a vehicle first.");
+        showProblem("先上车。");
     }
     return vehicle;
 }
@@ -69,7 +69,7 @@ constexpr Item getVehicleItems[] = {
     Choice("伪装我的载具", disguise::choice, disguise::names)
         .needs(needs<disguise::needs>)
         .about("它看起来像这个物体，但驱动一如既往"),
-    Number("伪装高度", disguise::height, disguise::heightRange, " cm")
+    Number("伪装高度", disguise::height, disguise::heightRange, " 厘米")
         .partOf([] { return disguise::choice != 0; })
         .needs(needs<disguise::needs>)
         .about("向上或向下移动对象，直到看起来正确为止"),

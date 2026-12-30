@@ -12,7 +12,7 @@ namespace {
 constexpr int32_t mostNames = 128;
 constexpr char folder[] = "themes/"; /* before the saved name of a theme of the player */
 constexpr size_t folderLength = sizeof folder - 1;
-constexpr char missingNote[] = " (missing)";
+constexpr char missingNote[] = "（缺失）";
 
 int32_t owns; /* how many themes the player has */
 

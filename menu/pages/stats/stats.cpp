@@ -18,7 +18,7 @@ class Deposit {
   public:
     void start(Account account, int64_t amount) {
         if (isBusy()) {
-            showProblem("The last amount is still being added.");
+            showProblem("最后的金额仍在添加中。");
             return;
         }
         account_ = account;
@@ -37,9 +37,9 @@ class Deposit {
         const int64_t most = player.mostToAdd(account_);
         const int64_t part = left_ < most ? left_ : most;
         if (most <= 0) {
-            stop("The bank account is full.");
+            stop("银行账户已满。");
         } else if (!player.addMoney(part, account_)) {
-            stop("The game did not accept the money.");
+            stop("游戏不接受金钱。");
         } else {
             left_ -= part;
             next_ = frameNumber() + framesBetween;
@@ -100,7 +100,7 @@ void take(Account account, MoneyLock &lock) {
     if (wanted > 0 && player.takeMoney(wanted, account)) {
         lock.keep(money - wanted);
     } else {
-        showProblem("The game did not take the money.");
+        showProblem("游戏没拿钱。");
     }
 }
 

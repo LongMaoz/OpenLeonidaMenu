@@ -236,9 +236,9 @@ Input withoutButtons(Input from, uint32_t buttons) {
 void greet() {
     char text[160];
     TextWriter out(text);
-    out.append("~b~", version::menuName, "~s~ v", version::menu, " loaded~n~Press ");
+    out.append("~b~", version::menuName, "~s~ v", version::menu, " 已加载~n~按 ");
     writeOpenComboHelp(out);
-    out.append(" to open");
+    out.append("打开");
     if (showHelp(text)) {
         log("[ol] ready to play, help text shown");
         greeted = true;
@@ -357,7 +357,7 @@ bool updateNavigation(bool canShow) {
             log("[ol] menu opened");
         }
         if (events.searched) {
-            typeText("Search", lastSearch(),
+            typeText("搜索", lastSearch(),
                      [](const char *text) { navigation.show(search(navigation.searchedPage(), text)); });
         }
         if (events.typed) {

@@ -337,7 +337,7 @@ constexpr Item items[] = {
         .needs(needs<aimbotNeeds>)
         .about("Assist 拉动的力度，以及靠近目标时右摇杆的减慢程度"),
     Number("锁定柔和度", smoothness, smoothRange)
-        .shows(lowestIs<"At once">)
+        .shows(lowestIs<"立刻">)
         .partOf(locksOn)
         .needs(needs<aimbotNeeds>)
         .about("更高的速度更慢地转向新目标"),
@@ -361,7 +361,7 @@ constexpr Item items[] = {
         .partOf(needsTarget)
         .withoutPosition()
         .about("目标距离十字线有多远；辅助视线永远不会超过 6 度"),
-    Number("最大距离", targetRules.reach, reachRange, " m")
+    Number("最大距离", targetRules.reach, reachRange, " 米")
         .partOf(needsTarget)
         .about("谁离得远，谁就不是目标"),
     Toggle("仅敌人", targetRules.enemiesOnly).partOf(needsTarget).about("只有攻击你的人"),

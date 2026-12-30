@@ -110,7 +110,7 @@ void fightEachOther() {
         fight(people[i].asPerson(), people[i - 1].asPerson());
     }
     if (people.size() < 2) {
-        showProblem("It takes two to fight.");
+        showProblem("需要两个人才能战斗。");
     }
 }
 
@@ -247,38 +247,38 @@ constexpr Item items[] = {
     nearbyPick::radiusItem,
     nearbyPick::who<pick>,
     Section("行为"),
-    NearbySwitch::item<coming>("Come to me", needs<nearbyPick::needed, natives::pedWalkTo>)
+    NearbySwitch::item<coming>("到我这里来", needs<nearbyPick::needed, natives::pedWalkTo>)
         .about("他们会一直跑向你，直到你把它关掉"),
     NearbySwitch::item<following>("Follow me", needs<nearbyPick::needed, Person::followNeeds>)
         .about("他们像朋友一样与你同行"),
-    action<pick, walkAway>("Walk away", needs<nearbyPick::needed, menu::natives::pedWander>)
+    action<pick, walkAway>("走开", needs<nearbyPick::needed, menu::natives::pedWander>)
         .about("他们继续他们的一天"),
-    action<pick, scare>("Run away from me", needs<nearbyPick::needed, menu::natives::pedFlee>),
-    action<pick, cower>("Cower", needs<nearbyPick::needed, menu::natives::pedCower>)
+    action<pick, scare>("逃离我", needs<nearbyPick::needed, menu::natives::pedFlee>),
+    action<pick, cower>("退缩", needs<nearbyPick::needed, menu::natives::pedCower>)
         .about("他们害怕地低头10秒"),
-    NearbySwitch::item<ducking>("Duck", needs<nearbyPick::needed, menu::natives::pedDuck>)
+    NearbySwitch::item<ducking>("鸭子", needs<nearbyPick::needed, menu::natives::pedDuck>)
         .about("它们会一直保持不动，直到您将其关闭为止"),
-    action<pick, attackPlayer>("Attack me", fightItemNeeds),
+    action<pick, attackPlayer>("攻击我", fightItemNeeds),
     Action("互相战斗", fightEachOther)
         .needs(fightItemNeeds)
         .about("被标记的人会与离你最近的人战斗"),
-    action<pick, calmDown>("Calm down", fightItemNeeds).about("结束战斗以及你还让他们做什么"),
+    action<pick, calmDown>("冷静下来", fightItemNeeds).about("结束战斗以及你还让他们做什么"),
     Section("伤害"),
-    action<pick, kill>("Kill", needs<nearbyPick::needed, natives::entitySetHealth>),
+    action<pick, kill>("杀", needs<nearbyPick::needed, natives::entitySetHealth>),
     action<pick, nearbyActs::explode>("Explode", needs<nearbyPick::needed, natives::pedExplosion>),
-    action<pick, nearbyActs::setOnFire>("Set on fire", needs<nearbyActs::burnNeeds>),
-    action<pick, nearbyActs::putOut>("Put out the fire", needs<nearbyActs::burnNeeds>),
+    action<pick, nearbyActs::setOnFire>("放火烧", needs<nearbyActs::burnNeeds>),
+    action<pick, nearbyActs::putOut>("把火扑灭", needs<nearbyActs::burnNeeds>),
     Action("射向天空", [] { pick.each([](const Entity &entity) { launch.start(entity); }); })
         .needs(needs<nearbyPick::needed, natives::explosion, Entity::velocityNeeds>)
         .about("它们“砰”的一声飞了起来"),
-    action<pick, knockOver>("Knock over", needs<nearbyPick::needed, Topple::needs>)
+    action<pick, knockOver>("撞倒", needs<nearbyPick::needed, Topple::needs>)
         .about("他们跌倒并再次站起来"),
     Section("武器"),
     Choice("发放武器", weapon, weaponNames)
         .onConfirm([] { pick.each([](const Entity &entity) { armed.give(entity); }); })
         .needs(needs<nearbyPick::needed, Inventory::weaponNeeds>)
         .about("×键把它给了他们；不给动物"),
-    action<pick, takeWeapons>("Take their weapons",
+    action<pick, takeWeapons>("拿走他们的武器",
                               needs<nearbyPick::needed, carriedNeeds, menu::natives::pedRemoveItem>)
         .about("他们携带的一切"),
     Section("开关"),
@@ -287,9 +287,9 @@ constexpr Item items[] = {
         .about("没有什么能伤害他们"),
     NearbySwitch::item<invisible>("Invisible", needs<nearbyPick::needed, natives::entityVisible>),
     Section("其他"),
-    action<pick, bring>("Teleport to me",
+    action<pick, bring>("传送到我身边",
                         needs<nearbyPick::needed, natives::entitySetPosition, menu::natives::pedLeaveVehicle>),
-    action<pick, revive>("Revive", needs<nearbyPick::needed, Person::reviveNeeds>).about("死去的人再次站起来"),
+    action<pick, revive>("复活", needs<nearbyPick::needed, Person::reviveNeeds>).about("死去的人再次站起来"),
     action<pick, nearbyActs::remove>("Remove", needs<nearbyPick::needed, Entity::removeNeeds>)
         .about("带他们走出这个世界"),
 };

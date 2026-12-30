@@ -20,7 +20,7 @@ Laid next; /* the one that still loads */
 
 void appeared(const Entity &object) {
     if (!object) {
-        showProblem("It did not load. Try again.");
+        showProblem("它没有加载。再试一次。");
         return;
     }
     natives::entityKeep.call(object, true, 0);
@@ -49,7 +49,7 @@ bool isGone(Laid &one, const Vec3 &feet) {
     }
     const Inventory inventory = Player::current().inventory();
     if (!inventory.giveItem(one.item, one.amount)) {
-        showProblem("You have no room for it.");
+        showProblem("你没有空间容纳它。");
         one.isRefused = true;
         return false;
     }
@@ -64,22 +64,22 @@ void put(ItemId item, int32_t amount) {
     constexpr float below = 0.8F;
     const uint64_t model = modelOf(item);
     if (model == 0) {
-        showProblem("The game has no object for this one.");
+        showProblem("游戏没有这个目标。");
         return;
     }
     if (laid.isFull()) {
-        showProblem("Pick up some of the others first.");
+        showProblem("先捡起其他一些。");
         return;
     }
     const Player player = Player::current();
     const Vec3 forward = player.forward().horizontal();
     if (!player.canMoveBy(forward * distance)) {
-        showProblem("There is no room in front of you.");
+        showProblem("你面前没有空间。");
         return;
     }
     const Vec3 step = {.x = forward.x * distance, .y = forward.y * distance, .z = -below};
     if (!requestProp({.model = model, .position = player.position() + step, .forward = forward}, appeared)) {
-        showProblem("Wait for the last object to appear.");
+        showProblem("等待最后一个物体出现。");
         return;
     }
     next = {.item = item, .amount = amount};

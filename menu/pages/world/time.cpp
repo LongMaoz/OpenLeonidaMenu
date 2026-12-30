@@ -119,23 +119,23 @@ constexpr Item items[] = {
     Toggle("跟随现实时间", followRealTime)
         .needs(needs<menu::natives::realTime, World::minuteNeeds, World::timeNeeds>)
         .about("游戏时钟显示现实时间；在下方设置时区"),
-    Number("UTC 时差", timeZone, zoneRange, " h")
+    Number("UTC 时差", timeZone, zoneRange, " 小时")
         .partOf(followRealTime)
         .about("您的时区，例如冬天的纽约为 -5"),
-    addHours<1>("+1 hour"),
-    addHours<-1>("-1 hour"),
+    addHours<1>("+1小时"),
+    addHours<-1>("-1小时"),
     Choice("慢动作", slowMotion, slowNames)
         .foundBy("slowmo bullet time")
         .needs(needs<World::slowMotionNeeds>)
         .about("减慢整个游戏的速度"),
     Section("预设"),
-    preset<0>("Midnight 00:00"),
-    preset<5>("Dawn 05:00"),
-    preset<8>("Morning 08:00"),
-    preset<12>("Noon 12:00"),
-    preset<16>("Afternoon 16:00"),
-    preset<19>("Sunset 19:00"),
-    preset<22>("Night 22:00"),
+    preset<0>("午夜 00:00"),
+    preset<5>("黎明 05:00"),
+    preset<8>("上午 08:00"),
+    preset<12>("中午 12:00"),
+    preset<16>("下午 16:00"),
+    preset<19>("日落 19:00"),
+    preset<22>("晚上 22:00"),
 };
 
 } // namespace

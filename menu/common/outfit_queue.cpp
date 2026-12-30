@@ -15,8 +15,8 @@ constexpr bool isForMission(const char *name) {
     }
     return digits >= 3 || (digits == 2 && name[length - 2] == '0' && name[length - 1] == '0');
 }
-static_assert(isForMission("Breakfast Run 010") && isForMission("Advanced Skunk Apeonomics 00"));
-static_assert(!isForMission("Outfit 02") && !isForMission("Accomplice"));
+static_assert(isForMission("早餐跑010") && isForMission("高级臭鼬经济学 00"));
+static_assert(!isForMission("服装02") && !isForMission("同案犯"));
 
 /* Any of the everyday clothes that the game has for a model, or 0. */
 uint32_t randomVariant(uint64_t model) {
@@ -73,6 +73,6 @@ void OutfitQueue::startNext() {
     if (variant != 0 && Outfit::exists(person_.model(), variant)) {
         loading_ = Outfit::startLoading(person_.model(), variant);
     } else if (!order.isQuiet) {
-        showProblem("There are no other clothes for this one.");
+        showProblem("没有其他衣服适合这一件。");
     }
 }

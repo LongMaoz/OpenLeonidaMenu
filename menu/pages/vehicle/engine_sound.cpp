@@ -91,15 +91,15 @@ void useEngineOf(const Vehicle &vehicle, VehicleModel model, const char *success
     auto *const set =
         menu::addresses::vehicleSoundSet.function<void(uintptr_t, SoundSource *, bool, uint32_t, void *)>();
     if (!vehicle) {
-        showProblem("Get in a vehicle first.");
+        showProblem("先上车。");
         return;
     }
     SoundSource engine = ModelStore().engineOf(model);
     const uintptr_t sounds = soundsOf(vehicle);
     if (engine.sound == 0) {
-        showProblem("That vehicle has no engine sound.");
+        showProblem("那辆车没有发动机声音。");
     } else if (sounds == 0 || !set || !isReplaceable(sounds)) {
-        showProblem("The sound of this vehicle cannot be changed now.");
+        showProblem("该载具的声音现在无法更改。");
     } else {
         set(sounds, &engine, false, 0, nullptr);
         borrowed = {.vehicle = vehicle, .model = model};
@@ -115,12 +115,12 @@ constexpr auto soundNeeds =
 
 void useOwn() {
     const Vehicle vehicle = Player::current().vehicle();
-    useEngineOf(vehicle, static_cast<VehicleModel>(vehicle.model()), "Your vehicle has its own sound again.");
+    useEngineOf(vehicle, static_cast<VehicleModel>(vehicle.model()), "您的载具再次拥有自己的声音。");
 }
 
 void useEngineOf(const CatalogEntry &entry) {
     char text[128];
-    TextWriter(text).append("Your vehicle now sounds like: ", entry.name);
+    TextWriter(text).append("您的载具现在听起来像：", entry.name);
     useEngineOf(Player::current().vehicle(), vehicleOf(entry), text);
 }
 
@@ -145,7 +145,7 @@ Page engineSoundPage = {.title = "引擎音效", .opened = openGroups, .keepsRow
 void writeEngineSound(TextWriter &out) {
     const Vehicle vehicle = Player::current().vehicle();
     if (!vehicle) {
-        out.append("Not in a vehicle");
+        out.append("不在车内");
         return;
     }
     const bool isBorrowed = vehicle == borrowed.vehicle && borrowed.model != static_cast<VehicleModel>(vehicle.model());

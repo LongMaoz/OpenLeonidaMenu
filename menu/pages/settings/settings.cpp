@@ -41,7 +41,7 @@ constexpr Item buttonItems[] = {
 
 constexpr Item connectionItems[] = {
     Toggle("允许外部程序", config.otherPrograms)
-        .foundBy("http api network")
+        .foundBy("http API 网络")
         .about("网络上的每个应用程序和网页都可以使用此菜单：端口 8114 上的 HTTP API"),
     Toggle("允许外部输入", config.externalInput)
         .foundBy("enable controller")

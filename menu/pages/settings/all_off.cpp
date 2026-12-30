@@ -232,7 +232,7 @@ void switchAllOff() {
 
 void undoAllOff() {
     if (switchedOff.isEmpty()) {
-        showProblem("There is nothing to undo.");
+        showProblem("没有什么可以撤销的。");
         return;
     }
     /* What the user changed since stays as it is. */

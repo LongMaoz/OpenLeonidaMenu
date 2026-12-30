@@ -38,7 +38,7 @@ class MapRevealer {
   public:
     /* It is saved with the game, so the first press only asks. */
     void press() {
-        if (isRunning() || !question_.confirms("This stays in your save. Press again to reveal the whole map.")) {
+        if (isRunning() || !question_.confirms("这会保留在您的保存中。再按一次即可显示整个地图。")) {
             return;
         }
         next_ = 0;
@@ -91,7 +91,7 @@ void removeMarks() {
     if (removeAllMapMarks() > 0) {
         showHelp("菜单标记已清除。");
     } else {
-        showProblem("There are no marks of the menu.");
+        showProblem("菜单上没有任何标记。");
     }
 }
 

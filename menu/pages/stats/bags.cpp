@@ -20,7 +20,7 @@ int32_t nextCash; /* in the bag that still loads */
 
 void appeared(const Entity &prop) {
     if (!prop) {
-        showProblem("The bag did not load. Try again.");
+        showProblem("袋子没有装载。再试一次。");
         return;
     }
     natives::entityKeep.call(prop, true, 0);
@@ -40,18 +40,18 @@ void drop(int32_t cash) {
     constexpr float distance = 3.0F; /* metres */
     constexpr float below = 0.8F;
     if (dropped.isFull()) {
-        showProblem("Pick up some of the other bags first.");
+        showProblem("先拿起其他一些袋子。");
         return;
     }
     const Player player = Player::current();
     const Vec3 forward = player.forward().horizontal();
     if (!player.canMoveBy(forward * distance)) {
-        showProblem("There is no room in front of you.");
+        showProblem("你面前没有空间。");
         return;
     }
     const Vec3 step = {.x = forward.x * distance, .y = forward.y * distance, .z = -below};
     if (!requestProp({.model = duffelBag, .position = player.position() + step, .forward = forward}, appeared)) {
-        showProblem("Wait for the last object to appear.");
+        showProblem("等待最后一个物体出现。");
         return;
     }
     nextCash = cash;

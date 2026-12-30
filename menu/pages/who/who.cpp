@@ -142,15 +142,15 @@ class Candidates {
 const char *whyNobody() {
     switch (whom()) {
     case Whom::Jason:
-        return "Jason is not here.";
+        return "杰森不在这里。";
     case Whom::Lucia:
-        return "Lucia is not here.";
+        return "露西亚不在这里。";
     case Whom::Bodyguards:
-        return "You have no bodyguards for this.";
+        return "你没有保镖来做这件事。";
     case Whom::People:
         break;
     }
-    return "There is nobody near you for this.";
+    return "你附近没有人会这样做。";
 }
 
 void choose() {
@@ -167,7 +167,7 @@ void choose() {
 
 void chooseAgain() {
     if (isPicking()) {
-        showProblem("Pick them on the page below.");
+        showProblem("在下面的页面上选择它们。");
     } else {
         choose();
     }
@@ -225,7 +225,7 @@ void pick(const Item &item) {
     auto &entry = listed[&item.context<Listed>() - listed];
     if (!isThere(entry.person)) {
         entry.isChosen = false;
-        showProblem("They are gone.");
+        showProblem("他们走了。");
     } else if (choice.has(entry.person) != entry.isChosen) {
         choice.toggle(entry.person);
     }
@@ -249,7 +249,7 @@ void openList(const Page & /*page*/) {
         entry.isChosen = choice.has(entity);
         TextWriter label(entry.label);
         writeEntityName(label, entity);
-        label.append(", ", static_cast<int32_t>(entity.distanceTo(Player::current())), " m");
+        label.append(", ", static_cast<int32_t>(entity.distanceTo(Player::current())), " 米");
         listItems[size++] = Toggle(entry.label, entry.isChosen).with(&entry).onChange(pick);
     }
     listPage.items = size > 0 ? List<const Item>(listItems, size) : List<const Item>(emptyList);
@@ -262,7 +262,7 @@ void writePicked(TextWriter &out) {
     if (people.size() == 1) {
         writeEntityName(out, people[0]);
     } else if (!people.isEmpty()) {
-        out.append(people.size(), " people");
+        out.append(people.size(), " 人");
     }
 }
 

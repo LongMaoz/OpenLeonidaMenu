@@ -48,7 +48,7 @@ void fillHeldGun() {
     const Player player = Player::current();
     const Weapon weapon = player.inventory().currentWeapon();
     if (weapon == Weapon::None) {
-        showProblem("Hold a weapon first.");
+        showProblem("先拿武器。");
         return;
     }
     const HeldGun *gun = heldGun(player);

@@ -182,10 +182,10 @@ UsedRow used;
 
 void explainRefusal(const Item &item) {
     if (!item.isAvailable()) {
-        showProblemNotice("This version of the game cannot do that");
+        showProblemNotice("这个版本的游戏无法做到这一点");
     } else {
         showProblemNotice(item.disabledReason() ? item.disabledReason()
-                                                : "This does nothing with what is switched on now");
+                                                : "这与现在打开的内容无关");
     }
 }
 

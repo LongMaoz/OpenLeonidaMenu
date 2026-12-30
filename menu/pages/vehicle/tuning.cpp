@@ -112,7 +112,7 @@ template <int32_t size> void paint(const PartSlot (&layers)[size], const uint32_
     if (const Vehicle vehicle = Player::current().lastVehicle()) {
         fitAll(vehicle, layers, parts);
     } else {
-        showProblem("Get in a vehicle first.");
+        showProblem("先上车。");
     }
 }
 

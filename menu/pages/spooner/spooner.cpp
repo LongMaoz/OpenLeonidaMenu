@@ -20,7 +20,7 @@ void hold(const Entity &prop) {
 
 void appeared(const Entity &prop) {
     if (!prop) {
-        showProblem("The object did not load. Try again.");
+        showProblem("该对象未加载。再试一次。");
         return;
     }
     natives::entityKeep.call(prop, true, 0);
@@ -30,19 +30,19 @@ void appeared(const Entity &prop) {
 
 void deleteLastObject() {
     if (!placed.removeLast()) {
-        showProblem("There is nothing to remove.");
+        showProblem("没有什么可以删除的。");
     }
 }
 
 void deleteLastSpawned() {
     if (!deleteLastPed()) {
-        showProblem("There is nobody to remove.");
+        showProblem("没有人可以删除。");
     }
 }
 
 void deleteSpawnedPeds() {
     if (!deleteAllPeds()) {
-        showProblem("There is nobody to remove.");
+        showProblem("没有人可以删除。");
     }
 }
 
@@ -176,7 +176,7 @@ void spawnObject(uint64_t model) {
     const Vec3 forward = player.forward();
     const Vec3 step = {.x = forward.x * distance, .y = forward.y * distance, .z = -below};
     if (!requestProp({.model = model, .position = player.position() + step, .forward = forward}, appeared)) {
-        showProblem("Wait for the last object to appear.");
+        showProblem("等待最后一个物体出现。");
     }
 }
 

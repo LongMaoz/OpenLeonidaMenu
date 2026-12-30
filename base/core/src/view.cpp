@@ -54,17 +54,17 @@ void addHint(Hints &hints, gfx::ButtonPicture picture, const char *button, const
 /* What Cross does with an item, or nullptr. */
 const char *crossActionOf(const Item &item) {
     if (item.confirmFunction()) {
-        return "Choose";
+        return "选择";
     }
     switch (item.kind()) {
     case ItemKind::Action:
-        return "Choose";
+        return "选择";
     case ItemKind::Submenu:
-        return "Open";
+        return "打开";
     case ItemKind::Toggle:
-        return "Switch";
+        return "切换";
     case ItemKind::Choice:
-        return "Next";
+        return "下一个";
     default:
         return nullptr;
     }
@@ -98,7 +98,7 @@ void fillRow(ViewRow &row, const Item &item, bool selected) {
 void fillAnswer(ViewRow &row, const RowAnswer &answer) {
     row.answer = answer;
     if (answer.mark == Mark::Question && row.control == Control::None && row.value[0] == '\0') {
-        TextWriter(row.value).append("Press again");
+        TextWriter(row.value).append("再按一次");
     }
 }
 
@@ -267,22 +267,22 @@ void fillHints(Hints &hints, const Navigation &navigation) {
         const Item &item = items[level.cursor];
         const ItemKind kind = item.kind();
         if (kind == ItemKind::Number || kind == ItemKind::Decimal || kind == ItemKind::Choice) {
-            addHint(hints, gfx::ButtonPicture::PadLeftRight, "Left / Right", "Change");
+            addHint(hints, gfx::ButtonPicture::PadLeftRight, "左 / 右", "更改");
         }
-        const char *const typing = navigation.hasTyping() && canType(item) ? "Type" : nullptr;
+        const char *const typing = navigation.hasTyping() && canType(item) ? "输入" : nullptr;
         if (const char *action = typing ? typing : crossActionOf(item)) {
-            addHint(hints, gfx::ButtonPicture::Cross, "Cross", action);
+            addHint(hints, gfx::ButtonPicture::Cross, "×键", action);
         }
     }
     if (navigation.canReset()) {
-        addHint(hints, gfx::ButtonPicture::Square, "Square", "Reset");
+        addHint(hints, gfx::ButtonPicture::Square, "□键", "重置");
     }
-    addHint(hints, gfx::ButtonPicture::Circle, "Circle", navigation.isOnFirstPage() ? "Close" : "Back");
+    addHint(hints, gfx::ButtonPicture::Circle, "○键", navigation.isOnFirstPage() ? "关闭" : "返回");
     if (navigation.searchButton() != 0) {
-        addHint(hints, gfx::ButtonPicture::R3, "R3", "Search");
+        addHint(hints, gfx::ButtonPicture::R3, "R3", "搜索");
     }
     if (navigation.addButton() != 0 && canAddRow(navigation)) {
-        addHint(hints, gfx::ButtonPicture::Triangle, "Triangle", "Add to");
+        addHint(hints, gfx::ButtonPicture::Triangle, "△键", "添加到");
     }
 }
 

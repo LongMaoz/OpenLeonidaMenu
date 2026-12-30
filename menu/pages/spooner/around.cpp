@@ -35,7 +35,7 @@ void pointTo(const Entity &object) {
     const bool isRight = right.dot(objectPosition(object.object()) - cameraPosition()) > 0.0F;
     char text[24];
     TextWriter out(text);
-    out.append(isRight ? "" : "< ").append(static_cast<int32_t>(distanceOf(object.object()))).append(" m");
+    out.append(isRight ? "" : "< ").append(static_cast<int32_t>(distanceOf(object.object()))).append(" 米");
     out.append(isRight ? " >" : "");
     const TextBox place = {
         .x = (stageWidth - width) * 0.5F,
@@ -56,7 +56,7 @@ void markNearest(const Entity &object) {
         return;
     }
     char text[24];
-    TextWriter(text).append(static_cast<int32_t>(distanceOf(object.object())), " m");
+    TextWriter(text).append(static_cast<int32_t>(distanceOf(object.object())), " 米");
     drawOutline(box, nearestColor, line);
     writeBelow(box, text, nearestColor);
 }
@@ -175,9 +175,9 @@ class ObjectKinds {
                 name.append(Hex{kind.model});
             }
             if (kind.count > 1) {
-                name.append(" x", kind.count);
+                name.append(" ×", kind.count);
             }
-            name.append(" (", static_cast<int32_t>(kind.distance), " m)");
+            name.append(" (", static_cast<int32_t>(kind.distance), " 米)");
             items_[i] = Choice(kind.name, kind.act, acts).onConfirm(use).with(&kind).needs(rowNeeds);
         }
         items_[kinds_.size()] =
@@ -231,7 +231,7 @@ class ObjectKinds {
         }
         const Entity object = nearest(kind.model);
         if (!object) {
-            showProblem("There are none of these left nearby.");
+            showProblem("附近这些都没有了。");
         } else if (kind.act == Go) {
             goTo(object);
         } else if (kind.act == DeleteNearest) {

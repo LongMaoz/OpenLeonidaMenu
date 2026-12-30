@@ -60,7 +60,7 @@ void bringVehicle(const Vehicle &vehicle) {
     }
     Vec3 place;
     if (!findRoomForVehicle(player, vehicle, place)) {
-        showProblem("There is no room for it here. Go to a more open place.");
+        showProblem("这里没有空间。去一个更开阔的地方。");
         return;
     }
     const Vec3 forward = player.forward();

@@ -122,13 +122,13 @@ void NearbyPick::each(void (*act)(const Entity &entity)) const {
         act(entity);
     }
     if (entities.isEmpty()) {
-        showProblem("There is nothing nearby to use this on.");
+        showProblem("附近没有什么可以使用这个的。");
     }
 }
 
 void NearbyPick::write(TextWriter &out) const {
     if (nearbyPick::isAll()) {
-        out.append("All ", around_.size());
+        out.append("全部", around_.size());
     } else if (one_) {
         writeNear(out, one_);
     } else {
@@ -222,7 +222,7 @@ void NearbySwitch::change() {
             }
         }
         if (entities_.isEmpty()) {
-            showProblem("There is nothing nearby to use this on.");
+            showProblem("附近没有什么可以使用这个的。");
         }
         return;
     }

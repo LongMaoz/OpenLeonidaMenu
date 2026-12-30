@@ -69,7 +69,7 @@ void Vehicle::repairEngine() const {
 void Vehicle::explode() const {
     const ScriptScope script; /* without one this crashes */
     if (!script) {
-        showProblem("The game is not ready for that. Try again in a moment.");
+        showProblem("游戏还没有为此做好准备。稍后再试一次。");
         return;
     }
     natives::vehicleExplode.call(handle(), true, 0, 0, 0);

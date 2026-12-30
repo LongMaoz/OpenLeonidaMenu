@@ -8,7 +8,7 @@ using namespace ol;
 int32_t bulletType;
 bool guidedRockets;
 
-const char *const bulletTypeNames[] = {"Normal", "Rocket", "Stun", nullptr};
+const char *const bulletTypeNames[] = {"Normal", "火箭", "击晕", nullptr};
 
 namespace {
 
@@ -46,7 +46,7 @@ void fireSpecial(const SpecialBullet &bullet) {
     if (canFire(bullet.weapon)) {
         fireBullet(muzzle(), end.position, bullet.weapon, damage);
     } else {
-        showProblem("The game has not loaded this bullet yet.");
+        showProblem("游戏尚未加载此子弹。");
     }
 }
 

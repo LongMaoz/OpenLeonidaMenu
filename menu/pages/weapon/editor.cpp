@@ -19,12 +19,12 @@ constexpr Slot wood = {"Wood", WeaponSlot::Wood};
 
 /* The colours, and then the finishes of the same surfaces. */
 constexpr Slot surfaces[] = {
-    {"Primary metal", WeaponSlot::PrimaryMetalColour},     {"Secondary metal", WeaponSlot::SecondaryMetalColour},
-    {"Tertiary metal", WeaponSlot::TertiaryMetalColour},   {"Inner metal", WeaponSlot::InnerMetalColour},
-    {"Primary polymer", WeaponSlot::PrimaryPolymerColour}, {"Secondary polymer", WeaponSlot::SecondaryPolymerColour},
-    {"Primary metal", WeaponSlot::PrimaryMetalFinish},     {"Secondary metal", WeaponSlot::SecondaryMetalFinish},
-    {"Tertiary metal", WeaponSlot::TertiaryMetalFinish},   {"Inner metal", WeaponSlot::InnerMetalFinish},
-    {"Primary polymer", WeaponSlot::PrimaryPolymerFinish}, {"Secondary polymer", WeaponSlot::SecondaryPolymerFinish},
+    {"原生金属", WeaponSlot::PrimaryMetalColour},     {"再生金属", WeaponSlot::SecondaryMetalColour},
+    {"第三金属", WeaponSlot::TertiaryMetalColour},   {"内金属", WeaponSlot::InnerMetalColour},
+    {"主要聚合物", WeaponSlot::PrimaryPolymerColour}, {"二次聚合物", WeaponSlot::SecondaryPolymerColour},
+    {"原生金属", WeaponSlot::PrimaryMetalFinish},     {"再生金属", WeaponSlot::SecondaryMetalFinish},
+    {"第三金属", WeaponSlot::TertiaryMetalFinish},   {"内金属", WeaponSlot::InnerMetalFinish},
+    {"主要聚合物", WeaponSlot::PrimaryPolymerFinish}, {"二次聚合物", WeaponSlot::SecondaryPolymerFinish},
 };
 // NOLINTEND(modernize-use-designated-initializers)
 
@@ -45,44 +45,44 @@ struct Layout {
 /* The game has no names for these. */
 constexpr Layout camoLayouts[] = {
     {.id = 0xf4e5e1e4, .name = "Standard"},
-    {.id = 0xa994bb62, .name = "Partial"},
-    {.id = 0x290d3a59, .name = "Full"},
+    {.id = 0xa994bb62, .name = "部分的"},
+    {.id = 0x290d3a59, .name = "满的"},
 };
 
 const char *labelOf(WeaponPartKind kind) {
     switch (kind) {
     case WeaponPartKind::Optic:
-        return "Optic";
+        return "光学";
     case WeaponPartKind::Sights:
-        return "Iron sights";
+        return "铁制瞄准具";
     case WeaponPartKind::Muzzle:
-        return "Muzzle";
+        return "枪口";
     case WeaponPartKind::Barrel:
-        return "Barrel";
+        return "桶";
     case WeaponPartKind::Magazine:
-        return "Magazine";
+        return "杂志";
     case WeaponPartKind::Magwell:
-        return "Magwell";
+        return "马格韦尔";
     case WeaponPartKind::Stock:
-        return "Stock";
+        return "库存";
     case WeaponPartKind::Handguard:
-        return "Handguard";
+        return "护手";
     case WeaponPartKind::Grip:
         return "Grip";
     case WeaponPartKind::Foregrip:
-        return "Foregrip";
+        return "前握把";
     case WeaponPartKind::Light:
         return "Light";
     case WeaponPartKind::Trigger:
-        return "Trigger";
+        return "扳机";
     case WeaponPartKind::Signature:
-        return "Signature";
+        return "签名";
     case WeaponPartKind::Look:
         return "Look";
     case WeaponPartKind::Other:
         break;
     }
-    return "Other part";
+    return "其他部分";
 }
 
 bool isLook(const WeaponPart &part) {
@@ -199,7 +199,7 @@ class Workbench {
         const bool isEmptied = emptiedCount == 0 || gun_.takeOff({emptied, emptiedCount});
         const bool isFitted = fittedCount == 0 || gun_.fit({wanted_, fittedCount});
         if (!isEmptied || !isFitted) {
-            showProblem("The game did not accept this change.");
+            showProblem("游戏不接受这一改变。");
         }
         for (const Person &other : others_) {
             const Gun gun = gunOf(other);
@@ -327,7 +327,7 @@ class OptionList {
             if (part.slot == slot && size_ < room_.size() && !nameOf(part)) {
                 Option &added = room_[size_++];
                 added.part = part;
-                TextWriter(added.name).append("Type ", ++number);
+                TextWriter(added.name).append("类型 ", ++number);
             }
         }
     }
@@ -706,7 +706,7 @@ List<const Item> writeEditor() {
     if (bench.has(camo.slot)) {
         add(wornNames[count(surfaces)].showOn(Submenu("迷彩", camoPage).icon(icons::brush), camo));
     }
-    if (layoutSlot.show(WeaponSlot::CamoLayout, "Camo layout")) {
+    if (layoutSlot.show(WeaponSlot::CamoLayout, "迷彩布局")) {
         add(layoutSlot.item().about("迷彩覆盖了枪的多少部分"));
     }
     add(Submenu("颜色", coloursPage).icon(icons::brush));
@@ -714,10 +714,10 @@ List<const Item> writeEditor() {
     if (bench.has(wood.slot)) {
         add(wornNames[count(surfaces) + 1].showOn(Submenu("木纹", woodPage).icon(icons::brush), wood));
     }
-    if (reticleSlot.show(WeaponSlot::Reticle, "Reticle")) {
+    if (reticleSlot.show(WeaponSlot::Reticle, "十字线")) {
         add(reticleSlot.item().about("视线中间的标记"));
     }
-    if (signatureSlot.show(findSignatureSlot(), "Signature")) {
+    if (signatureSlot.show(findSignatureSlot(), "签名")) {
         add(signatureSlot.item());
     }
     add(Action("重置外观", resetLook).needs(needs<Gun::partNeeds>).about("脱掉迷彩、颜色和饰面"));

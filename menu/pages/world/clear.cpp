@@ -101,7 +101,7 @@ void frame() {
 
 void start() {
     if (!vehicles && !people && !animals && !objects) {
-        showProblem("Choose what to clear first.");
+        showProblem("选择首先要清除的内容。");
         return;
     }
     clearing = {
@@ -124,7 +124,7 @@ constexpr Setting settings[] = {
 constexpr const OffsetId *personNeeds = needs<Entity::removeNeeds, menu::addresses::personParts>;
 
 constexpr Item items[] = {
-    Number("距离", radius, radiusRange, " m").about("清除到目前为止离你很远的一切"),
+    Number("距离", radius, radiusRange, " 米").about("清除到目前为止离你很远的一切"),
     Toggle("载具", vehicles)
         .foundBy("cars")
         .needs(needs<Entity::removeNeeds>)

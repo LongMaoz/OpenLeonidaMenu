@@ -104,7 +104,7 @@ bool moveInto(const Person &person) {
     keep(before);
     keep(person);
     if (!become(person)) {
-        showProblem("You cannot possess them.");
+        showProblem("你无法拥有它们。");
         return false;
     }
     if (isInMadeBody) {
@@ -127,7 +127,7 @@ void possess() {
     if (nearest) {
         moveInto(nearest);
     } else {
-        showProblem("There is nobody on foot close enough.");
+        showProblem("没有人步行足够近。");
     }
 }
 
@@ -137,7 +137,7 @@ void possessAnimal() {
     if (nearest) {
         moveInto(nearest);
     } else {
-        showProblem("There is no animal within 50 m.");
+        showProblem("50 m 范围内无动物。");
     }
 }
 
@@ -216,7 +216,7 @@ void goBack() {
     } else if (isInAnotherBody()) {
         returnToOwnBody();
     } else {
-        showHelp(isCancelled ? "The change is cancelled." : "You are in your own body.");
+        showHelp(isCancelled ? "The change is cancelled." : "你在你自己的身体里。");
     }
 }
 
@@ -228,13 +228,13 @@ void bodyAppeared(const Person &person) {
         return;
     }
     if (!person) {
-        showProblem("It did not load. Try again.");
+        showProblem("它没有加载。再试一次。");
         return;
     }
     const char *const reason = reasonToStay();
     if (reason || Player::current() != wanting) {
         person.remove();
-        showProblem(reason ? reason : "You are somebody else now. Choose again.");
+        showProblem(reason ? reason : "你现在是另一个人了。再次选择。");
         return;
     }
     if (beforeBecoming) {
@@ -363,7 +363,7 @@ void cloned(const Person &person) {
     if (person) {
         clones.add(person);
     } else {
-        showProblem("Your clone did not load. Try again.");
+        showProblem("您的克隆未加载。再试一次。");
     }
 }
 
@@ -430,7 +430,7 @@ constexpr Item cloneMyselfItems[] = {
 };
 
 constexpr Item possessItems[] = {
-    Number("附身范围", radius, radiusRange, " m").about("这个人可能距离多远"),
+    Number("附身范围", radius, radiusRange, " 米").about("这个人可能距离多远"),
     Action("附身最近人物", possess)
         .foundBy("ped become")
         .needs(possessNeeds)
@@ -463,17 +463,17 @@ Person ownBody() {
 const char *reasonToStay() {
     const Player player = Player::current();
     if (!player.isAlive()) {
-        return "Wait until you are alive again.";
+        return "等到你又活过来了。";
     }
     if (player.vehicle()) {
-        return "Get out of the vehicle first.";
+        return "先下车。";
     }
-    return Player::isTeleporting() ? "Wait until you are there." : nullptr;
+    return Player::isTeleporting() ? "等到你在那里。" : nullptr;
 }
 
 bool returnToOwnBody() {
     if (!own) {
-        showProblem("Your body is gone. Load your save to get it back.");
+        showProblem("你的身体已经消失了。加载您的保存以将其恢复。");
         return false;
     }
     if (areKnown(needs<Person::reviveNeeds>)) {
@@ -481,7 +481,7 @@ bool returnToOwnBody() {
     }
     bringOwnBody();
     if (!become(own)) {
-        showProblem("You cannot go back now. Try again.");
+        showProblem("你现在不能回去了。再试一次。");
         return false;
     }
     if (areKnown(needs<Freeing::needs>)) {
@@ -510,7 +510,7 @@ bool playAsWhole(uint64_t model, void (*before)()) {
         .forward = forward,
     };
     if (!requestPerson(request, bodyAppeared)) {
-        showProblem("Wait for the last one to appear.");
+        showProblem("等待最后一位出现。");
         return false;
     }
     beforeBecoming = before;

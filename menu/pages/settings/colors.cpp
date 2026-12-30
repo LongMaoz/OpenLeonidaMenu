@@ -39,7 +39,7 @@ constexpr Item colorItems[] = {
          [](TextWriter &out) {
              const uint32_t own = config.theme.colors[part];
              if (own == noColor) {
-                 out.append("of the theme");
+                 out.append("主题的");
              } else {
                  out.append(HexColor{own});
              }

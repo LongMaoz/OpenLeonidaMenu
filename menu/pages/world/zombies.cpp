@@ -104,11 +104,11 @@ bool isOn;
 int32_t most;
 
 int32_t spawnSpeed;
-const char *const spawnSpeedNames[] = {"Normal", "Fast", "Horde", nullptr};
+const char *const spawnSpeedNames[] = {"Normal", "Fast", "部落", nullptr};
 static_assert(count(spawnSpeedNames) == count(spawnFrames) + 1, "one name for each speed");
 
 int32_t difficulty;
-const char *const difficultyNames[] = {"Normal", "Hard", "Nightmare", nullptr};
+const char *const difficultyNames[] = {"Normal", "Hard", "恶梦", nullptr};
 static_assert(count(difficultyNames) == count(difficulties) + 1, "one name for each difficulty");
 
 } // namespace zombies

@@ -17,12 +17,12 @@ struct StateInfo {
 
 /* In the order of the page. */
 constexpr StateInfo states[] = {
-    {.name = "Running", .icon = {.texture = icons::clock, .color = 0x4da6ff}, .state = MissionState::Running},
-    {.name = "Available", .icon = {.texture = icons::star, .color = 0xffd24d}, .state = MissionState::Available},
-    {.name = "Not offered now", .icon = {.texture = icons::starOutline}, .state = MissionState::Paused},
-    {.name = "Done", .icon = {.texture = icons::check, .color = 0x5fd35f}, .state = MissionState::Done},
-    {.name = "Locked", .icon = {.texture = icons::lock, .color = 0x9a9a9a}, .state = MissionState::Locked},
-    {.name = "Not known", .icon = {.texture = icons::eye, .color = 0x9a9a9a}, .state = MissionState::Unknown},
+    {.name = "跑步", .icon = {.texture = icons::clock, .color = 0x4da6ff}, .state = MissionState::Running},
+    {.name = "可用的", .icon = {.texture = icons::star, .color = 0xffd24d}, .state = MissionState::Available},
+    {.name = "现在不提供", .icon = {.texture = icons::starOutline}, .state = MissionState::Paused},
+    {.name = "完毕", .icon = {.texture = icons::check, .color = 0x5fd35f}, .state = MissionState::Done},
+    {.name = "锁定", .icon = {.texture = icons::lock, .color = 0x9a9a9a}, .state = MissionState::Locked},
+    {.name = "未知", .icon = {.texture = icons::eye, .color = 0x9a9a9a}, .state = MissionState::Unknown},
 };
 
 const char *nameOf(MissionState state) {
@@ -42,9 +42,9 @@ MissionReplay replay;
 void startReplay() {
     static SecondPress press;
     if (replay.isPending()) {
-        showProblem("Put back the mission that is replayed now first.");
+        showProblem("先把现在重播的任务放回去。");
     } else if (press.confirms(
-                   "It counts as not done until you finish it. Make a save of your own first, then press again.")) {
+                   "直到你完成它才算完成。首先保存您自己的内容，然后再次按。")) {
         replay.start(chosen.part);
     }
 }
@@ -86,7 +86,7 @@ void goToStart() {
     if (findStart(chosen.part, start)) {
         wayToStart.begin(start);
     } else {
-        showProblem("The game has no place for the start of this mission.");
+        showProblem("游戏中没有地方可以开始这个任务。");
     }
 }
 
@@ -96,14 +96,14 @@ void markStart() {
         startMark.show(start);
         showHelp("任务起点已标在地图上。");
     } else {
-        showProblem("The game has no place for the start of this mission.");
+        showProblem("游戏中没有地方可以开始这个任务。");
     }
 }
 
 void putBack() {
     static SecondPress press;
     if (!replay.isUndone() ||
-        press.confirms("This marks it as done. Press again if this is the save you replay it in.")) {
+        press.confirms("这将其标记为已完成。如果这是您重播的保存，请再次按。")) {
         replay.putBack();
     }
 }
@@ -171,7 +171,7 @@ List<const Item> writeRows() {
     return {rows, used};
 }
 
-constexpr Item nothing[] = {Info("无", [](TextWriter &out) { out.append("known by the game"); })};
+constexpr Item nothing[] = {Info("无", [](TextWriter &out) { out.append("游戏中已知的"); })};
 
 struct Group {
     const char *name;
@@ -180,10 +180,10 @@ struct Group {
 };
 
 constexpr Group groups[] = {
-    {.name = "Story", .kind = MissionKind::Story, .icon = icons::star},
-    {.name = "Contacts & strangers", .kind = MissionKind::Contacts, .icon = icons::people},
-    {.name = "Races & challenges", .kind = MissionKind::Races, .icon = icons::raceFlag},
-    {.name = "Activities", .kind = MissionKind::Activities, .icon = icons::golf},
+    {.name = "故事", .kind = MissionKind::Story, .icon = icons::star},
+    {.name = "联系人和陌生人", .kind = MissionKind::Contacts, .icon = icons::people},
+    {.name = "比赛与挑战", .kind = MissionKind::Races, .icon = icons::raceFlag},
+    {.name = "活动", .kind = MissionKind::Activities, .icon = icons::golf},
 };
 
 Page groupPages[count(groups)];

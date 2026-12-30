@@ -69,7 +69,7 @@ EntitySwitch fire(burning, burn);
 
 void explainGodMode() {
     if (burning && isPlayerProtected()) {
-        showProblem("You do not burn while god mode is on.");
+        showProblem("当上帝模式开启时，你不会燃烧。");
     }
 }
 

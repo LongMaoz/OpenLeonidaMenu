@@ -22,7 +22,7 @@ void spawn(int32_t place) {
 
 bool hasVehicle() {
     if (!Player::current().lastVehicle()) {
-        showProblem("Get in a vehicle first.");
+        showProblem("先上车。");
         return false;
     }
     return true;
@@ -30,13 +30,13 @@ bool hasVehicle() {
 
 void write(TextWriter &out, int32_t place) {
     const VehicleInfo *const info = infoOf(cars[place].model());
-    out.append(info ? nameOf(*info) : "A vehicle");
+    out.append(info ? nameOf(*info) : "一辆车");
 }
 
 constinit SavedList<count(cars)> list({
-    .useName = "Get it",
-    .saveName = "Save the vehicle I have now",
-    .saveAbout = "Keeps it with its parts and paint in the settings of the menu",
+    .useName = "得到它",
+    .saveName = "保存我现在拥有的载具",
+    .saveAbout = "保留其部件并在菜单设置中进行绘制",
     .use = spawn,
     .save = [](int32_t place) { cars[place].save(Player::current().lastVehicle()); },
     .clear = [](int32_t place) { cars[place].clear(); },
