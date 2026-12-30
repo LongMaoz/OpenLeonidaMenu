@@ -5,7 +5,7 @@ name: zh-build
 on:
   workflow_dispatch:
   push:
-    branches: [leonida-menu-070, leonida-menu]
+    branches: [leonida-menu-070, leonida-menu, zh-latest]
 
 permissions:
   contents: read
