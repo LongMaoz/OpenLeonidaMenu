@@ -1,5 +1,6 @@
 #include "core/view.hpp"
 
+#include "core/i18n.hpp"
 #include "core/notice.hpp"
 #include "core/panel.hpp"
 #include "core/preview.hpp"
@@ -48,7 +49,7 @@ void fillControl(ViewRow &row, const Item &item) {
 }
 
 void addHint(Hints &hints, gfx::ButtonPicture picture, const char *button, const char *action) {
-    hints.list[hints.count++] = {.picture = picture, .button = button, .action = action};
+    hints.list[hints.count++] = {.picture = picture, .button = zh(button), .action = zh(action)};
 }
 
 /* What Cross does with an item, or nullptr. */
@@ -79,9 +80,13 @@ void writeNote(const Item &item, ViewRow &row) {
 }
 
 void fillRow(ViewRow &row, const Item &item, bool selected) {
+    char rawValue[112];
+    TextWriter rawOut(rawValue);
+    TextWriter labelOut(row.label);
     TextWriter value(row.value);
-    TextWriter(row.label).append(item.label());
-    writeItemValue(item, value);
+    writeZh(labelOut, item.label());
+    writeItemValue(item, rawOut);
+    writeZh(value, rawValue);
     writeNote(item, row);
     row.selected = selected;
     row.section = item.kind() == ItemKind::Section;
@@ -159,7 +164,8 @@ void fillExplanation(View &view, const Navigation::Level &level) {
     const bool isExplained = view.theme.showsExplanations && items.contains(level.cursor);
     const char *const text = isExplained ? items[level.cursor].explanation() : nullptr;
     if (notice || text) {
-        TextWriter(view.explanation).append(notice ? notice : text);
+        TextWriter out(view.explanation);
+        writeZh(out, notice ? notice : text);
     }
     view.message = noticeKind();
     view.flash = noticeFlash();
@@ -203,11 +209,13 @@ void fillMenu(View &view, const Navigation &navigation) {
     view.menuOpen = true;
     view.isWindow = page.isWindow;
     view.card = isPreviewVisible();
-    TextWriter(view.title).append(page.title);
+    TextWriter titleOut(view.title);
+    writeZh(titleOut, page.title);
     /* The first page is not worth the room, and the categories stand beside the menu anyway. A window has the name of
      * what it is about. */
     if (const List<const Navigation::Level> levels = navigation.levels(); levels.size() > 2 && !page.isWindow) {
-        TextWriter(view.before).append(levels[levels.size() - 2].page->title);
+        TextWriter beforeOut(view.before);
+        writeZh(beforeOut, levels[levels.size() - 2].page->title);
     }
     const RowOrder order = level.order();
     TextWriter position(view.position);

@@ -1,6 +1,7 @@
 #include "core/wheel_view.hpp"
 
 #include "core/html.hpp"
+#include "core/i18n.hpp"
 #include "core/images.hpp"
 #include "core/nav.hpp"
 #include "core/play.hpp"
@@ -107,7 +108,8 @@ class SplitLabel {
     SplitLabel(const char *label, float room) {
         constexpr float letterWidth = 29.0F; /* at most */
         const auto longestLine = static_cast<int32_t>(room / letterWidth);
-        TextWriter(text_).append(label);
+        TextWriter writer(text_);
+        writeZh(writer, label);
         const auto length = static_cast<int32_t>(textLength(text_));
         int32_t split = 0;
         for (int32_t i = 1; i < length && length > longestLine; i++) {
@@ -131,7 +133,7 @@ class SplitLabel {
         return offset < 0 ? -offset : offset;
     }
 
-    char text_[64];
+    char text_[96];
     const char *second_ = nullptr;
 };
 
@@ -289,7 +291,7 @@ void WheelObjects::updateSlice(SliceObjects &objects, const Slice &slice, const 
     if (item.kind() == ItemKind::Toggle && item.isAvailable()) {
         const bool isOn = item.toggle();
         lines[size++] = {
-            .text = isOn ? "On" : "Off",
+            .text = isOn ? zh("On") : zh("Off"),
             .size = sized(whole * 0.73F),
             .color = isOn ? colors.state : colors.disabled,
             .font = font,
@@ -317,9 +319,9 @@ void WheelObjects::updatePage() const {
         page_.setVisible(false);
         return;
     }
-    char text[32];
+    char text[48];
     TextSpan line = {
-        .text = TextWriter(text).append("L1 / R1: page ", page).text(),
+        .text = TextWriter(text).append("L1 / R1：第 ", page, " 页").text(),
         .size = sized(static_cast<float>(look_.middle.style.size) * 0.83F),
         .color = look_.page,
         .font = look_.middle.style.font,
@@ -353,8 +355,11 @@ void WheelObjects::update() {
     TextWriter second(notes[1]);
     const Item *const item = chosen >= 0 && chosen < size ? wheelView.slices[chosen].load() : nullptr;
     writeWheelNotes(first, second, wheelView.mode.load(), item);
+    char wheelTitle[96];
+    TextWriter wheelTitleOut(wheelTitle);
+    writeZh(wheelTitleOut, item ? item->label() : "Quick wheel");
     TextSpan title = {
-        .text = item ? item->label() : "Quick wheel",
+        .text = wheelTitle,
         .size = sized(static_cast<float>(look_.titleStyle.size)),
         .color = look_.title,
         .font = look_.titleStyle.font,
@@ -381,13 +386,17 @@ void WheelObjects::showChanged(const Item &item) {
     constexpr float halfHeight = 44.0F;
     constexpr float padding = 40.0F;
     look_ = lookOf(config.theme).wheel;
-    char text[144];
+    char text[160];
     TextWriter out(text);
-    out.append(item.label(), ": ");
+    writeZh(out, item.label());
+    out.append("：");
     if (item.kind() == ItemKind::Toggle) {
-        out.append(item.toggle() ? "On" : "Off");
+        out.append(item.toggle() ? zh("On") : zh("Off"));
     } else {
-        writeItemValue(item, out);
+        char rawVal[112];
+        TextWriter rawOut(rawVal);
+        writeItemValue(item, rawOut);
+        writeZh(out, rawVal);
     }
     TextSpan line = {
         .text = text,

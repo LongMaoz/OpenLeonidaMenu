@@ -234,11 +234,11 @@ Input withoutButtons(Input from, uint32_t buttons) {
 
 /* Once, in the message box of the game: this one may take its turn. */
 void greet() {
-    char text[160];
+    char text[192];
     TextWriter out(text);
-    out.append("~b~", version::menuName, "~s~ v", version::menu, " loaded~n~Press ");
+    out.append("~b~", version::menuName, " 中文版~s~ v", version::menu, " 已加载~n~按 ");
     writeOpenComboHelp(out);
-    out.append(" to open");
+    out.append(" 打开菜单");
     if (showHelp(text)) {
         log("[ol] ready to play, help text shown");
         greeted = true;

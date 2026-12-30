@@ -19,6 +19,7 @@ Page groupPages[vehicleKinds];
 Item vehicleItems[mostVehicles];
 Page vehiclePages[mostVehicles];
 Item lookItems[mostLooks];
+char lookLabels[mostLooks][96];
 
 /* The ones there is room for. */
 List<const VehicleLook> shownLooks(const CatalogEntry &entry) {
@@ -38,8 +39,15 @@ void openVehicle(const Page &page) {
     const CatalogEntry &entry = shownGroup->entries[static_cast<int32_t>(&page - vehiclePages)];
     const List<const VehicleLook> looks = shownLooks(entry);
     shownModel = vehicleOf(entry);
+    const size_t enLen = entry.rowId ? textLength(entry.rowId) : 0;
     for (int32_t i = 0; i < looks.size(); i++) {
-        lookItems[i] = Action(looks[i].name, spawn).with(&looks[i]).needs(needs<vehicleNeeds>);
+        const char *label = looks[i].name;
+        if (enLen > 0 && textLength(label) >= enLen && sameBytes(label, entry.rowId, enLen) &&
+            (label[enLen] == '\0' || label[enLen] == ' ')) {
+            TextWriter(lookLabels[i]).append(entry.name, label + enLen);
+            label = lookLabels[i];
+        }
+        lookItems[i] = Action(label, spawn).with(&looks[i]).needs(needs<vehicleNeeds>);
     }
 }
 

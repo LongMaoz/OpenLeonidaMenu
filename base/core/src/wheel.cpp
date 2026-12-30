@@ -1,5 +1,7 @@
 #include "core/wheel.hpp"
 
+#include "core/i18n.hpp"
+
 #include "core/keyboard.hpp"
 #include "core/nav.hpp"
 #include "core/notice.hpp"
@@ -401,15 +403,16 @@ namespace {
 /* What letting go does with a row. */
 void writeUse(TextWriter &out, const Item &item) {
     if (!item.isAvailable()) {
-        out.append("Does not work in this version of the game");
+        out.append("当前游戏版本暂不支持");
     } else if (item.confirmFunction() || item.kind() == ItemKind::Action) {
-        out.append("Let go to use it");
+        out.append("松开按键以使用");
     } else if (item.kind() == ItemKind::Toggle) {
-        out.append("Let go to switch it ", item.toggle() ? "off" : "on");
+        out.append(item.toggle() ? "松开按键以关闭" : "松开按键以开启");
     } else if (item.kind() == ItemKind::Choice) {
-        out.append("Let go for ", nextNameOf(item.choice()));
+        out.append("松开切换为：");
+        writeZh(out, nextNameOf(item.choice()));
     } else {
-        out.append("Let go to open");
+        out.append("松开按键以打开");
     }
 }
 
@@ -418,15 +421,15 @@ void writeUse(TextWriter &out, const Item &item) {
 void writeWheelNotes(TextWriter &first, TextWriter &second, WheelMode mode, const Item *chosen) {
     const Item *const waiting = wheelView.added.load();
     if (mode == WheelMode::Replacing && waiting) {
-        first.append(chosen ? "Cross: put here" : "Full: choose a place for");
-        second.append(waiting->label());
+        first.append(chosen ? "× 键：放置到此处" : "轮盘已满：请选择替换位置");
+        writeZh(second, waiting->label());
     } else if (wheelView.size.load() == 0) {
-        first.append("Nothing on this page");
+        first.append("此页暂无快捷项");
     } else if (!chosen) {
-        first.append("Point with the right stick");
+        first.append("推右摇杆选择项目");
     } else if (mode == WheelMode::Arranging) {
-        first.append("Left / Right: move it");
-        second.append("Square: take off, Cross: done");
+        first.append("左 / 右：调整位置");
+        second.append("□ 键：移出，× 键：完成");
     } else {
         writeUse(first, *chosen);
     }

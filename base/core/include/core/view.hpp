@@ -20,8 +20,8 @@ namespace ol {
 enum class Control : uint8_t { None, Submenu, Switch, Slider, Choice };
 
 struct ViewRow {
-    char label[64];
-    char value[80];
+    char label[96];
+    char value[112];
     Icon icon;
     uint32_t sample = noColor; /* the color that it stands for */
     bool selected = false;
@@ -69,8 +69,8 @@ struct View {
     bool menuOpen = false; /* one that fades out is closed already */
     bool isWindow = false; /* the page stands alone: see Page */
     Movement movement;
-    char title[136]; /* may be a text that was searched for */
-    char before[64]; /* the title of the page that this one was opened from, or empty */
+    char title[160]; /* may be a text that was searched for */
+    char before[96]; /* the title of the page that this one was opened from, or empty */
     char position[32];
     char explanation[explanationCapacity]; /* of the selected row, or a message; empty for none */
     NoticeKind message = NoticeKind::None; /* what the explanation is, when it is a message */
