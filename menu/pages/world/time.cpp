@@ -12,12 +12,12 @@ int32_t slowMotion;
 bool followRealTime;
 int32_t timeZone; /* hours from UTC, as the game does not know the console's */
 
-constexpr const char *speedNames[] = {"Game's own", "Real time", "x0.5", "x2", "x10", nullptr};
+constexpr const char *speedNames[] = {"游戏默认", "现实时间", "x0.5", "x2", "x10", nullptr};
 /* For World::setMinuteLength. */
 constexpr int32_t minuteLengths[] = {World::normalMinute, World::realMinute, 10000, 2500, 500};
 static_assert(count(speedNames) == count(minuteLengths) + 1, "one name for each speed");
 
-constexpr const char *slowNames[] = {"Off", "x0.75", "x0.5", "x0.25", nullptr};
+constexpr const char *slowNames[] = {"关闭", "x0.75", "x0.5", "x0.25", nullptr};
 constexpr float slowScales[] = {1.0F, 0.75F, 0.5F, 0.25F};
 static_assert(count(slowNames) == count(slowScales) + 1, "one name for each scale");
 
@@ -109,26 +109,26 @@ constexpr IntRange minuteRange = {.min = 0, .max = 59, .step = 1, .initial = 0};
 constexpr const OffsetId *speedNeeds = needs<World::minuteNeeds>;
 
 constexpr Item items[] = {
-    Number("Hour", hour, hourRange).onChange(pickTime).needs(setNeeds).about("Sets the clock of the game"),
-    Number("Minute", minute, minuteRange).onChange(pickTime).needs(setNeeds).about("Sets the clock of the game"),
-    Toggle("Freeze time", frozen).needs(speedNeeds).about("The clock of the game stands still"),
-    Choice("Clock speed", speed, speedNames)
+    Number("时", hour, hourRange).onChange(pickTime).needs(setNeeds).about("设置游戏的时钟"),
+    Number("分", minute, minuteRange).onChange(pickTime).needs(setNeeds).about("设置游戏的时钟"),
+    Toggle("冻结时间", frozen).needs(speedNeeds).about("游戏时钟停止走动"),
+    Choice("时间流速", speed, speedNames)
         .withoutPosition()
         .needs(speedNeeds)
-        .about("Real time: a minute in the game lasts as long as a real one"),
-    Toggle("Follow the real time", followRealTime)
+        .about("实时：游戏中的一分钟与真实的一分钟一样长"),
+    Toggle("跟随现实时间", followRealTime)
         .needs(needs<menu::natives::realTime, World::minuteNeeds, World::timeNeeds>)
-        .about("The clock of the game shows the real time; set your time zone below"),
-    Number("Hours from UTC", timeZone, zoneRange, " h")
+        .about("游戏时钟显示现实时间；在下方设置时区"),
+    Number("UTC 时差", timeZone, zoneRange, " h")
         .partOf(followRealTime)
-        .about("Your time zone, such as -5 for New York in winter"),
+        .about("您的时区，例如冬天的纽约为 -5"),
     addHours<1>("+1 hour"),
     addHours<-1>("-1 hour"),
-    Choice("Slow motion", slowMotion, slowNames)
+    Choice("慢动作", slowMotion, slowNames)
         .foundBy("slowmo bullet time")
         .needs(needs<World::slowMotionNeeds>)
-        .about("Slows down the whole game"),
-    Section("Presets"),
+        .about("减慢整个游戏的速度"),
+    Section("预设"),
     preset<0>("Midnight 00:00"),
     preset<5>("Dawn 05:00"),
     preset<8>("Morning 08:00"),
@@ -151,7 +151,7 @@ const Feature timeFeature = {
 };
 
 const Page timePage = {
-    .title = "Time & slow motion",
+    .title = "时间与慢动作",
     .items = items,
     .opened = [](const Page & /*page*/) { readClock(); },
     .hasFixedRows = true,

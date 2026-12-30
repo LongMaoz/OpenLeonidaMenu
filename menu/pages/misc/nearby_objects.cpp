@@ -133,35 +133,35 @@ constexpr Item items[] = {
     nearbyPick::placeItem<pick>,
     nearbyPick::radiusItem,
     nearbyPick::who<pick>,
-    Section("Move"),
-    NearbySwitch::item<carried>("Carry in front of me", moveNeeds).about("It goes with you until you switch it off"),
+    Section("移动"),
+    NearbySwitch::item<carried>("Carry in front of me", moveNeeds).about("它会一直伴随着您，直到您将其关闭为止"),
     action<pick, bring>("Teleport to me", needs<needed, natives::entitySetPosition>),
-    Action("Teleport me to it", goThere)
+    Action("将我传送到此", goThere)
         .needs(needs<needed, Player::teleportNeeds>)
-        .about("Only you move, not the object"),
-    action<pick, kick>("Kick", moveNeeds).about("It flies away from you"),
-    action<pick, jump>("Jump", moveNeeds).about("It hops into the air once"),
+        .about("只有你在移动，物体却没有移动"),
+    action<pick, kick>("Kick", moveNeeds).about("它飞离你而去"),
+    action<pick, jump>("Jump", moveNeeds).about("它跳到空中一次"),
     action<pick, launch>("Launch into the sky", moveNeeds),
     action<pick, putOnGround>("Put on the ground", needs<needed, natives::entitySetPosition, natives::surfaceHeight>)
-        .about("For one that hangs in the air"),
-    NearbySwitch::item<orbiting>("Fly around me", moveNeeds).about("It circles around you, 4 m away"),
-    NearbySwitch::item<pulled>("Pull to me", moveNeeds).about("It flies to you and stops 5 m away"),
-    NearbySwitch::item<floating>("No gravity", moveNeeds).foundBy("zero").about("It floats where it is"),
+        .about("对于一个悬挂在空中的人来说"),
+    NearbySwitch::item<orbiting>("Fly around me", moveNeeds).about("它在 4 m 外围绕着您转"),
+    NearbySwitch::item<pulled>("Pull to me", moveNeeds).about("它飞向你并停在 5 m 外"),
+    NearbySwitch::item<floating>("No gravity", moveNeeds).foundBy("zero").about("它漂浮在它所在的地方"),
     NearbySwitch::item<spinning>("Spin", moveNeeds),
-    Section("Switches"),
+    Section("开关"),
     NearbySwitch::item<frozen>("Freeze", needs<needed, menu::natives::entityHold>)
-        .about("It stays where it is, also in the air"),
+        .about("它停留在原处，也在空中"),
     NearbySwitch::item<passable>("Walk through it", needs<needed, menu::natives::entityCollision>)
-        .about("People, vehicles and bullets pass through it too"),
+        .about("人、车、子弹也穿过它"),
     NearbySwitch::item<invisible>("Invisible", needs<needed, natives::entityVisible>),
     NearbySwitch::item<seeThrough>("See-through", needs<nearbyActs::seeThroughNeeds>),
-    Section("Destroy"),
+    Section("摧毁"),
     action<pick, nearbyActs::explode>("Explode", needs<needed, natives::pedExplosion>),
     action<pick, nearbyActs::setOnFire>("Set on fire", needs<nearbyActs::burnNeeds>),
     action<pick, nearbyActs::putOut>("Put out the fire", needs<nearbyActs::burnNeeds>),
-    Section("Other"),
-    Action("Make a copy", copy).needs(needs<needed, propNeeds>).about("Puts another one next to it"),
-    action<pick, nearbyActs::remove>("Remove", needs<needed, Entity::removeNeeds>).about("Takes it out of the world"),
+    Section("其他"),
+    Action("复制", copy).needs(needs<needed, propNeeds>).about("在它旁边放另一张"),
+    action<pick, nearbyActs::remove>("Remove", needs<needed, Entity::removeNeeds>).about("把它带离世界"),
 };
 
 void frame() {
@@ -184,7 +184,7 @@ bool stop() {
 const Feature nearbyObjectsFeature = {.init = init, .frame = frame, .stop = stop};
 
 const Page nearbyObjectsPage = {
-    .title = "Objects near me",
+    .title = "附近物体",
     .items = items,
     .opened = [](const Page & /*page*/) { pick.open(); },
 };

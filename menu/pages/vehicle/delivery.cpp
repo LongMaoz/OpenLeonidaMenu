@@ -80,9 +80,9 @@ void frame() {
 }
 
 constexpr Item items[] = {
-    Toggle("Infinite Scooter Bros credits", endless)
+    Toggle("无限滑板车兄弟积分", endless)
         .needs(needs<menu::addresses::scriptMemory>)
-        .about("Free deliveries with your phone never run out"),
+        .about("手机免费送货永远不会用完"),
 };
 
 const Setting settings[] = {

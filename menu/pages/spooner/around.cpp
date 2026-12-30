@@ -127,7 +127,7 @@ class ObjectKinds {
 
     enum Act : uint8_t { Go, Copy, DeleteNearest, DeleteAll };
 
-    static constexpr const char *acts[] = {"Go there", "Make a copy", "Remove the nearest", "Remove all", nullptr};
+    static constexpr const char *acts[] = {"前往", "复制", "移除最近", "全部移除", nullptr};
 
     struct Kind {
         uintptr_t nearest = 0; /* when the list was made */
@@ -181,7 +181,7 @@ class ObjectKinds {
             items_[i] = Choice(kind.name, kind.act, acts).onConfirm(use).with(&kind).needs(rowNeeds);
         }
         items_[kinds_.size()] =
-            Action("Look again", [] { found().collect(); }).needs(rowNeeds).about("Fills this list again");
+            Action("再看一次", [] { found().collect(); }).needs(rowNeeds).about("再次填写此列表");
     }
 
     /* Looks for them again, because the world has changed since the page was opened. */
@@ -259,6 +259,6 @@ void frame() {
 const Feature aroundFeature = {.frame = frame};
 
 Page aroundPage = {
-    .title = "Copy or remove objects",
+    .title = "复制或移除物体",
     .opened = [](const Page & /*page*/) { ObjectKinds::found().collect(); },
 };

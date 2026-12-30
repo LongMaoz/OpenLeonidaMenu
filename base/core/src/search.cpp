@@ -243,7 +243,7 @@ class Finder {
             constexpr int32_t mostAtOnce = 3; /* a heading, a row, and the note at the end */
             if (rows_ + mostAtOnce > mostRowsFound) {
                 if (!isFull_) {
-                    add(Info("There is more: add a word", nullptr), {});
+                    add(Info("还有更多：请添加关键词", nullptr), {});
                 }
                 isFull_ = true;
                 return;
@@ -354,7 +354,7 @@ const Page &search(const Page &page, const char *text) {
         finder.visitAll(*start, Finder::Rows::Others);
     }
     if (finder.rows() == 0) {
-        found[0] = Info("Nothing found", nullptr);
+        found[0] = Info("未找到", nullptr);
         origins[0] = {};
         results.items = {found, 1};
     } else {

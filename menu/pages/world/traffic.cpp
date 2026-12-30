@@ -105,30 +105,30 @@ void frame() {
 constexpr const OffsetId *speedNeeds = needs<nearbyNeeds, Entity::velocityNeeds>;
 
 constexpr Item trafficDensityItems[] = {
-    Number("Amount of traffic", trafficPercent, trafficRange, "%")
+    Number("交通流量", trafficPercent, trafficRange, "%")
         .shows(percentOfNormal)
         .foundBy("density cars")
         .needs(needs<trafficDensityNeeds>)
-        .about("100% is normal, 0% takes it all away"),
+        .about("100%是正常的，0%则一切都消失了"),
 };
 
 constexpr Item trafficItems[] = {
-    Toggle("Freeze traffic", frozen)
+    Toggle("冻结交通", frozen)
         .needs(needs<nearbyNeeds, menu::natives::entityHold, natives::entitySetVelocity>)
-        .about("All vehicles within 150 m stop where they are"),
-    Toggle("Invisible traffic", hidden)
+        .about("150m范围内所有载具停在原地"),
+    Toggle("隐身交通", hidden)
         .foundBy("ghost hidden cars")
         .needs(needs<nearbyNeeds, natives::entityVisible>)
-        .about("You cannot see the vehicles, but you can still hit them"),
-    Toggle("Open parked vehicles", doorsOpen)
+        .about("你看不到载具，但你仍然可以击中它们"),
+    Toggle("解锁停放载具", doorsOpen)
         .foundBy("doors cars unlock")
         .needs(needs<nearbyNeeds, menu::natives::vehicleOpenDoor>)
-        .about("All vehicles within 30 m that stand still open their doors"),
-    Action("Push vehicles away", [] { eachNear(EntityKind::Vehicle, closeRadius, pushAway); })
+        .about("30m以内静止不动的载具全部开门"),
+    Action("推开载具", [] { eachNear(EntityKind::Vehicle, closeRadius, pushAway); })
         .foundBy("cars force")
         .needs(speedNeeds)
-        .about("Throws all vehicles within 30 m away from you"),
-    Toggle("Crazy traffic", crazy).needs(speedNeeds).about("Every vehicle that drives speeds up again and again"),
+        .about("抛出距离您 30 m 范围内的所有载具"),
+    Toggle("疯狂交通", crazy).needs(speedNeeds).about("每一辆行驶的载具都一次又一次地加速"),
 };
 
 } // namespace

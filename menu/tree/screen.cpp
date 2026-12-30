@@ -8,42 +8,42 @@ using namespace ol;
 namespace {
 
 constexpr Part cameraParts[] = {
-    cameraRows, Section("My view"), myViewRows, Section("Shake"), shakeRows,
+    cameraRows, Section("我的视角"), myViewRows, Section("抖动"), shakeRows,
 };
-Page cameraPage = {.title = "Camera"};
+Page cameraPage = {.title = "视角"};
 
 constexpr Part hudParts[] = {
     hudRows,
     mapRows,
 };
-Page hudPage = {.title = "HUD & map"};
+Page hudPage = {.title = "HUD 与地图"};
 
 constexpr Part pictureParts[] = {
     pictureRows,
-    Submenu("Colours", coloursPage).about("Another look for the whole picture, such as black and white"),
-    Section("Switch off"),
+    Submenu("颜色", coloursPage).about("整个画面的另一种样子，比如黑白"),
+    Section("关闭"),
     cleanPictureRows,
 };
-Page picturePage = {.title = "Picture"};
+Page picturePage = {.title = "画面"};
 
 constexpr Part effectsParts[] = {
     screenEffectRows,
 };
-Page effectsPage = {.title = "Screen effects"};
+Page effectsPage = {.title = "画面效果"};
 
 constexpr Part screenParts[] = {
-    Submenu("Camera", cameraPage).about("Free camera, first person, field of view and shaking"),
-    Submenu("HUD & map", hudPage).about("What the game shows on the screen, and its minimap"),
-    Submenu("Numbers on the screen", overlayPage).about("Frame rate, temperatures and the police"),
-    Submenu("ESP", espPage).about("Marks people, animals and vehicles, also behind walls"),
-    Submenu("Picture", picturePage).about("Brightness, colours and sharpness, and effects to switch off"),
-    Submenu("Screen effects", effectsPage).about("Night vision, wireframe, drunk and more"),
-    Submenu("Radio & my music", radioPage).about("Stations, their songs, and your own ones"),
+    Submenu("视角", cameraPage).about("自由视角、第一人称、视野和抖动"),
+    Submenu("HUD 与地图", hudPage).about("游戏屏幕上显示的内容及其小地图"),
+    Submenu("屏幕数值", overlayPage).about("帧速率、温度和警察"),
+    Submenu("ESP", espPage).about("标记人、动物和载具，也在墙后标记"),
+    Submenu("画面", picturePage).about("亮度、颜色和清晰度以及要关闭的效果"),
+    Submenu("画面效果", effectsPage).about("夜视、线框、醉酒等"),
+    Submenu("电台与我的音乐", radioPage).about("电台、他们的歌曲以及您自己的歌曲"),
 };
 
 } // namespace
 
-Page screenTree = {.title = "Screen & sound"};
+Page screenTree = {.title = "画面与声音"};
 
 namespace {
 

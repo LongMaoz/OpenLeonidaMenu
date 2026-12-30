@@ -23,13 +23,13 @@ constexpr Weapon weapons[] = {
     Weapon::Duke556, Weapon::KozlovKZ59, Weapon::AdBM350,
 };
 constexpr const char *weaponNames[] = {
-    "None", "Girardi ES9", "AdB PD-90", "Fortune & Son Moreland 850", "Duke 556", "Kozlov KZ-59", "AdB M350", nullptr,
+    "无", "吉拉迪ES9", "AdB PD-90", "财富父子莫兰德 850", "杜克556", "科兹洛夫 KZ-59", "AdB M350", nullptr,
 };
 static_assert(count(weaponNames) == count(weapons) + 1, "one name for each weapon");
 
 /* Whom they attack without being told. */
 enum class Targets : int32_t { Enemies, PoliceToo, Everybody, Nobody };
-constexpr const char *targetNames[] = {"My enemies", "The police too", "Everybody near", "Nobody", nullptr};
+constexpr const char *targetNames[] = {"我的敌人", "包括警察", "附近所有人", "无人", nullptr};
 
 int32_t amount;
 int32_t weapon;
@@ -460,92 +460,92 @@ void openModels(const Page & /*page*/) {
     models.open(modelPage);
 }
 
-Page modelPage = {.title = "Who they are", .opened = openModels, .keepsRows = true};
+Page modelPage = {.title = "身份", .opened = openModels, .keepsRows = true};
 
 constexpr const OffsetId *removeNeeds = needs<Entity::removeNeeds>;
 constexpr auto companionNeeds = listOf<nearbyNeeds, menu::addresses::crewMember>;
 
 constexpr Item followerItems[] = {
-    Action("Send everybody away", sendAway)
+    Action("驱散所有人", sendAway)
         .needs(needs<companionNeeds, Person::followNeeds, menu::natives::pedWander>)
-        .about("They walk off and are normal people again; not those of a mission"),
-    Action("Remove everybody who follows me", deleteCompanions)
+        .about("他们走开，又变回正常人了；不是那些有任务的人"),
+    Action("移除所有跟随者", deleteCompanions)
         .foundBy("delete")
         .needs(needs<companionNeeds, Entity::removeNeeds>)
-        .about("They are gone at once; not those of a mission"),
+        .about("他们立刻就消失了；不是那些有任务的人"),
 };
 
 constexpr Item spawnGuardItems[] = {
-    Action("Get bodyguards", [] { wanted = amount; })
+    Action("招募保镖", [] { wanted = amount; })
         .foundBy("spawn")
         .needs(needs<personNeeds, fightNeeds, Person::followNeeds, natives::pedAccuracy>)
-        .about("As many as How many says; up to 50 at the same time"),
-    Number("How many", amount, amountRange).about("How many come when you press Get bodyguards"),
-    Submenu("Who they are", modelPage)
+        .about("有多少就说多少；最多同时50个"),
+    Number("数量", amount, amountRange).about("当你按“获取保镖”时会有多少人来"),
+    Submenu("身份", modelPage)
         .shows(writeModel)
         .disabledWhile(randomModels, "Turn off \"Everyone different\" first")
-        .about("The character that new guards are; not while the row below is on"),
-    Toggle("Everyone different", randomModels)
+        .about("新保镖的性格；当下面的行打开时不会"),
+    Toggle("各不相同", randomModels)
         .foundBy("random model")
-        .about("New guards are random: police, emergency services and gangs"),
-    Toggle("Random clothes", randomOutfits)
+        .about("新的保镖是随机的：警察、紧急服务人员和帮派"),
+    Toggle("随机服装", randomOutfits)
         .needs(needs<outfitNeeds>)
-        .about("New guards wear any of the everyday clothes of their character"),
+        .about("新保镖穿着其角色的任何日常服装"),
 };
 
 constexpr Item guardBehaviourItems[] = {
-    Toggle("Invincible", invincible)
+    Toggle("无敌", invincible)
         .onChange(changeInvincible)
         .needs(needs<Entity::invincibleNeeds>)
-        .about("Nothing hurts your bodyguards"),
-    Toggle("Follow me", following)
+        .about("没有什么可以伤害你的保镖"),
+    Toggle("跟随我", following)
         .onChange(changeFollowing)
         .needs(needs<Person::followNeeds>)
-        .about("They walk with you; otherwise they stay where they are"),
-    Choice("They attack", targets, targetNames)
+        .about("他们与你同行；否则他们会留在原地"),
+    Choice("主动攻击", targets, targetNames)
         .needs(needs<fightNeeds, friendNeeds, nearbyNeeds>)
-        .about("Whom they attack within 40 m, without being told"),
-    Toggle("Attack my target", attackTarget)
+        .about("他们在不被告知的情况下在 40 m 范围内攻击谁"),
+    Toggle("攻击我的目标", attackTarget)
         .needs(needs<fightNeeds, cameraRayNeeds>)
-        .about("Aim at somebody with L2 and they attack too"),
-    Toggle("Hold fire until I shoot", holdFire)
+        .about("瞄准 L2 的人，他们也会攻击"),
+    Toggle("等我开火后再开火", holdFire)
         .needs(needs<menu::natives::pedShooting>)
-        .about("They stop again 10 seconds after your last shot"),
-    Number("Stay within", chaseDistance, chaseRange, " m")
-        .about("They come back when they are further away from you than this"),
-    Choice("Formation", formation, formationNames).needs(needs<formationNeeds>).about("How they walk with you"),
-    Number("Space between them", spacing, spacingRange, " m")
+        .about("他们在您最后一次射击后 10 秒再次停止"),
+    Number("保持在范围内", chaseDistance, chaseRange, " m")
+        .about("当他们离你比这更远时他们就会回来"),
+    Choice("队形", formation, formationNames).needs(needs<formationNeeds>).about("他们如何与你同行"),
+    Number("彼此间距", spacing, spacingRange, " m")
         .partOf([] { return formation != 0; })
-        .about("For the formation: how far they walk from each other"),
+        .about("对于队形：他们彼此走多远"),
 };
 
 constexpr Item reviveItems[] = {
-    Action("Revive the dead next to me", reviveNear)
+    Action("复活身边死者", reviveNear)
         .foundBy("ped")
         .needs(needs<Person::reviveNeeds, nearbyNeeds>)
-        .about("Everybody dead within 5 m"),
+        .about("5m内全部死亡"),
 };
 
 constexpr Item guardWeaponItems[] = {
-    Choice("Weapon", weapon, weaponNames).about("For new guards; the row below gives it to those you have"),
-    Action("Give weapon to guards", giveWeapon)
+    Choice("武器", weapon, weaponNames).about("对于新保镖；下面的行将其提供给您拥有的人"),
+    Action("给保镖发武器", giveWeapon)
         .needs(needs<Inventory::weaponNeeds>)
-        .about("They get the weapon chosen above"),
+        .about("他们获得上面选择的武器"),
 };
 
 constexpr Item removeGuardItems[] = {
-    Number("Which guard", chosen, chosenRange).about("1 is the first one you got"),
-    Action("Remove this guard", deleteOne).foundBy("delete").needs(removeNeeds).about("The one with the number above"),
-    Action("Remove all bodyguards", deleteAll).foundBy("delete").needs(removeNeeds).about("They are gone at once"),
-    Action("Kill all bodyguards", killAll)
+    Number("哪个保镖", chosen, chosenRange).about("1 是你得到的第一个"),
+    Action("移除这名保镖", deleteOne).foundBy("delete").needs(removeNeeds).about("上面那个号码的"),
+    Action("移除所有保镖", deleteAll).foundBy("delete").needs(removeNeeds).about("他们立刻就消失了"),
+    Action("杀死所有保镖", killAll)
         .needs(needs<Person::healthNeeds>)
-        .about("They fall down dead and stay there"),
+        .about("他们倒地死了并留在那里"),
 };
 
 constexpr Item guardsInMyCarItems[] = {
-    Action("Put guards in my vehicle", takeAlong)
+    Action("让保镖上我的载具", takeAlong)
         .needs(needs<Person::enterNeeds, Vehicle::seatNeeds>)
-        .about("They take the free seats at once"),
+        .about("他们立即占据空位"),
 };
 
 } // namespace

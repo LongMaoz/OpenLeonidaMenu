@@ -15,7 +15,7 @@ namespace {
 int32_t shake;
 int32_t shakeAmount; /* percent */
 
-constexpr const char *shakeNames[] = {"Off", "Hand", "Drunk", nullptr};
+constexpr const char *shakeNames[] = {"关闭", "手", "醉酒", nullptr};
 constexpr uint32_t shakes[] = {0, 0xec6aa82d, 0x38208c89};
 static_assert(count(shakeNames) == count(shakes) + 1, "one name for each shake");
 
@@ -138,7 +138,7 @@ void openEffects(const Page & /*page*/) {
     effects.open(allEffectsPage);
 }
 
-Page allEffectsPage = {.title = "All screen effects", .opened = openEffects, .keepsRows = true};
+Page allEffectsPage = {.title = "所有画面效果", .opened = openEffects, .keepsRows = true};
 
 void writeChosenEffect(TextWriter &out) {
     const char *const name = nameIn(screenEffectGroups, chosenEffect);
@@ -157,32 +157,32 @@ constexpr const OffsetId *shakeNeeds =
     needs<menu::natives::cameraShake, menu::natives::cameraShaking, menu::natives::cameraStopShake>;
 
 constexpr Item shakeItems[] = {
-    Choice("Camera shake", shake, shakeNames)
+    Choice("镜头抖动", shake, shakeNames)
         .onChange(stopShake)
         .needs(shakeNeeds)
-        .about("The camera shakes all the time"),
-    Number("Shake strength", shakeAmount, amountRange, "%")
+        .about("视角一直抖动"),
+    Number("抖动强度", shakeAmount, amountRange, "%")
         .partOf([] { return shake != 0; })
         .onChange(stopShake)
         .needs(shakeNeeds)
-        .about("How hard the camera shakes; 100% is normal"),
+        .about("视角抖动的程度； 100%是正常的"),
 };
 
 constexpr Item screenEffectItems[] = {
-    Toggle("Night vision", nightVision).needs(needs<effectNeeds>).about("You can see in the dark"),
-    Toggle("Night vision goggles", nightGoggles)
+    Toggle("夜视", nightVision).needs(needs<effectNeeds>).about("你可以在黑暗中看到"),
+    Toggle("夜视镜", nightGoggles)
         .needs(needs<effectNeeds, Clothes::needs>)
-        .about("Your character wears them too, and gets the hat or glasses back later"),
-    Toggle("Wireframe", wireframe).needs(wireframeNeeds).about("Draws the world with lines only"),
-    Toggle("Drunk mode", drunk)
+        .about("你的角色也戴着它们，稍后会拿回帽子或眼镜"),
+    Toggle("线框", wireframe).needs(wireframeNeeds).about("只用线条描绘世界"),
+    Toggle("醉酒模式", drunk)
         .needs(needs<effectNeeds, menu::natives::pedDrunk>)
-        .about("You walk as if you were drunk, and the picture shows it"),
-    Submenu("All screen effects", allEffectsPage)
+        .about("你走路像喝醉了一样，如图所示"),
+    Submenu("所有画面效果", allEffectsPage)
         .shows(writeChosenEffect)
-        .about("Every effect of the game; only one at a time"),
-    Number("Effect strength", effectStrength, strengthRange, "%")
-        .about("How strong the screen effect is, also for night vision"),
-    Action("Stop screen effect", [] { chosenEffect = noEffect; }).about("Ends the one from All screen effects"),
+        .about("游戏的每一个效果；一次只有一个"),
+    Number("效果强度", effectStrength, strengthRange, "%")
+        .about("屏幕效果有多强，夜视也行"),
+    Action("停止画面效果", [] { chosenEffect = noEffect; }).about("结束所有屏幕效果中的一个"),
 };
 
 } // namespace

@@ -95,23 +95,23 @@ constexpr Setting settings[] = {
 };
 
 constexpr Item cleanPictureItems[] = {
-    Toggle("No vignette", noVignette)
+    Toggle("关闭暗角", noVignette)
         .needs(needs<shownChangeNeeds, menu::addresses::pictureChanges, menu::values::pictureVignette,
                      menu::values::pictureBorrowed>)
-        .about("The corners of the picture are not darker, also in screen effects"),
-    Toggle("No dark edges", noDarkEdges)
+        .about("画面四角并没有变暗，在屏幕效果上也是如此"),
+    Toggle("关闭暗边", noDarkEdges)
         .needs(needs<shownChangeNeeds>)
-        .about("Takes away another dark border that the game draws"),
-    Toggle("No lens flare", noLensFlare)
+        .about("消除了游戏绘制的另一个黑暗边框"),
+    Toggle("关闭镜头光晕", noLensFlare)
         .needs(needs<shownChangeNeeds>)
-        .about("No spots of light when you look at the sun or a lamp"),
-    Toggle("No bloom", noBloom).needs(needs<shownChangeNeeds>).about("Bright things do not glow"),
-    Toggle("No depth of field", noDepthOfField)
+        .about("当您看太阳或灯时没有光斑"),
+    Toggle("关闭泛光", noBloom).needs(needs<shownChangeNeeds>).about("明亮的东西不会发光"),
+    Toggle("关闭景深", noDepthOfField)
         .needs(needs<menu::addresses::depthOfField>)
-        .about("What is far away or very close is not blurred"),
-    Toggle("No motion blur", noMotionBlur)
+        .about("远处或很近的事物都不模糊"),
+    Toggle("关闭动态模糊", noMotionBlur)
         .needs(needs<menu::addresses::motionBlurOn>)
-        .about("The picture stays sharp when you move fast"),
+        .about("当您快速移动时，图像保持清晰"),
 };
 
 } // namespace

@@ -29,7 +29,7 @@ struct Profile {
     float value;
 };
 
-constexpr const char *profileNames[] = {"Psychopathic", "Ruthless", "Hardened", "Professional", nullptr};
+constexpr const char *profileNames[] = {"反社会", "冷酷", "老练", "职业", nullptr};
 constexpr Icon profileIcons[] = {
     {.texture = icons::skull},
     {.texture = icons::mask, .color = colors::teal, .back = icons::octagon},
@@ -105,7 +105,7 @@ constexpr int32_t decidedByGame = 0;
 constexpr int32_t tired = 2;
 constexpr int32_t hungry = 3;
 constexpr int32_t tiredAndHungry = 4;
-constexpr const char *names[] = {"Game's own", "Good health", "Tired", "Hungry", "Tired & hungry", nullptr};
+constexpr const char *names[] = {"游戏默认", "健康良好", "疲惫", "饥饿", "又累又饿", nullptr};
 
 } // namespace condition
 
@@ -335,72 +335,72 @@ template <Sheet &sheet, Skill skill> constexpr Item window(const char *label) {
 
 template <Sheet &sheet> constexpr Item muscleRating() {
     if constexpr (&sheet == &lucia) {
-        return Choice("Muscle rating", sheet.body.muscle, luciaMuscleNames)
-            .about("Keeps this rating and its body; Max Enhanced always has a low body fat rating");
+        return Choice("肌肉等级", sheet.body.muscle, luciaMuscleNames)
+            .about("保留该评级及其正文； Max Enhanced 的体脂等级始终较低");
     } else {
-        return Choice("Muscle rating", sheet.body.muscle, bodyRatingNames)
-            .about("Keeps this rating and its body; with Game's own, training can change it again");
+        return Choice("肌肉等级", sheet.body.muscle, bodyRatingNames)
+            .about("保留该评级及其正文；有了Game自己的，训练又可以改变它");
     }
 }
 
 template <Sheet &sheet>
 constexpr Item sheetItems[] = {
-    Section("Profile"),
-    Choice("Criminal profile", sheet.profile, profileNames)
+    Section("档案"),
+    Choice("犯罪档案", sheet.profile, profileNames)
         .icons(profileIcons)
         .onChange([] { sheet.changeProfile(); })
         .needs(profileNeeds)
-        .about("What the game thinks of how this character plays"),
-    Toggle("Lock profile", sheet.lockProfile)
+        .about("游戏如何看待这个角色的玩法"),
+    Toggle("锁定档案", sheet.lockProfile)
         .foundBy("freeze")
         .icon(icons::lock)
         .needs(profileNeeds)
-        .about("The game cannot change the criminal profile"),
-    Action("Reset profile", [] { sheet.resetProfile(); })
+        .about("游戏无法改变犯罪档案"),
+    Action("重置档案", [] { sheet.resetProfile(); })
         .icon(icons::person, colors::teal, icons::disc)
         .needs(profileNeeds)
-        .about("Gives back the usual profile and switches Lock profile off"),
-    Section("Attributes"),
-    healthBadge(attribute<sheet, 0>("Max health").about("The most health this character can have")),
-    staminaBadge(attribute<sheet, 1>("Max stamina").about("The most stamina this character can have")),
+        .about("返回常用配置文件并关闭“锁定配置文件”"),
+    Section("属性"),
+    healthBadge(attribute<sheet, 0>("Max health").about("该角色可以拥有的最大生命值")),
+    staminaBadge(attribute<sheet, 1>("Max stamina").about("该角色所能拥有的最大耐力")),
     staminaBadge(attribute<sheet, 2>("Max fighting stamina")
                      .foundBy("melee")
-                     .about("The most stamina this character can have in fights without a gun")),
-    focusBadge(attribute<sheet, 3>("Max focus").about("The most focus this character can have")),
-    Section("Fitness"),
-    level<sheet, Skill::Strength>("Strength level").about("Only Lucia can have level 5"),
-    progress<sheet, Skill::Strength>("Strength progress").about("How much of the way to the next level is done"),
+                     .about("该角色在没有枪的情况下可以拥有的最大耐力")),
+    focusBadge(attribute<sheet, 3>("Max focus").about("这个角色最受关注的")),
+    Section("体能"),
+    level<sheet, Skill::Strength>("Strength level").about("只有露西亚可以达到5级"),
+    progress<sheet, Skill::Strength>("Strength progress").about("到达下一个级别的路已经完成了多少"),
     window<sheet, Skill::Strength>("Strength time left")
-        .about("How long you can wait with training before you lose progress"),
-    level<sheet, Skill::Cardio>("Cardio level").about("From 1 to 4"),
-    progress<sheet, Skill::Cardio>("Cardio progress").about("How much of the way to the next level is done"),
+        .about("在你失去进步之前你可以等待多长时间的训练"),
+    level<sheet, Skill::Cardio>("Cardio level").about("从 1 到 4"),
+    progress<sheet, Skill::Cardio>("Cardio progress").about("到达下一个级别的路已经完成了多少"),
     window<sheet, Skill::Cardio>("Cardio time left")
-        .about("How long you can wait with training before you lose progress"),
-    level<sheet, Skill::Focus>("Focus level").about("From 1 to 4"),
-    progress<sheet, Skill::Focus>("Focus progress").about("How much of the way to the next level is done"),
-    Section("Body & nutrition"),
+        .about("在你失去进步之前你可以等待多长时间的训练"),
+    level<sheet, Skill::Focus>("Focus level").about("从 1 到 4"),
+    progress<sheet, Skill::Focus>("Focus progress").about("到达下一个级别的路已经完成了多少"),
+    Section("身体与营养"),
     muscleRating<sheet>().icon(icons::weights).needs(skillNeeds),
-    Choice("Body fat rating", sheet.body.fat, bodyRatingNames)
+    Choice("体脂等级", sheet.body.fat, bodyRatingNames)
         .icon(icons::weights)
         .needs(skillNeeds)
-        .about("Keeps this rating and its body; with Game's own, meals can change it again"),
-    Section("Training"),
-    Toggle("Lock fitness", sheet.lockFitness)
+        .about("保留该评级及其正文；游戏自带的，饭菜可以再改一下"),
+    Section("训练"),
+    Toggle("锁定体能", sheet.lockFitness)
         .icon(icons::lock)
         .needs(skillNeeds)
-        .about("The levels, progress and time left above stay as they are"),
-    Toggle("No training cooldown", sheet.noCooldown)
+        .about("上面剩余的等级、进度和时间保持原样"),
+    Toggle("取消训练冷却", sheet.noCooldown)
         .icon(icons::weights)
         .needs(skillNeeds)
-        .about("You can train again at once"),
-    healthBadge(Choice("Condition", sheet.condition, condition::names)
+        .about("您可以立即再次训练"),
+    healthBadge(Choice("状态", sheet.condition, condition::names)
                     .needs(skillNeeds)
-                    .about("Good health: never tired or hungry")),
-    Action("Max out everything", [] { sheet.maxAll(); })
+                    .about("身体生命值：不累不饿")),
+    Action("全部拉满", [] { sheet.maxAll(); })
         .foundBy("all")
         .icon(icons::arrowUp)
         .needs(attributeNeeds)
-        .about("All attributes and fitness of this character"),
+        .about("该角色的所有属性和适应性"),
 };
 
 template <Sheet &sheet> void openSheet(const Page & /*page*/) {
@@ -413,5 +413,5 @@ template <Sheet &sheet> void openSheet(const Page & /*page*/) {
 
 const Feature characterFeature = {.settings = settings, .frame = frame};
 
-const Page luciaPage = {.title = "Lucia", .items = sheetItems<lucia>, .opened = openSheet<lucia>};
-const Page jasonPage = {.title = "Jason", .items = sheetItems<jason>, .opened = openSheet<jason>};
+const Page luciaPage = {.title = "露西娅", .items = sheetItems<lucia>, .opened = openSheet<lucia>};
+const Page jasonPage = {.title = "杰森", .items = sheetItems<jason>, .opened = openSheet<jason>};

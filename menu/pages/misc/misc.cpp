@@ -6,7 +6,7 @@ namespace {
 
 bool alwaysHud;
 int32_t slowMenu;
-constexpr const char *slowMenuNames[] = {"Off", "Medium", "Slow", "Very slow", nullptr};
+constexpr const char *slowMenuNames[] = {"关闭", "中等", "慢", "很慢", nullptr};
 constexpr float slowMenuScales[] = {1.0F, 0.5F, 0.25F, 0.1F};
 
 /* The game's list of who wants to show or hide the HUD, and why. */
@@ -105,17 +105,17 @@ constexpr Setting settings[] = {
 };
 
 constexpr Item hudItems[] = {
-    Toggle("Always show HUD", alwaysHud)
+    Toggle("始终显示 HUD", alwaysHud)
         .needs(needs<menu::addresses::hudReasons, menu::addresses::hudAddReason, addresses::lockEnter,
                      addresses::lockLeave>)
-        .about("The map and the rest stay on the screen when the game would hide them"),
+        .about("当游戏隐藏地图和其余部分时，它们会保留在屏幕上"),
 };
 
 constexpr Item slowMenuItems[] = {
-    Choice("Slow motion in the menu", slowMenu, slowMenuNames)
+    Choice("菜单内慢动作", slowMenu, slowMenuNames)
         .foundBy("slowmo")
         .needs(needs<World::slowMotionNeeds>)
-        .about("The game runs slower as long as you see the menu"),
+        .about("只要看到菜单游戏就运行得慢"),
 };
 
 } // namespace

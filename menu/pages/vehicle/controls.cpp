@@ -20,8 +20,8 @@ bool sirenMuted;
 
 /* --- Doors and windows ----------------------------------------------------------------------- */
 
-constexpr const char *doorActions[] = {"Open", "Shut", "Break off", nullptr};
-constexpr const char *windowActions[] = {"Roll down", "Roll up", "Smash", "Remove glass", nullptr};
+constexpr const char *doorActions[] = {"打开", "关闭", "打掉", nullptr};
+constexpr const char *windowActions[] = {"降下", "升起", "粉碎", "移除玻璃", nullptr};
 
 void changeDoors() {
     const Vehicle vehicle = Player::current().lastVehicle();
@@ -58,7 +58,7 @@ void useWindows() {
 
 /* --- Lights ---------------------------------------------------------------------------------- */
 
-constexpr const char *lightNames[] = {"Auto", "Off", "On", "Full beam", nullptr};
+constexpr const char *lightNames[] = {"自动", "关闭", "开启", "远光灯", nullptr};
 constexpr int32_t lightsOn = 2;
 constexpr int32_t fullBeam = 3;
 
@@ -66,7 +66,7 @@ namespace indicator {
 
 constexpr int32_t hazards = 1;
 constexpr int32_t left = 2;
-constexpr const char *names[] = {"Off", "Hazards", "Left", "Right", nullptr};
+constexpr const char *names[] = {"关闭", "双闪", "左", "右", nullptr};
 
 } // namespace indicator
 
@@ -158,47 +158,47 @@ constexpr const OffsetId *doorNeeds =
     needs<menu::natives::vehicleOpenDoor, menu::natives::vehicleShutDoor, menu::natives::vehicleBreakDoor>;
 
 constexpr Item neonItems[] = {
-    Choice("Neon underglow", neon, devices::neonNames)
+    Choice("霓虹底盘灯", neon, devices::neonNames)
         .color(devices::neonColorOf)
         .onChange([] { devices::setNeon(Player::current().lastVehicle(), neon); })
         .needs(needs<Vehicle::partNeeds>)
-        .about("A part of the vehicle: it stays until you choose Off"),
-    Choice("Rainbow neon", rainbowNeon::speed, rainbowNeon::speedNames)
+        .about("载具的一部分：它会一直保留，直到您选择“关闭”"),
+    Choice("彩虹霓虹", rainbowNeon::speed, rainbowNeon::speedNames)
         .needs(needs<menu::natives::light>)
-        .about("Lights under the vehicle that change colour; it needs no neon"),
+        .about("车下的灯会变色；它不需要霓虹灯"),
 };
 
 constexpr Item doorAndLightItems[] = {
-    Toggle("Open doors", doorsOpen)
+    Toggle("打开车门", doorsOpen)
         .onChange(changeDoors)
         .needs(doorNeeds)
-        .about("Opens all doors; switching it off shuts them"),
-    Number("Which door", door, doorRange).shows(writeDoor).needs(doorNeeds).about("The row below works on this one"),
-    Choice("Door", doorAction, doorActions)
+        .about("打开所有门；关闭它会关闭它们"),
+    Number("哪扇门", door, doorRange).shows(writeDoor).needs(doorNeeds).about("下面的行适用于这一行"),
+    Choice("车门", doorAction, doorActions)
         .onConfirm(useDoor)
         .needs(doorNeeds)
-        .about("Cross does this with the door chosen above"),
-    Toggle("Lock doors", locked).needs(needs<menu::natives::vehicleLock>).about("Nobody can get in from outside"),
-    Choice("All windows", windowAction, windowActions)
+        .about("×键用上面选择的门来做到这一点"),
+    Toggle("锁车门", locked).needs(needs<menu::natives::vehicleLock>).about("任何人都无法从外面进入"),
+    Choice("所有车窗", windowAction, windowActions)
         .onConfirm(useWindows)
         .needs(needs<menu::natives::vehicleLowerWindows, menu::natives::vehicleRaiseWindow>)
-        .about("Cross does this with all windows"),
-    Choice("Lights", lights, lightNames)
+        .about("Cross 对所有窗口执行此操作"),
+    Choice("车灯", lights, lightNames)
         .needs(needs<menu::natives::vehicleSetLights, menu::natives::vehicleSetFullBeam>)
-        .about("You can still change them with the game's own controls"),
-    Choice("Indicators", indicators, indicator::names)
+        .about("您仍然可以使用游戏自己的控件来更改它们"),
+    Choice("转向灯", indicators, indicator::names)
         .needs(needs<menu::natives::vehicleIndicator>)
-        .about("Hazards flashes on both sides"),
-    Toggle("Keep engine on", engineOn)
+        .about("两侧危险闪烁"),
+    Toggle("保持引擎运转", engineOn)
         .needs(needs<natives::vehicleKeepEngine>)
-        .about("The engine goes on when you get out"),
-    Toggle("Alarm", alarm)
+        .about("当你下车时发动机继续运转"),
+    Toggle("警报", alarm)
         .needs(needs<menu::natives::vehicleStartAlarm, menu::natives::vehicleSetAlarm>)
-        .about("Goes off until you switch it off"),
-    Toggle("Siren", siren).needs(needs<menu::natives::vehicleSiren>).about("For vehicles that have one"),
-    Toggle("Mute siren", sirenMuted)
+        .about("熄灭直至您将其关闭"),
+    Toggle("警笛", siren).needs(needs<menu::natives::vehicleSiren>).about("对于具有一个"),
+    Toggle("静音警笛", sirenMuted)
         .needs(needs<menu::natives::vehicleMuteSiren>)
-        .about("The lights stay on without the sound"),
+        .about("灯一直亮着没有声音"),
 };
 
 } // namespace

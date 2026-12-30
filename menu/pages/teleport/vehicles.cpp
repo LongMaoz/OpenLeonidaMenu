@@ -9,7 +9,7 @@ namespace {
 int32_t seatChoice;
 int32_t leastDistance;
 
-constexpr const char *seatNames[] = {"Driver", "Passenger", nullptr};
+constexpr const char *seatNames[] = {"司机", "乘客", nullptr};
 
 int32_t wantedSeat() {
     return seatChoice == 0 ? seats::driver : seats::passenger;
@@ -17,9 +17,9 @@ int32_t wantedSeat() {
 
 /* The first one is any type, and the others are in the order of VehicleKind. */
 constexpr const char *typeNames[] = {
-    "Any",      "Super",    "Sports",     "Muscle",     "Coupe",   "Sedan",   "Compact", "SUV",
-    "Pickup",   "Off-road", "Van",        "Motorcycle", "Bicycle", "Truck",   "Service", "Emergency",
-    "Military", "Boat",     "Helicopter", "Plane",      "Train",   "Trailer", nullptr,
+    "任意",      "超级跑车",    "跑车",     "肌肉车",     "双门轿跑",   "轿车",   "紧凑型", "SUV",
+    "皮卡",   "越野", "厢型车",        "摩托车", "自行车", "卡车",   "服务车辆", "紧急车辆",
+    "军用车辆", "船只",     "直升机", "飞机",      "火车",   "拖车", nullptr,
 };
 static_assert(count(typeNames) == vehicleKinds + 2, "one name for each kind of vehicle");
 
@@ -168,28 +168,28 @@ constexpr Setting settings[] = {
 };
 
 constexpr Item items[] = {
-    Choice("Nearest vehicle", seatChoice, seatNames)
+    Choice("最近载具", seatChoice, seatNames)
         .onConfirm(enterNearest)
         .needs(needs<Person::enterNeeds, Vehicle::seatNeeds, nearbyNeeds>)
-        .about("Cross puts you in it, on this seat"),
-    Choice("Nearest of a kind", typeChoice, typeNames)
+        .about("×键让你坐在这个座位上"),
+    Choice("最近同类", typeChoice, typeNames)
         .onConfirm(enterNearest)
         .needs(needs<Person::enterNeeds, Vehicle::seatNeeds, nearbyNeeds>)
-        .about("Only this kind; Cross puts you in the nearest one"),
-    Number("Not closer than", leastDistance, distanceRange, " m")
-        .about("The two rows above skip vehicles that are closer than this"),
-    Choice("Last used vehicle", seatChoice, seatNames)
+        .about("只有这种； Cross 会将您置于最近的位置"),
+    Number("最小距离", leastDistance, distanceRange, " m")
+        .about("上面两行跳过比这更近的载具"),
+    Choice("上次使用的载具", seatChoice, seatNames)
         .onConfirm([] { enter(Player::current().lastVehicle(), "You have not used a vehicle yet."); })
         .needs(needs<Person::enterNeeds>)
-        .about("Cross puts you in it, on this seat"),
-    Choice("Personal vehicle", personalChoice, personalNames)
+        .about("×键让你坐在这个座位上"),
+    Choice("个人载具", personalChoice, personalNames)
         .onConfirm([] { personalVehicles.go(); })
         .needs(needs<Person::enterNeeds, Vehicle::seatNeeds, nearbyNeeds, Player::teleportNeeds,
                      menu::addresses::mapMarks>)
-        .about("The ones that the map shows; Cross takes you there and puts you in"),
-    Action("Launch my vehicle into the sky", launch)
+        .about("地图显示的那些；×键带你到那里并把你放进去"),
+    Action("将我的载具射向天空", launch)
         .needs(needs<Entity::velocityNeeds>)
-        .about("The vehicle you used last flies straight up"),
+        .about("你上次使用的载具直接飞上来"),
 };
 
 } // namespace
@@ -201,7 +201,7 @@ const Feature toVehiclesFeature = {
 };
 
 const Page toVehiclesPage = {
-    .title = "Vehicles",
+    .title = "载具",
     .items = items,
     .opened = [](const Page & /*page*/) { personalVehicles.collect(); },
     .hasFixedRows = true,

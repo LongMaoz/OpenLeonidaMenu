@@ -13,7 +13,7 @@ int32_t explosion;
 int32_t aura;
 int32_t auraRange;
 
-constexpr const char *swimNames[] = {"Off", "x2", "x3", "x4", nullptr};
+constexpr const char *swimNames[] = {"关闭", "x2", "x3", "x4", nullptr};
 
 /* --- Light ----------------------------------------------------------------------------------- */
 
@@ -24,7 +24,7 @@ struct Color {
 };
 
 constexpr const char *auraNames[] = {
-    "Off", "White", "Red", "Green", "Blue", "Purple", "Rainbow", "Police", "Flickering", nullptr,
+    "关闭", "白色", "红色", "绿色", "蓝色", "紫色", "彩虹", "警察", "闪烁", nullptr,
 };
 constexpr Color auraColors[] = {
     {.red = 255, .green = 255, .blue = 255}, {.red = 255, .green = 40, .blue = 40},
@@ -163,55 +163,55 @@ constexpr Setting settings[] = {
 };
 
 constexpr Item seatbeltItems[] = {
-    Toggle("Seatbelt", seatbelt)
+    Toggle("安全带", seatbelt)
         .needs(needs<natives::pedKeepSeat, natives::pedSetFlag>)
-        .about("You stay in your seat in a crash"),
+        .about("发生车祸时您留在座位上"),
 };
 
 constexpr Item swimFallItems[] = {
-    Choice("Fast swim", swimSpeed, swimNames)
+    Choice("快速游泳", swimSpeed, swimNames)
         .withoutPosition()
         .needs(needs<Entity::moveNeeds, menu::natives::pedSwimming>)
-        .about("How much faster you swim"),
-    Action("Fall over", fallOver)
+        .about("你游得快多少"),
+    Action("跌倒", fallOver)
         .foundBy("ragdoll")
         .needs(needs<natives::explosion>)
-        .about("Your character goes limp for a moment; on foot only"),
-    Toggle("Freeze position", positionFrozen)
+        .about("你的性格会暂时变得无力；只能步行"),
+    Toggle("冻结位置", positionFrozen)
         .needs(needs<natives::entityFreeze, natives::entityMove>)
-        .about("You stay where you are and nothing moves you; not in a vehicle"),
+        .about("你呆在原地，没有什么能让你感动；不在车内"),
 };
 
 constexpr Item flyItems[] = {
-    Toggle("Superman", superman)
+    Toggle("超人", superman)
         .needs(needs<Entity::moveNeeds, natives::entityFreeze>)
-        .about("Fly where you look: left stick, R1 up, L1 down, L3 fast; walls and the ground stop you"),
-    Toggle("Jetpack", jetpack)
+        .about("飞到你看到的地方：左摇杆，R1向上，L1向下，L3快速；墙壁和地面阻止你"),
+    Toggle("喷气背包", jetpack)
         .needs(needs<Entity::moveNeeds, natives::entityFreeze, natives::entityHeight, particleNeeds>)
-        .about("Hold R1 to go up and L1 to go down; steer with the left stick, L3 is fast"),
+        .about("按住R1向上，L1向下；左摇杆转向，L3 快"),
 };
 
 constexpr Item powerItems[] = {
-    Toggle("Hulk", hulk)
+    Toggle("浩克", hulk)
         .foundBy("god jump punch")
         .needs(needs<Entity::invincibleNeeds, Entity::moveNeeds, menu::natives::pedJumping,
                      menu::natives::pedMeleeTarget, natives::entityHeight>)
-        .about("Nothing hurts you, you jump high and far, and your punches throw people and vehicles"),
-    Toggle("Ghost rider", ghostRider)
+        .about("没有什么会伤害你，你跳得又高又远，你的拳头会扔人和载具"),
+    Toggle("恶灵骑士", ghostRider)
         .needs(needs<particleNeeds>)
-        .about("Flames on you and on your vehicle; they burn nothing"),
-    Choice("Light aura", aura, auraNames).needs(needs<menu::natives::light>).about("A light that moves with you"),
-    Number("Aura range", auraRange, auraRanges, " m")
+        .about("您和您的载具上有火焰；他们什么也不烧"),
+    Choice("光环", aura, auraNames).needs(needs<menu::natives::light>).about("与你一起移动的光"),
+    Number("光环范围", auraRange, auraRanges, " m")
         .partOf([] { return aura != 0; })
         .needs(needs<menu::natives::light>)
-        .about("How far the light reaches"),
+        .about("光能到达多远"),
 };
 
 constexpr Item explodeMyselfItems[] = {
-    Choice("Explode myself", explosion, explosionNames)
+    Choice("引爆自己", explosion, explosionNames)
         .onConfirm(explode)
         .needs(needs<natives::pedExplosion>)
-        .about("Cross makes this explosion where you stand; most of them kill you"),
+        .about("×键在你站的地方爆炸；他们中的大多数会杀了你"),
 };
 
 } // namespace

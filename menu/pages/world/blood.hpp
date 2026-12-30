@@ -5,7 +5,7 @@
 /* More blood when somebody near the player gets hurt, or none at all. */
 namespace blood {
 
-inline constexpr const char *names[] = {"Normal", "More", "A lot", "Far too much", "None", nullptr};
+inline constexpr const char *names[] = {"普通", "更多", "很多", "极多", "无", nullptr};
 inline constexpr int32_t none = 4;
 
 extern int32_t amount;

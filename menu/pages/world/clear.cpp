@@ -124,17 +124,17 @@ constexpr Setting settings[] = {
 constexpr const OffsetId *personNeeds = needs<Entity::removeNeeds, menu::addresses::personParts>;
 
 constexpr Item items[] = {
-    Number("How far", radius, radiusRange, " m").about("Clears everything up to this far from you"),
-    Toggle("Vehicles", vehicles)
+    Number("距离", radius, radiusRange, " m").about("清除到目前为止离你很远的一切"),
+    Toggle("载具", vehicles)
         .foundBy("cars")
         .needs(needs<Entity::removeNeeds>)
-        .about("Clear the area takes away vehicles, but not your own"),
-    Toggle("People", people).needs(personNeeds).about("Clear the area takes away people, but not those of missions"),
-    Toggle("Animals", animals).needs(personNeeds).about("Clear the area takes away animals too"),
-    Toggle("Objects", objects)
+        .about("清理该区域会带走载具，但不会带走您自己的载具"),
+    Toggle("人物", people).needs(personNeeds).about("清理区域会带走人员，但不会带走任务人员"),
+    Toggle("动物", animals).needs(personNeeds).about("清理该区域也带走动物"),
+    Toggle("物体", objects)
         .needs(needs<Entity::removeNeeds, menu::addresses::entityAttachment, doorNeeds>)
-        .about("Things on the street; doors and what belongs to a mission stay"),
-    Action("Clear the area now", start).needs(needs<nearbyNeeds>).about("Takes away what is switched on above"),
+        .about("街上的东西；门和属于任务住宿的物品"),
+    Action("立即清空区域", start).needs(needs<nearbyNeeds>).about("拿走上面打开的东西"),
 };
 
 } // namespace
@@ -151,4 +151,4 @@ void clearStreets() {
 
 const Feature clearFeature = {.settings = settings, .frame = frame};
 
-const Page clearPage = {.title = "Clear the area", .items = items};
+const Page clearPage = {.title = "清空区域", .items = items};

@@ -8,7 +8,7 @@ namespace {
 
 /* --- Wet clothes ----------------------------------------------------------------------------- */
 
-constexpr const char *wetNames[] = {"Off", "Up to the knees", "Up to the waist", "Up to the chest", "Soaked", nullptr};
+constexpr const char *wetNames[] = {"关闭", "及膝", "及腰", "及胸", "湿透", nullptr};
 constexpr float wetHeights[] = {0.5F, 1.0F, 1.5F, 1.99F}; /* metres */
 static_assert(count(wetNames) == count(wetHeights) + 2, "one name for each height");
 
@@ -158,20 +158,20 @@ constexpr Setting settings[] = {
 constexpr const OffsetId *markNeeds = needs<menu::natives::pedMark, menu::addresses::pedMarkSets>;
 
 constexpr Item items[] = {
-    Toggle("On fire, without harm", burning)
+    Toggle("着火但无伤害", burning)
         .onChange(explainGodMode)
         .needs(needs<menu::natives::entityBurn, menu::natives::entityStopBurning, menu::natives::entityBurning,
                      menu::natives::pedSwimming, natives::pedDamageScale>)
-        .about("Does not work in water, in a vehicle or with god mode"),
-    Choice("Wet clothes", wet, wetNames)
+        .about("不适用于水中、车内或上帝模式"),
+    Choice("湿衣服", wet, wetNames)
         .needs(needs<menu::natives::pedWet, menu::natives::pedWetHeight, menu::natives::pedDry>)
-        .about("How far up your clothes stay wet; Off dries them"),
-    Section("Wounds and dirt"),
-    Number("Wound or stain", mark, markRange)
+        .about("衣服保持湿润的最高部位；关闭即可烘干"),
+    Section("伤口与污垢"),
+    Number("伤口或污渍", mark, markRange)
         .onConfirm(putMark)
         .needs(markNeeds)
-        .about("Every number is another wound, bruise or stain; Cross puts it on"),
-    Action("Random wound or stain", putAnyMark).needs(markNeeds).about("Puts on any of them"),
+        .about("每个数字都是另一个伤口、瘀伤或污点；×键穿上它"),
+    Action("随机伤口或污渍", putAnyMark).needs(markNeeds).about("穿上其中任何一个"),
 };
 
 } // namespace
@@ -179,7 +179,7 @@ constexpr Item items[] = {
 const Feature conditionFeature = {.settings = settings, .frame = frame};
 
 const Page conditionPage = {
-    .title = "Wet, wounded, on fire",
+    .title = "潮湿、受伤、着火",
     .items = items,
     .opened = countMarks,
     .hasFixedRows = true,

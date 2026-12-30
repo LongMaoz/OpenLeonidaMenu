@@ -116,7 +116,7 @@ void openGroups(const Page & /*page*/) {
     objects.open(objectsPage);
 }
 
-Page objectsPage = {.title = "Add objects", .opened = openGroups, .keepsRows = true};
+Page objectsPage = {.title = "添加物体", .opened = openGroups, .keepsRows = true};
 
 constexpr Setting settings[] = {
     {"freeze_objects", isHeld, false},
@@ -126,45 +126,45 @@ constexpr Setting settings[] = {
 constexpr const OffsetId *removeNeeds = needs<Entity::removeNeeds>;
 
 constexpr Item spawnObjectItems[] = {
-    Submenu("Add objects", objectsPage)
+    Submenu("添加物体", objectsPage)
         .foundBy("spawn props")
-        .about("Things of the game, by group; they appear in front of you"),
+        .about("游戏内容，按组划分；他们出现在你面前"),
 };
 
 constexpr Item spawnedThingItems[] = {
-    Submenu("Everything I added", madePage)
+    Submenu("我添加的所有内容", madePage)
         .foundBy("spawned delete")
         .needs(needs<menu::natives::entityAttached>)
-        .about("Go to each one, bring it to you or remove it"),
-    Toggle("Freeze my objects", isHeld)
+        .about("前往每一个，将其带给您或将其移除"),
+    Toggle("冻结我的物体", isHeld)
         .foundBy("spawned")
         .onChange(changeHold)
         .needs(needs<menu::natives::entityHold>)
-        .about("They stay in place when something hits them"),
-    Toggle("Show what I added on the map", isOnMap)
+        .about("当有东西击中它们时，它们会留在原地"),
+    Toggle("在地图上显示我添加的内容", isOnMap)
         .foundBy("spawned blips")
         .needs(needs<mapMarkNeeds>)
-        .about("A mark for each object, person and animal that you added"),
-    Action("Remove the last object", deleteLastObject)
+        .about("您添加的每个物体、人物和动物的标记"),
+    Action("移除最后一个物体", deleteLastObject)
         .foundBy("delete spawned")
         .needs(removeNeeds)
-        .about("The one you added last"),
-    Action("Remove all my objects", [] { placed.removeAll(); })
+        .about("您最后添加的那个"),
+    Action("移除我所有物体", [] { placed.removeAll(); })
         .foundBy("delete spawned")
         .needs(removeNeeds)
-        .about("Only those that you added"),
-    Action("Remove the last person", deleteLastSpawned)
+        .about("仅那些您添加的"),
+    Action("移除最后一个人物", deleteLastSpawned)
         .foundBy("delete ped spawned")
         .needs(removeNeeds)
-        .about("Or the last animal, if you added that later"),
-    Action("Remove my people & animals", deleteSpawnedPeds)
+        .about("或者最后一个动物，如果你后来添加的话"),
+    Action("移除我的人物与动物", deleteSpawnedPeds)
         .foundBy("delete peds spawned")
         .needs(removeNeeds)
-        .about("Those that you added, and the raining animals"),
-    Action("Remove everything I added", deleteEverything)
+        .about("那些你添加的，还有下雨的动物"),
+    Action("移除我添加的所有内容", deleteEverything)
         .foundBy("delete spawned")
         .needs(removeNeeds)
-        .about("All my objects, people and animals; vehicles and bodyguards stay"),
+        .about("我所有的物品、人和动物；载具和保镖停留"),
 };
 
 } // namespace

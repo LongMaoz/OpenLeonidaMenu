@@ -162,20 +162,20 @@ void openScenes(const Page & /*page*/) {
 Page scenesPage;
 
 void openGroups(const Page & /*page*/) {
-    items[0] = Action("Leave the hidden map", leave)
+    items[0] = Action("离开隐藏地图", leave)
                    .foundBy("unload back")
                    .needs(mapNeeds)
-                   .about("Brings you back to where you were, and takes the place away again");
+                   .about("带你回到原来的地方，又把那个地方夺走");
     for (int32_t i = 0; i < mostGroups; i++) {
         const MapGroup &group = mapGroups[i];
         groupPages[i] = {.title = group.name, .items = {mapItems, group.count}, .opened = openGroup};
         items[i + 1] = Submenu(group.name, groupPages[i]);
     }
-    scenesPage = {.title = "Parties & scenes", .items = {mapItems, worldScenes.size()}, .opened = openScenes};
+    scenesPage = {.title = "派对与场景", .items = {mapItems, worldScenes.size()}, .opened = openScenes};
     items[mostGroups + 1] =
-        Submenu("Parties & scenes", scenesPage).about("People and things that are only there in some missions");
+        Submenu("派对与场景", scenesPage).about("仅在某些任务中存在的人和事");
 }
 
 } // namespace
 
-const Page hiddenMapsPage = {.title = "Hidden maps", .items = items, .opened = openGroups};
+const Page hiddenMapsPage = {.title = "隐藏地图", .items = items, .opened = openGroups};

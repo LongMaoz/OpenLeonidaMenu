@@ -14,7 +14,7 @@ namespace {
 /* --- Clones ---------------------------------------------------------------------------------- */
 
 enum class Role : int32_t { Friend, Enemy, Bystander };
-constexpr const char *roleNames[] = {"Friend", "Enemy", "Just stands there", nullptr};
+constexpr const char *roleNames[] = {"朋友", "敌人", "原地站立", nullptr};
 
 int32_t role;
 Spawned<Person, 8> clones;
@@ -63,7 +63,7 @@ void deleteClones() {
 
 /* --- Passengers ------------------------------------------------------------------------------ */
 
-constexpr const char *riderNames[] = {"Passers-by", "Gang members", "Police", nullptr};
+constexpr const char *riderNames[] = {"路人", "帮派成员", "警察", nullptr};
 
 int32_t riderKind;
 bool alsoOutside; /* they hold on to the roof and the hood */
@@ -242,28 +242,28 @@ constexpr Setting settings[] = {
 };
 
 constexpr Item cloneOfMeItems[] = {
-    Choice("Clone of me", role, roleNames)
+    Choice("我的克隆", role, roleNames)
         .onConfirm(makeClone)
         .needs(needs<personNeeds, fightNeeds, natives::pedAccuracy, Person::followNeeds, Lookalike::needs>)
-        .about("Cross puts somebody who looks just like you in front of you"),
+        .about("×键将一个与你长得一模一样的人放在你面前"),
 };
 
 constexpr Item deleteCloneItems[] = {
-    Action("Remove clones", deleteClones)
+    Action("移除克隆", deleteClones)
         .foundBy("delete")
         .needs(needs<Entity::removeNeeds>)
-        .about("Everybody made with Clone of me"),
+        .about("每个人都是用我的克隆制作的"),
 };
 
 constexpr Item passengerItems[] = {
-    Choice("Who rides along", riderKind, riderNames).about("Who takes the seats with the row below"),
-    Toggle("Also on the roof and hood", alsoOutside).about("Some vehicles have places outside to hold on to"),
-    Action("Fill my vehicle with passengers", [] { passengers.fillSeats(); })
+    Choice("同车乘客", riderKind, riderNames).about("谁坐在下面一排的座位上"),
+    Toggle("也爬上车顶和引擎盖", alsoOutside).about("有些载具在外面有可以抓住的地方"),
+    Action("让载具坐满乘客", [] { passengers.fillSeats(); })
         .needs(needs<personNeeds, fightNeeds, Person::enterNeeds, Vehicle::seatNeeds, natives::pedVehicle,
                      Entity::removeNeeds, Entity::moveNeeds, natives::pedStopTasks, menu::natives::pedSeat,
                      menu::natives::pedLeaveVehicle, menu::natives::pedWander>)
-        .about("People take all free seats and stay until you let them out"),
-    Action("Let them out",
+        .about("人们占据所有空闲座位并留下来直到你让他们出去"),
+    Action("让他们下车",
            [] {
                if (passengers.isEmpty()) {
                    showProblem("You have no passengers.");
@@ -272,7 +272,7 @@ constexpr Item passengerItems[] = {
            })
         .needs(needs<Vehicle::seatNeeds, Entity::moveNeeds, natives::pedStopTasks, menu::natives::pedSeat,
                      menu::natives::pedLeaveVehicle, menu::natives::pedWander>)
-        .about("Your passengers get out and walk away"),
+        .about("您的乘客下车走开"),
 };
 
 } // namespace

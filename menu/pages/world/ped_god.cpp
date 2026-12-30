@@ -62,7 +62,7 @@ void pick(const Item &item) {
     }
     if (row.isOn && !picked.add(row.entity)) {
         item.toggle() = false;
-        showHelp("That is as many as it can protect one by one.");
+        showHelp("逐个保护最多只能达到这个数量。");
     } else if (row.entity) {
         protect(row.entity, isChosen(row.entity));
     }
@@ -70,7 +70,7 @@ void pick(const Item &item) {
 
 void openPicker(const Page &page);
 
-Page pickPage = {.title = "Pick people near me", .opened = openPicker};
+Page pickPage = {.title = "选择附近人物", .opened = openPicker};
 
 void openPicker(const Page & /*page*/) {
     list.open(pickPage, {
@@ -92,18 +92,18 @@ void openPicker(const Page & /*page*/) {
 /* --- The page -------------------------------------------------------------------------------- */
 
 constexpr Item items[] = {
-    Toggle("Partner & mission allies", allies)
+    Toggle("搭档与任务盟友", allies)
         .onChange(changed)
         .needs(needs<protectNeeds, friendNeeds>)
-        .about("People on your side cannot be hurt during missions"),
-    Toggle("Everybody near me", everyone)
+        .about("在执行任务时，你身边的人不会受伤"),
+    Toggle("附近所有人", everyone)
         .foundBy("nearby peds")
         .onChange(changed)
         .needs(needs<protectNeeds>)
-        .about("Nobody within 100 m can be hurt"),
-    Submenu("Pick people near me", pickPage)
+        .about("100m内无人受伤"),
+    Submenu("选择附近人物", pickPage)
         .foundBy("nearby peds")
-        .about("Choose who cannot be hurt; a box shows you who it is"),
+        .about("选择谁不会受到伤害；一个盒子告诉你他是谁"),
 };
 
 } // namespace
@@ -119,4 +119,4 @@ const Feature pedGodFeature = {
         },
 };
 
-const Page pedGodPage = {.title = "Protect people", .items = items};
+const Page pedGodPage = {.title = "保护人物", .items = items};

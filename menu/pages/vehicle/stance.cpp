@@ -8,7 +8,7 @@ namespace {
 
 enum class Axle : uint8_t { Both, Front, Rear };
 constexpr int32_t axles = static_cast<int32_t>(Axle::Rear) + 1;
-constexpr const char *axleNames[] = {"All", "Front", "Rear", nullptr};
+constexpr const char *axleNames[] = {"全部", "前", "后", nullptr};
 static_assert(count(axleNames) == axles + 1, "one name for each");
 
 /* The game has a part for each step of these, for all wheels and for each axle. */
@@ -127,8 +127,8 @@ int32_t stepOf(int32_t measure, Axle axle, uint32_t part) {
 constexpr auto tyreColourSlot = PartSlot{0xf3bd038d};
 
 constexpr const char *tyreColourNames[] = {
-    "Its own", "Grey",   "White",    "Red",          "Orange",       "Yellow",       "Lime",  "Dark green",
-    "Blue",    "Purple", "Hot pink", "Like paint 1", "Like paint 2", "Like paint 3", nullptr,
+    "原厂", "灰色",   "白色",    "红色",          "橙色",       "黄色",       "青柠",  "深绿",
+    "蓝色",    "紫色", "亮粉", "同车漆 1", "同车漆 2", "同车漆 3", nullptr,
 };
 constexpr uint32_t tyreColours[] = {
     0,          0x0f52db0c, 0xfdd197a6, 0xfd9abd13, 0x42371e24, 0xc36f122a, 0x3da81f6b,
@@ -310,27 +310,27 @@ constexpr Item measureItem(const char *label, int32_t measure) {
 }
 
 constexpr Item items[] = {
-    Choice("Wheels", axle, axleNames)
+    Choice("轮毂", axle, axleNames)
         .onChange(showValues)
         .needs(partNeeds)
-        .about("The wheels that the rows below change"),
-    measureItem("Ride height", 0).about("How high your vehicle stands above the road"),
-    measureItem("Camber", 1).about("How far the wheels lean in or out"),
-    measureItem("Track width", 2).about("How far apart the left and right wheels are"),
-    measureItem("Rim size", 3).about("The metal part of the wheel, without the tyre"),
-    measureItem("Wheel size", 4).about("The whole wheel, with the tyre"),
-    measureItem("Wheel width", widthMeasure).about("How wide each wheel is"),
-    Section("Tyres"),
-    Choice("Tyre colour", tyreColour, tyreColourNames)
+        .about("下面的行改变的轮子"),
+    measureItem("Ride height", 0).about("您的载具距道路有多高"),
+    measureItem("Camber", 1).about("车轮向内或向外倾斜多远"),
+    measureItem("Track width", 2).about("左右轮距离是多少"),
+    measureItem("Rim size", 3).about("车轮的金属部分，不含轮胎"),
+    measureItem("Wheel size", 4).about("整个轮子，连轮胎"),
+    measureItem("Wheel width", widthMeasure).about("每个轮子有多宽"),
+    Section("轮胎"),
+    Choice("轮胎颜色", tyreColour, tyreColourNames)
         .onChange(changeTyreColour)
         .needs(needs<Vehicle::partNeeds>)
-        .about("Like paint takes a colour of your vehicle"),
-    Section("Back to normal"),
-    Action("Reset stance & tyres", reset).needs(partNeeds).about("As your vehicle was before you changed it here"),
+        .about("就像油漆会影响你的载具的颜色一样"),
+    Section("恢复默认"),
+    Action("重置姿态与轮胎", reset).needs(partNeeds).about("正如您在此处更改载具之前的情况一样"),
 };
 
 } // namespace
 
 const Feature stanceFeature = {.frame = frame};
 
-const Page stancePage = {.title = "Stance & wheels", .items = items, .opened = open, .hasFixedRows = true};
+const Page stancePage = {.title = "姿态与轮毂", .items = items, .opened = open, .hasFixedRows = true};

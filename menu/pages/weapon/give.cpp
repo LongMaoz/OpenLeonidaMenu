@@ -113,7 +113,7 @@ class WeaponGiver {
         constexpr uint32_t waitFrames = 180;
         const Player player = Player::current();
         if (!inventory().hasWeapon(expected_)) {
-            showHelp("It lies on the ground.");
+            showHelp("已放在地上。");
             finish();
         } else if (waited > waitFrames) {
             showProblem("You cannot drop it here, so you keep it.");
@@ -189,14 +189,14 @@ constexpr Setting settings[] = {
 };
 
 bool asPickup;
-constexpr Item pickupItem = Toggle("Put it on the ground", asPickup)
+constexpr Item pickupItem = Toggle("放在地上", asPickup)
                                 .needs(needs<menu::natives::pedDropWeapon>)
-                                .about("The weapon you choose falls on the ground; on foot only");
+                                .about("你选择的武器掉落在地上；只能步行");
 
 constexpr Item specialItems[] = {
-    Submenu("Special weapons", variantsPage)
+    Submenu("特殊武器", variantsPage)
         .icon(icons::gun)
-        .about("Weapons with a look of their own, such as those of the characters"),
+        .about("具有自己外观的武器，例如角色的武器"),
 };
 
 void give(const CatalogEntry &entry) {
@@ -252,4 +252,4 @@ void giveWeapon(const WeaponVariant &variant) {
 
 const Feature giveFeature = {.settings = settings, .init = [] { giver.reset(); }, .frame = [] { giver.update(); }};
 
-Page givePage = {.title = "Get a weapon", .opened = openGroups, .keepsRows = true};
+Page givePage = {.title = "获取武器", .opened = openGroups, .keepsRows = true};

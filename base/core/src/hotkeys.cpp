@@ -59,7 +59,7 @@ template <int32_t index> constexpr Item rowFor() {
 }
 
 constexpr Item items[] = {
-    Section("Hold R3 and R1, and press"),
+    Section("按住 R3 和 R1，然后按"),
     rowFor<0>(),
     rowFor<1>(),
     rowFor<2>(),
@@ -93,7 +93,7 @@ void choose(const Item &item) {
     const RowPath now = hotkeyPath(index);
     const char *const label = hotkeyButtons[index].label;
     if (!picked && !now) {
-        showNotice("Triangle on any row of the menu gives it a hotkey");
+        showNotice("在菜单任意行按三角键可为该行设置热键");
     } else if (now && now != picked && asked != index) {
         asked = index;
         say("Press Cross again to ", picked ? "replace" : "take off", " what is there");
@@ -115,7 +115,7 @@ const List<const HotkeyButton> hotkeyButtons = allButtons;
 const Feature hotkeysFeature = {.settings = settings};
 
 Page hotkeysPage = {
-    .title = "Hotkeys",
+    .title = "热键",
     .items = items,
     .opened =
         [](const Page & /*page*/) {
@@ -194,9 +194,9 @@ RowPath pressedHotkey(const Input &input) {
 RowUse useHotkey(const RowPath &path) {
     const RowUse use = useRowAt(path);
     if (use.result == UsedRow::Gone) {
-        showHelp("The menu no longer has the row of this hotkey.");
+        showHelp("菜单中已没有该热键对应的行。");
     } else if (use.result == UsedRow::Unavailable) {
-        showHelp("This does not work in this version of the game.");
+        showHelp("此版本游戏中无法使用。");
     } else if (use.result == UsedRow::Changed) {
         char text[160];
         TextWriter out(text);

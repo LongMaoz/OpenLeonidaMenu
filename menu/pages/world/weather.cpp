@@ -13,7 +13,7 @@ constexpr int32_t unknown = -1; /* the menu may have been loaded before */
 
 void setWeather(Weather weather) {
     World::setWeather(weather, hold);
-    showHelp("The weather is changing. This takes a while.");
+    showHelp("天气正在变化，需要一些时间。");
 }
 
 template <Weather weather> constexpr Item pick(const char *label) {
@@ -24,7 +24,7 @@ template <Weather weather> constexpr Item pick(const char *label) {
 
 int32_t ground;
 
-constexpr const char *groundNames[] = {"Natural", "Dry", "Damp", "Wet", "Soaked", nullptr};
+constexpr const char *groundNames[] = {"自然", "干燥", "潮湿", "湿润", "湿透", nullptr};
 constexpr float wetness[] = {0.0F, 0.0F, 0.3F, 0.65F, 1.0F}; /* the first is not used */
 static_assert(count(groundNames) == count(wetness) + 1, "one name for each wetness");
 
@@ -79,7 +79,7 @@ void keepGround() {
 
 int32_t wind;
 
-constexpr const char *windNames[] = {"Natural", "Calm", "Breeze", "Windy", "Gale", "Storm", "Hurricane", nullptr};
+constexpr const char *windNames[] = {"自然", "平稳", "微风", "有风", "大风", "暴风", "飓风", nullptr};
 
 struct Wind {
     float speed; /* meters per second; less than 0 for that of the weather */
@@ -114,8 +114,8 @@ void keepWind() {
 int32_t clouds;
 
 constexpr const char *cloudNames[] = {
-    "Natural",   "None",  "Few",         "Scattered",      "Thin layer", "Thick layer",
-    "Hurricane", "Mixed", "Heavy mixed", "Tropical storm", nullptr,
+    "自然",   "无",  "少云",         "疏云",      "薄云", "厚云",
+    "飓风", "混合", "浓混合", "热带风暴", nullptr,
 };
 constexpr uint32_t cloudSets[] = {
     0,
@@ -136,7 +136,7 @@ static_assert(count(cloudNames) == count(cloudSets) + 1, "one name for each");
 int32_t fog;
 
 constexpr const char *fogNames[] = {
-    "Off", "Dense fog", "Sea fog", "Mist", "Haze", "Heavy haze", "Dust", "Smog", "Pitch black", nullptr,
+    "关闭", "浓雾", "海雾", "薄雾", "霾", "浓霾", "灰尘", "烟雾", "漆黑", nullptr,
 };
 
 ShownChange fogChanges[] = {
@@ -163,26 +163,26 @@ constexpr Setting settings[] = {
 };
 
 constexpr Item items[] = {
-    Action("Natural weather", World::resetWeather)
+    Action("自然天气", World::resetWeather)
         .needs(needs<World::weatherNeeds>)
-        .about("The game chooses the weather again"),
-    Toggle("Keep the weather I pick", hold)
-        .about("It stays until you pick another; otherwise the game changes it later"),
-    Choice("Ground", ground, groundNames).needs(groundNeeds).about("How wet the streets are"),
-    Toggle("Snow on the ground", snowyGround)
+        .about("游戏再次选择天气"),
+    Toggle("保持所选天气", hold)
+        .about("它会一直保留，直到您选择另一个；否则游戏稍后会更改"),
+    Choice("地面", ground, groundNames).needs(groundNeeds).about("街道有多湿"),
+    Toggle("地面积雪", snowyGround)
         .needs(needs<snowyGroundNeeds>)
-        .about("Everything is white, whatever the weather is"),
-    Choice("Snowfall", snowfall, snowfallNames)
+        .about("无论天气如何，一切都是白色的"),
+    Choice("降雪", snowfall, snowfallNames)
         .needs(needs<snowfallNeeds>)
-        .about("How much snow falls, whatever the weather is"),
-    Choice("Wind", wind, windNames)
+        .about("无论天气如何，都会下多少雪"),
+    Choice("风", wind, windNames)
         .needs(needs<menu::natives::windSet>)
-        .about("A strong wind of the weather itself stays"),
-    Choice("Kind of clouds", clouds, cloudNames)
+        .about("天气本身的强风仍然存在"),
+    Choice("云层类型", clouds, cloudNames)
         .needs(needs<weatherTable::offsets>)
-        .about("Other clouds than those of the weather"),
-    Choice("Fog & haze", fog, fogNames).needs(needs<shownChangeNeeds>).about("On top of the weather that you have"),
-    Section("Weather"),
+        .about("除天气云外的其他云"),
+    Choice("雾霾", fog, fogNames).needs(needs<shownChangeNeeds>).about("除了你的天气之外"),
+    Section("天气"),
     pick<Weather::Sunny>("Sunny"),
     pick<Weather::Clear>("Clear"),
     pick<Weather::Clouds>("Clouds"),
@@ -221,4 +221,4 @@ const Feature weatherFeature = {
         },
 };
 
-const Page weatherPage = {.title = "Weather", .items = items};
+const Page weatherPage = {.title = "天气", .items = items};

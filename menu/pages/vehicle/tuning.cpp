@@ -131,7 +131,7 @@ void openPages(const Page & /*page*/) {
                 .color(colour.color)
                 .needs(needs<Vehicle::partNeeds>);
     }
-    colourPage = {.title = "Colour", .items = {colourItems, used}};
+    colourPage = {.title = "颜色", .items = {colourItems, used}};
     used = 0;
     for (const PaintFinish &finish : paintFinishes) {
         finishItems[used++] =
@@ -139,19 +139,19 @@ void openPages(const Page & /*page*/) {
                 .with(&finish)
                 .needs(needs<Vehicle::partNeeds>);
     }
-    finishPage = {.title = "Finish", .items = {finishItems, used}};
+    finishPage = {.title = "完成", .items = {finishItems, used}};
 }
 
 constexpr Item items[] = {
-    Section("Colour"),
-    Submenu("Colour", colourPage),
-    Submenu("Finish", finishPage),
-    Submenu("Garage paints", garagePaintPage).about("The paints that the garages of the game offer for your vehicle"),
-    Section("Rainbow"),
-    Toggle("Rainbow paint", rainbow)
+    Section("颜色"),
+    Submenu("颜色", colourPage),
+    Submenu("完成", finishPage),
+    Submenu("车库车漆", garagePaintPage).about("游戏车库为您的载具提供的油漆"),
+    Section("彩虹"),
+    Toggle("彩虹车漆", rainbow)
         .needs(needs<Vehicle::partNeeds>)
-        .about("The vehicle you drive changes colour all the time; it keeps the last one"),
-    Number("Rainbow speed", rainbowSpeed, speedRange).partOf(rainbow).about("How fast the colours change"),
+        .about("你驾驶的载具一直在改变颜色；它保留最后一个"),
+    Number("彩虹速度", rainbowSpeed, speedRange).partOf(rainbow).about("颜色变化的速度有多快"),
 };
 
 } // namespace
@@ -187,4 +187,4 @@ void maxOutNearby() {
 
 const Feature tuningFeature = {.settings = settings, .frame = frame};
 
-const Page paintPage = {.title = "Paint", .items = items, .opened = openPages, .hasFixedRows = true};
+const Page paintPage = {.title = "车漆", .items = items, .opened = openPages, .hasFixedRows = true};

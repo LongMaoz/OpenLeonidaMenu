@@ -29,13 +29,13 @@ void writeColor(const Item & /*item*/) {
 }
 
 constexpr Item colorItems[] = {
-    Choice("Part", part, coloredPartNames)
+    Choice("部位", part, coloredPartNames)
         .onChange([](const Item & /*item*/) { readColor(); })
-        .about("The part of the menu that you give a colour"),
-    Number("Red", red, channelRange).onChange(writeColor).about("From 0 for none to 255 for the most"),
-    Number("Green", green, channelRange).onChange(writeColor).about("From 0 for none to 255 for the most"),
-    Number("Blue", blue, channelRange).onChange(writeColor).about("From 0 for none to 255 for the most"),
-    Info("Colour",
+        .about("菜单中您指定颜色的部分"),
+    Number("红色", red, channelRange).onChange(writeColor).about("从 0（无）到 255（最多）"),
+    Number("绿色", green, channelRange).onChange(writeColor).about("从 0（无）到 255（最多）"),
+    Number("蓝色", blue, channelRange).onChange(writeColor).about("从 0（无）到 255（最多）"),
+    Info("颜色",
          [](TextWriter &out) {
              const uint32_t own = config.theme.colors[part];
              if (own == noColor) {
@@ -45,32 +45,32 @@ constexpr Item colorItems[] = {
              }
          })
         .color([](const Item & /*item*/) { return currentColor(); })
-        .about("The colour that this part has now"),
-    Action("Use the colour of the theme",
+        .about("该部分现在的颜色"),
+    Action("使用主题颜色",
            [] {
                config.theme.colors[part] = noColor;
                readColor();
            })
-        .about("This part follows the theme again"),
+        .about("这部分再次紧扣主题"),
 };
 
 constexpr Page ownColorsPage = {
-    .title = "Own Colours",
+    .title = "自定义颜色",
     .items = colorItems,
     .opened = [](const Page & /*page*/) { readColor(); },
 };
 
 constexpr Item items[] = {
-    Submenu("Own colours", ownColorsPage).about("A colour of your own for each part of the menu"),
-    Number("Background opacity", config.theme.backgroundOpacity, layout::backgroundOpacity, "%")
+    Submenu("自定义颜色", ownColorsPage).about("菜单的每个部分都有自己的颜色"),
+    Number("背景不透明度", config.theme.backgroundOpacity, layout::backgroundOpacity, "%")
         .shows(orOfTheme)
-        .about("At 100% you cannot see the game through it"),
-    Choice("Title font", config.theme.titleFont, fontNames).about("For the name of the page at the top"),
-    Choice("Row font", config.theme.rowFont, fontNames).foundBy("option text").about("For the rows of the menu"),
-    Action("Reset colours and fonts", resetColorsAndFonts)
-        .about("Everything on this page goes back to its first value; the theme stays"),
+        .about("100%时你无法透过它看到游戏"),
+    Choice("标题字体", config.theme.titleFont, fontNames).about("对于顶部的页面名称"),
+    Choice("行字体", config.theme.rowFont, fontNames).foundBy("option text").about("对于菜单的行"),
+    Action("重置颜色与字体", resetColorsAndFonts)
+        .about("此页面上的所有内容都会返回到其第一个值；主题依然存在"),
 };
 
 } // namespace
 
-const Page colorsPage = {.title = "Colours & fonts", .items = items};
+const Page colorsPage = {.title = "颜色与字体", .items = items};

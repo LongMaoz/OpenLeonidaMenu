@@ -114,14 +114,14 @@ int32_t amount;
 constexpr IntRange amountRange = {.min = 1, .max = 10, .step = 1, .initial = 1};
 
 int32_t place;
-constexpr const char *placeNames[] = {"In my inventory", "On the ground", nullptr};
+constexpr const char *placeNames[] = {"在我的背包中", "放在地上", nullptr};
 constexpr int32_t onGround = 1;
 
 constexpr Item options[] = {
-    Number("Amount", amount, amountRange).about("How many you get each time"),
-    Choice("Put it", place, placeNames)
+    Number("数量", amount, amountRange).about("每次拿多少个"),
+    Choice("使用", place, placeNames)
         .needs(needs<laidItemNeeds>)
-        .about("On the ground: walk over it to pick it up, if you have room for it"),
+        .about("在地面上：如果有空间的话，走过它来捡起它"),
 };
 
 void give(const CatalogEntry &entry) {
@@ -131,7 +131,7 @@ void give(const CatalogEntry &entry) {
     }
     const bool isGiven = Player::current().inventory().giveItem(static_cast<ItemId>(entry.id), amount);
     if (isGiven) {
-        showHelp("It is in your inventory.");
+        showHelp("已放入背包。");
     } else {
         showProblem("The game did not accept it.");
     }
@@ -169,4 +169,4 @@ const List<const CatalogEntry> drinkItems = drinks;
 
 const Feature consumablesFeature = {.settings = settings, .init = laidItems::reset, .frame = laidItems::update};
 
-Page consumablesPage = {.title = "Food, drinks and medicine", .opened = openGroups, .keepsRows = true};
+Page consumablesPage = {.title = "食物、饮料与药品", .opened = openGroups, .keepsRows = true};

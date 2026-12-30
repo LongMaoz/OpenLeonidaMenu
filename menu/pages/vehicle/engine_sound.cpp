@@ -125,7 +125,7 @@ void useEngineOf(const CatalogEntry &entry) {
 }
 
 constexpr Item ownItem =
-    Action("Its own sound", useOwn).needs(needs<soundNeeds>).about("Gives back the sound that belongs to your vehicle");
+    Action("原车音效", useOwn).needs(needs<soundNeeds>).about("回馈属于您载具的声音");
 
 void openGroups(const Page & /*page*/) {
     static Catalog vehicles;
@@ -140,7 +140,7 @@ void openGroups(const Page & /*page*/) {
 
 } // namespace
 
-Page engineSoundPage = {.title = "Engine sound", .opened = openGroups, .keepsRows = true};
+Page engineSoundPage = {.title = "引擎音效", .opened = openGroups, .keepsRows = true};
 
 void writeEngineSound(TextWriter &out) {
     const Vehicle vehicle = Player::current().vehicle();

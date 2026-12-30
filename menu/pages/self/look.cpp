@@ -117,31 +117,31 @@ constexpr Setting settings[] = {
 };
 
 constexpr Item painSoundItems[] = {
-    Toggle("Mute pain sounds", silent)
+    Toggle("静音疼痛音效", silent)
         .needs(needs<menu::natives::pedMutePain>)
-        .about("You make no sound when you get hurt"),
+        .about("当你受伤时你不发出声音"),
 };
 
 constexpr Item walkStyleItems[] = {
-    Toggle("Stay crouched", crouching)
+    Toggle("保持蹲伏", crouching)
         .needs(needs<addresses::entityObject, menu::addresses::pedMovement, menu::addresses::pedSignalCrouch>)
-        .about("You keep crouching until you switch this off"),
-    Toggle("Walk like the other character", walksLikeOther)
+        .about("你一直蹲着直到你把它关掉"),
+    Toggle("以该角色方式行走", walksLikeOther)
         .needs(needs<menu::natives::pedWalkStyle>)
-        .about("Your character walks the way the other main character does"),
+        .about("你的角色走路的方式与其他主角相同"),
 };
 
 constexpr Item thinBodyItems[] = {
-    Toggle("Thin body", thin)
+    Toggle("瘦身", thin)
         .needs(needs<menu::natives::pedThickness>)
-        .about("You look the same but fit through narrow gaps"),
+        .about("你们看起来一样，但能穿过狭窄的缝隙"),
 };
 
 constexpr Item flashInvisibleItems[] = {
-    Toggle("Appear and disappear", flashing)
+    Toggle("出现与消失", flashing)
         .foundBy("flash invisibility")
         .needs(needs<natives::entityVisible>)
-        .about("You flicker several times a second"),
+        .about("你每秒闪烁几次"),
 };
 
 } // namespace

@@ -75,19 +75,19 @@ constexpr Setting settings[] = {
 constexpr const OffsetId *waypointNeeds = needs<Player::teleportNeeds, menu::addresses::waypoint>;
 
 constexpr Item teleportItems[] = {
-    Action("Teleport to waypoint", toWaypoint)
+    Action("传送到导航点", toWaypoint)
         .needs(waypointNeeds)
-        .about("Set a waypoint on the map first; your vehicle comes with you"),
-    Action("Teleport to objective", toObjective)
+        .about("首先在地图上设置一个航点；您的载具随身携带"),
+    Action("传送到目标", toObjective)
         .needs(needs<Player::teleportNeeds, menu::addresses::mapMarks, menu::addresses::mapMarkFollowed>)
-        .about("Where the mission wants you, or the start of the next one"),
-    Action("Teleport back", goBack)
+        .about("任务需要你去哪里，或者下一个任务的开始"),
+    Action("传送返回", goBack)
         .needs(needs<Player::teleportNeeds>)
-        .about("To where you were before the last teleport; again takes you forth"),
+        .about("回到最后一次传送之前你所在的位置；再次带你出发"),
 };
 
 constexpr Item autoTeleportItems[] = {
-    Toggle("Auto teleport to waypoint", automatic).needs(waypointNeeds).about("Takes you there as soon as you set one"),
+    Toggle("自动传送到导航点", automatic).needs(waypointNeeds).about("一旦您设置好，就会带您前往那里"),
 };
 
 } // namespace

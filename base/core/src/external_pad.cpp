@@ -97,7 +97,7 @@ void updateExternalPad() {
     allowAsChosen();
     const bool isConnected = box().state.isConnected;
     if (isConnected && !wasConnected) {
-        showNotice("An external controller is connected");
+        showNotice("已连接外部手柄");
     }
     wasConnected = isConnected;
 }

@@ -31,7 +31,7 @@ int32_t lift;
 
 constexpr const OffsetId *nitrousNeeds = needs<menu::natives::vehicleHasNitrous, menu::natives::vehicleSetNitrous>;
 
-constexpr const char *gravityNames[] = {"Normal", "Moon", "Mars", "Low", "Heavy", nullptr};
+constexpr const char *gravityNames[] = {"普通", "月球重力", "火星重力", "低", "大", nullptr};
 constexpr float gravities[] = {1.0F, 0.165F, 0.378F, 0.5F, 2.0F};
 static_assert(count(gravityNames) == count(gravities) + 1, "one name for each gravity");
 
@@ -231,74 +231,74 @@ const Setting settings[] = {
 constexpr const OffsetId *speedNeeds = needs<Entity::velocityNeeds>;
 
 constexpr Item speedItems[] = {
-    Toggle("No speed limit", noSpeedCap)
+    Toggle("无速度限制", noSpeedCap)
         .foundBy("cap")
         .needs(needs<handlingNeeds>)
-        .about("Goes over the 540 km/h (335 mph) that the game allows, if there is enough power"),
-    Number("Boost up to", throttleSpeed, throttleRange, " km/h")
+        .about("如果动力充足，可超过游戏允许的 540 公里/小时（335 英里/小时）"),
+    Number("加速上限", throttleSpeed, throttleRange, " km/h")
         .shows(lowestIs<"Off">)
         .needs(speedNeeds)
-        .about("Hold R2 to get faster than the engine alone, up to this speed"),
+        .about("按住 R2 可以比单独使用发动机更快，直到这个速度"),
 };
 
 constexpr Item stickToGroundItems[] = {
-    Toggle("Stick to the ground", stickToGround)
+    Toggle("贴地", stickToGround)
         .needs(speedNeeds)
-        .about("Pushes the vehicle down when it leaves the road"),
+        .about("当载具离开道路时将其向下推"),
 };
 
 constexpr Item boostItems[] = {
-    Toggle("Nitro", nitro).needs(speedNeeds).about("L3 fires it for 4 seconds; it is full again after 12"),
-    Toggle("Infinite nitro", endlessNitro)
+    Toggle("氮气", nitro).needs(speedNeeds).about("L3 发射 4 秒； 12点后又满了"),
+    Toggle("无限氮气", endlessNitro)
         .needs(speedNeeds)
-        .about("Hold L3 for as long as you like; the vehicle's own nitrous stays full too"),
-    Action("Boost now", boost).needs(speedNeeds).about("One push forward"),
-    Toggle("Jump", jump).needs(speedNeeds).about("Press L3 while the wheels are on the ground"),
-    Toggle("Flying vehicle", flying).foundBy("car").needs(speedNeeds).about("Hold R1 to fly where the camera looks"),
-    Number("Flying top speed", flyingSpeed, flyingRange, " km/h")
+        .about("按住 L3 只要你愿意；载具自身的氮气也保持满状态"),
+    Action("立即加速", boost).needs(speedNeeds).about("向前一推"),
+    Toggle("跳跃", jump).needs(speedNeeds).about("当轮子在地面上时按 L3"),
+    Toggle("飞行载具", flying).foundBy("car").needs(speedNeeds).about("按住R1即可飞到视角所看到的地方"),
+    Number("飞行极速", flyingSpeed, flyingRange, " km/h")
         .partOf(flying)
         .needs(speedNeeds)
-        .about("How fast it flies"),
-    Toggle("Drive in the air", airDrive)
+        .about("它飞得多快"),
+    Toggle("空中驾驶", airDrive)
         .needs(needs<Entity::velocityNeeds, natives::entitySpin>)
-        .about("The vehicle stays at its height; R2 and L2 drive, the left stick turns"),
-    Number("Height in the air", lift, liftRange, " m")
+        .about("载具保持在其高度； R2和L2驱动，左摇杆转动"),
+    Number("空中高度", lift, liftRange, " m")
         .partOf(airDrive)
-        .about("How far above the place where you started"),
-    Toggle("Drive on water", waterDrive)
+        .about("离你出发的地方有多远"),
+    Toggle("水面行驶", waterDrive)
         .needs(needs<Entity::velocityNeeds, natives::entitySpin, natives::surfaceHeight>)
-        .about("The vehicle floats; R2 and L2 drive, the left stick turns"),
-    Toggle("Drive under water", seaFloorDrive)
+        .about("载具漂浮； R2和L2驱动，左摇杆转动"),
+    Toggle("水下行驶", seaFloorDrive)
         .needs(needs<divingNeeds>)
-        .about("The vehicle drives on the bottom, and you do not run out of air"),
-    Choice("Vehicle gravity", gravityChoice, gravityNames)
+        .about("载具在底部行驶，空气不会耗尽"),
+    Choice("载具重力", gravityChoice, gravityNames)
         .foundBy("car")
         .needs(speedNeeds)
-        .about("How fast your vehicle falls when it is in the air"),
-    Toggle("Slow motion jumps", slowJumps)
+        .about("当你的载具在空中时下降的速度有多快"),
+    Toggle("慢动作跳跃", slowJumps)
         .needs(needs<World::slowMotionNeeds, natives::entityHeight>)
-        .about("Slows the game down while your vehicle is in the air"),
+        .about("当你的载具在空中时减慢游戏速度"),
 };
 
 constexpr Item speedometerItems[] = {
-    Choice("Speedometer", speedometer::unit, speedometer::unitNames)
+    Choice("速度表", speedometer::unit, speedometer::unitNames)
         .needs(needs<natives::entityVelocity>)
-        .about("Shows how fast you drive on the screen"),
-    Choice("Speedometer position", speedometer::place, speedometer::placeNames)
+        .about("在屏幕上显示您的驾驶速度"),
+    Choice("速度表位置", speedometer::place, speedometer::placeNames)
         .partOf([] { return speedometer::unit != 0; })
-        .about("Where on the screen it stands"),
-    Number("Speedometer height", speedometer::height, speedometer::heights)
+        .about("它位于屏幕上的哪个位置"),
+    Number("速度表高度", speedometer::height, speedometer::heights)
         .partOf([] { return speedometer::unit != 0; })
-        .about("Moves it up or down from there"),
+        .about("从那里向上或向下移动"),
 };
 
 constexpr Item crowdItems[] = {
-    Toggle("Drive through vehicles", crowd::noContact)
+    Toggle("穿过载具", crowd::noContact)
         .foundBy("no contact collision cars")
         .needs(needs<noContactNeeds>)
-        .about("You do not crash into other vehicles, but pass through them"),
-    Toggle("Magnet", crowd::magnet).needs(needs<crowdNeeds>).about("Vehicles within 50 m come to yours"),
-    Toggle("Pinball", crowd::pinball).needs(needs<crowdNeeds>).about("Vehicles near you bounce away while you drive"),
+        .about("你不会撞到其他载具，而是穿过它们"),
+    Toggle("磁铁", crowd::magnet).needs(needs<crowdNeeds>).about("50m以内的载具来找你"),
+    Toggle("弹球", crowd::pinball).needs(needs<crowdNeeds>).about("当您开车时，您附近的载具会弹开"),
 };
 
 } // namespace

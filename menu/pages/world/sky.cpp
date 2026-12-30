@@ -48,7 +48,7 @@ constexpr int32_t vehicles = 1;
 constexpr int32_t people = 2;
 constexpr int32_t animals = 3;
 constexpr int32_t objects = 4;
-constexpr const char *names[] = {"Everything", "Vehicles", "People", "Animals", "Objects", nullptr};
+constexpr const char *names[] = {"全部", "载具", "人物", "动物", "物体", nullptr};
 
 } // namespace pulls
 
@@ -328,42 +328,42 @@ constexpr const OffsetId *holeNeeds =
     needs<nearbyNeeds, Entity::velocityNeeds, menu::addresses::entityAttachment, menu::natives::entityWake>;
 
 constexpr Item gravityItems[] = {
-    Toggle("No gravity", noGravity)
+    Toggle("无重力", noGravity)
         .foundBy("zero")
         .needs(moveNeeds)
-        .about("Vehicles within 60 m float a few metres above the ground"),
-    Toggle("Bouncy vehicles", bouncy).needs(moveNeeds).about("Vehicles within 60 m, and yours, bounce like a ball"),
-    Number("Bounce strength", bounce, bounceRange, "%").partOf(bouncy).needs(moveNeeds).about("How high they bounce"),
+        .about("60 m以内的载具漂浮在离地面几米的地方"),
+    Toggle("弹性载具", bouncy).needs(moveNeeds).about("60 m 内的载具以及您的载具会像球一样弹跳"),
+    Number("弹跳强度", bounce, bounceRange, "%").partOf(bouncy).needs(moveNeeds).about("他们弹跳多高"),
 };
 
 constexpr Item blackHoleItems[] = {
-    Toggle("Black hole", holeOn).needs(holeNeeds).about("Pulls things within 80 m to a place in front of you"),
-    Number("Black hole strength", holeStrength, strengthRange)
+    Toggle("黑洞", holeOn).needs(holeNeeds).about("将 80 m 内的物体拉到您面前的位置"),
+    Number("黑洞强度", holeStrength, strengthRange)
         .partOf(holeOn)
         .needs(holeNeeds)
-        .about("How hard it pulls"),
-    Choice("Black hole pulls", holePulls, pulls::names)
+        .about("有多难拉"),
+    Choice("黑洞吸力", holePulls, pulls::names)
         .partOf(holeOn)
         .needs(holeNeeds)
-        .about("The black hole leaves everything else alone"),
-    Number("Black hole distance", holeDistance, distanceRange, " m")
+        .about("黑洞不顾一切"),
+    Number("黑洞距离", holeDistance, distanceRange, " m")
         .partOf(holeOn)
         .needs(holeNeeds)
-        .about("How far in front of you it is"),
-    Toggle("Black hole follows my view", holeFollows)
+        .about("距离你有多远"),
+    Toggle("黑洞跟随视线", holeFollows)
         .partOf(holeOn)
         .needs(holeNeeds)
-        .about("It moves to where you look; otherwise it stays where it started"),
+        .about("它会移动到你看的地方；否则它会停留在开始的地方"),
 };
 
 constexpr Item skyItems[] = {
-    Toggle("Meteor shower", meteorShower)
+    Toggle("流星雨", meteorShower)
         .needs(needs<natives::explosion>)
-        .about("They explode where they land, in front of you"),
-    Toggle("Fireworks", fireworks).needs(needs<natives::explosion>).about("They go off in the sky in front of you"),
-    Toggle("Money rain", moneyRain)
+        .about("它们在落地的地方爆炸，就在你面前"),
+    Toggle("烟花", fireworks).needs(needs<natives::explosion>).about("它们在你面前的天空中消失"),
+    Toggle("现金雨", moneyRain)
         .needs(needs<particleNeeds, natives::particleStartAt>)
-        .about("Only to look at: you cannot pick up the notes"),
+        .about("只看一眼：无法拾取笔记"),
 };
 
 } // namespace

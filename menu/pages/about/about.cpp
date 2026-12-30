@@ -8,10 +8,10 @@ namespace {
 
 constexpr Item items[] = {
     Info(version::menuName, [](TextWriter &out) { out.append(version::menu); }),
-    Info("Build ID", [](TextWriter &out) { out.append(version::build); }),
-    Info("Base", [](TextWriter &out) { out.append(version::base); }),
-    Info("Game", [](TextWriter &out) { out.append(gameVersion()); }),
-    Info("License", [](TextWriter &out) { out.append("MIT"); }),
+    Info("构建 ID", [](TextWriter &out) { out.append(version::build); }),
+    Info("基础版本", [](TextWriter &out) { out.append(version::base); }),
+    Info("游戏", [](TextWriter &out) { out.append(gameVersion()); }),
+    Info("许可证", [](TextWriter &out) { out.append("MIT"); }),
 };
 
 } // namespace
@@ -21,7 +21,7 @@ void writeMenuVersion(TextWriter &out) {
 }
 
 const Page aboutPage = {
-    .title = "About",
+    .title = "关于",
     .items = items,
     .note = writeMenuVersion,
 };

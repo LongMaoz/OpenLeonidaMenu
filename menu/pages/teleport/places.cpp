@@ -75,7 +75,7 @@ static_assert(count(settings) == count(places) * 4, "three numbers and a name fo
 const Feature placesFeature = {.settings = settings};
 
 const Page placesPage = {
-    .title = "My places",
+    .title = "我的地点",
     .items = list.rows(),
     .opened = [](const Page & /*page*/) { list.open(); },
     .hasFixedRows = true,

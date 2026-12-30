@@ -12,7 +12,7 @@ namespace {
 int32_t waves;
 
 constexpr const char *waveNames[] = {
-    "Natural", "Calm", "Light", "Medium", "Strong", "Storm", "Hurricane", nullptr,
+    "自然", "平稳", "小", "中等", "强", "暴风", "飓风", nullptr,
 };
 
 /* What the game uses for its weathers. */
@@ -27,7 +27,7 @@ static_assert(count(waveNames) == count(waveChanges) + 2, "one name for each, an
 int32_t color;
 
 constexpr const char *colorNames[] = {
-    "Natural", "Crystal clear", "Turquoise", "Deep blue", "Green", "Muddy", "Red", "Purple", "Milky", "Black", nullptr,
+    "自然", "清澈", "绿松石", "深蓝", "绿色", "浑浊", "红色", "紫色", "乳白", "黑色", nullptr,
 };
 
 /* How much of red, green and blue the water swallows, and how much it throws back. */
@@ -162,23 +162,23 @@ constexpr Setting settings[] = {
 constexpr const OffsetId *waterNeeds = needs<borrowedChangeNeeds, menu::values::pictureWater>;
 
 constexpr Item items[] = {
-    Choice("Waves", waves, waveNames).needs(waterNeeds).about("How high the waves are"),
-    Choice("Water colour", color, colorNames).color(waterSample).needs(waterNeeds).about("How the water looks"),
-    Number("Water level", height, heightRange, " m")
+    Choice("波浪", waves, waveNames).needs(waterNeeds).about("海浪有多高"),
+    Choice("水色", color, colorNames).color(waterSample).needs(waterNeeds).about("水看起来如何"),
+    Number("水位", height, heightRange, " m")
         .shows(firstIs<"Normal">)
         .needs(needs<menu::natives::waterHeight>)
-        .about("Raises or lowers the water, also for boats; dry land is often not flooded"),
-    Toggle("Water force field", forceField)
+        .about("升高或降低水位，也适用于船只；旱地通常不会被淹没"),
+    Toggle("水体力场", forceField)
         .needs(needs<menu::addresses::waterPush>)
-        .about("The water moves away from you, down to the ground"),
-    Number("Force field size", fieldSize, fieldRange, " m")
+        .about("水流离你而去，流到地面"),
+    Number("力场大小", fieldSize, fieldRange, " m")
         .partOf(forceField)
         .needs(needs<menu::addresses::waterPush>)
-        .about("How far around you the water moves away"),
+        .about("水在你周围移动多远"),
 };
 
 } // namespace
 
 const Feature waterFeature = {.settings = settings, .init = init, .frame = frame};
 
-const Page waterPage = {.title = "Water", .items = items};
+const Page waterPage = {.title = "水", .items = items};

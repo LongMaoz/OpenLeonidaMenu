@@ -14,32 +14,32 @@ namespace {
 
 constexpr Part getVehicleParts[] = {
     getVehicleRows,
-    Submenu("When I get one", spawnOptionsPage)
-        .about("Sit in it at once, a random colour, and what happens to the one before"),
+    Submenu("获得载具时", spawnOptionsPage)
+        .about("立刻坐进去，一种随机的颜色，之前的会发生什么"),
     deleteSpawnRows,
 };
-Page getVehiclePage = {.title = "Get a vehicle"};
+Page getVehiclePage = {.title = "获取载具"};
 
 constexpr Part personalVehiclesParts[] = {
-    savedVehicleRows, Section("Marked on the map"), personalVehicleRows, Section("Last vehicle"), lastCarRows,
+    savedVehicleRows, Section("地图标记"), personalVehicleRows, Section("上一辆载具"), lastCarRows,
 };
-Page personalVehiclesPage = {.title = "Personal vehicles"};
+Page personalVehiclesPage = {.title = "个人载具"};
 
 constexpr Part glowParts[] = {
     neonRows,
     carLookRows,
 };
-Page glowPage = {.title = "Lights & glow", .opened = showNeon, .hasFixedRows = true};
+Page glowPage = {.title = "灯光与发光", .opened = showNeon, .hasFixedRows = true};
 
 constexpr Part customizeParts[] = {
     customizeRows,
-    Submenu("Lights & glow", glowPage).about("Neon, tyre smoke and a see-through vehicle"),
-    Section("License plate"),
+    Submenu("灯光与发光", glowPage).about("霓虹灯、轮胎烟雾和透明载具"),
+    Section("车牌"),
     plateRows,
-    Section("All at once"),
+    Section("同时"),
     maxOutRows,
 };
-Page customizePage = {.title = "Customize"};
+Page customizePage = {.title = "自定义"};
 
 constexpr Part handlingParts[] = {
     speedRows,
@@ -47,76 +47,76 @@ constexpr Part handlingParts[] = {
     stickToGroundRows,
     handlingRows,
 };
-Page handlingPage = {.title = "Handling & speed"};
+Page handlingPage = {.title = "操控与速度"};
 
 constexpr Part boostParts[] = {
     boostRows,
     stuntRows,
 };
-Page boostPage = {.title = "Boost, jump & fly"};
+Page boostPage = {.title = "加速、跳跃与飞行"};
 
 constexpr Part doorsParts[] = {
     doorAndLightRows,
-    Section("Seats"),
+    Section("座位"),
     seatRows,
 };
-Page doorsPage = {.title = "Doors, lights & seats"};
+Page doorsPage = {.title = "车门、车灯与座椅"};
 
 constexpr Part fixParts[] = {
     cleanVehicleRows,
 };
-Page fixPage = {.title = "Fix & clean"};
+Page fixPage = {.title = "修复与清洁"};
 
 constexpr Part helpParts[] = {
     drivingHelpRows,
-    Section("Speedometer"),
+    Section("速度表"),
     speedometerRows,
 };
-Page helpPage = {.title = "Driving help"};
+Page helpPage = {.title = "驾驶辅助"};
 
 constexpr Part troubleParts[] = {
-    carWeaponRows, carForcefieldRows, crowdRows, troubleRows, Section("Break it"), breakVehicleRows,
+    carWeaponRows, carForcefieldRows, crowdRows, troubleRows, Section("破坏"), breakVehicleRows,
 };
-Page troublePage = {.title = "Weapons & trouble"};
+Page troublePage = {.title = "武器与麻烦"};
 
 constexpr Part towingParts[] = {
     trailerRows,
     carryRows,
 };
-Page towingPage = {.title = "Towing & carrying"};
+Page towingPage = {.title = "牵引与搬运"};
 
 constexpr Part vehiclesParts[] = {
     quickFixRows,
     vehicleGodRows,
     deliveryRows,
-    Submenu("Get a vehicle", getVehiclePage)
+    Submenu("获取载具", getVehiclePage)
         .foundBy("spawn cars")
-        .about("Any vehicle of the game, right in front of you"),
-    Submenu("Garage", ownedVehiclesPage)
+        .about("游戏中的任何载具，就在您面前"),
+    Submenu("车库", ownedVehiclesPage)
         .foundBy("my owned cars")
         .needs(needs<ownedVehiclesNeeds, Player::teleportNeeds, nearbyNeeds, bringVehicleNeeds>)
-        .about("The vehicles you own in the game, as your phone lists them"),
-    Submenu("Personal vehicles", personalVehiclesPage)
+        .about("您在游戏中拥有的载具，如您的手机所列"),
+    Submenu("个人载具", personalVehiclesPage)
         .foundBy("my cars")
-        .about("Those you saved with this menu, the one marked on the map and the last one you drove"),
-    Submenu("Customize", customizePage).about("Parts, paint, wheels, lights and the license plate"),
-    Submenu("Handling & speed", handlingPage).about("Faster, more grip, better brakes, or made to drift"),
-    Submenu("Boost, jump & fly", boostPage).about("Nitro, jumps, tricks, and driving in the air or on water"),
-    Submenu("Protection", protectionPage).about("No dents, no flat tyres, and never out of fuel"),
-    Submenu("Doors, lights & seats", doorsPage).about("Also windows, the engine, the alarm and the siren"),
-    Submenu("Fix & clean", fixPage).about("Repair the engine, fill it up, or wash it"),
-    Submenu("Driving help", helpPage).about("Let the game drive, a speed limiter and a speedometer"),
-    Submenu("Weapons & trouble", troublePage).about("Shoot from your vehicle, push others away, or break it"),
-    Submenu("Towing & carrying", towingPage).about("Trailers, and a vehicle that comes along with yours"),
-    Submenu("Vehicles near me", nearbyVehiclesPage)
+        .about("您使用此菜单保存的菜单、地图上标记的菜单以及您最后驾驶的菜单"),
+    Submenu("自定义", customizePage).about("零件、油漆、车轮、车灯和车牌"),
+    Submenu("操控与速度", handlingPage).about("更快、更强的抓地力、更好的刹车，或者专为漂移而设计"),
+    Submenu("加速、跳跃与飞行", boostPage).about("硝基、跳跃、特技以及空中或水上驾驶"),
+    Submenu("保护", protectionPage).about("没有凹痕，没有漏气，并且永远不会耗尽燃料"),
+    Submenu("车门、车灯与座椅", doorsPage).about("还有窗户、发动机、警报器和警报器"),
+    Submenu("修复与清洁", fixPage).about("修理发动机、加满油或清洗"),
+    Submenu("驾驶辅助", helpPage).about("让游戏驾驶，限速器和车速表"),
+    Submenu("武器与麻烦", troublePage).about("从你的车上射击、将他人推开或破坏它"),
+    Submenu("牵引与搬运", towingPage).about("拖车以及随您携带的载具"),
+    Submenu("附近载具", nearbyVehiclesPage)
         .foundBy("nearby cars")
         .icon(icons::car)
-        .about("Stop them, repaint them, blow them up and more"),
+        .about("阻止它们、重新粉刷它们、炸毁它们等等"),
 };
 
 } // namespace
 
-Page vehiclesTree = {.title = "Vehicles"};
+Page vehiclesTree = {.title = "载具"};
 
 namespace {
 

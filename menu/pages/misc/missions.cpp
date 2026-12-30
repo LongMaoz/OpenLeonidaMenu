@@ -94,7 +94,7 @@ void markStart() {
     Vec3 start;
     if (findStart(chosen.part, start)) {
         startMark.show(start);
-        showHelp("Its start is on your map.");
+        showHelp("任务起点已标在地图上。");
     } else {
         showProblem("The game has no place for the start of this mission.");
     }
@@ -109,10 +109,10 @@ void putBack() {
 }
 
 constexpr Item missionItems[] = {
-    Info("Status", [](TextWriter &out) { out.append(nameOf(readAgain(chosen.part).state())); })
+    Info("状态", [](TextWriter &out) { out.append(nameOf(readAgain(chosen.part).state())); })
         .needs(needs<missionNeeds>)
-        .about("Whether the game offers this mission now"),
-    Info("Number in the story",
+        .about("游戏现在是否提供此任务"),
+    Info("剧情编号",
          [](TextWriter &out) {
              if (chosen.number > 0) {
                  out.append(chosen.number);
@@ -120,23 +120,23 @@ constexpr Item missionItems[] = {
                  out.append("none");
              }
          })
-        .about("Its place in the order of the story"),
-    Section("Its start"),
-    Action("Go to its start", goToStart)
+        .about("它在故事顺序中的位置"),
+    Section("任务起点"),
+    Action("前往任务起点", goToStart)
         .icon(icons::pin)
         .needs(needs<missionNeeds, Player::teleportNeeds, menu::natives::pedLeaveVehicle>)
-        .about("You get out of your vehicle first"),
-    Action("Mark its start on the map", markStart)
+        .about("您先下车"),
+    Action("在地图上标记起点", markStart)
         .needs(needs<missionNeeds, mapMarkNeeds>)
-        .about("Then you can find it on the map"),
-    Action("Remove the mark", [] { startMark.hide(); })
+        .about("然后就可以在地图上找到了"),
+    Action("移除标记", [] { startMark.hide(); })
         .needs(needs<mapMarkNeeds>)
-        .about("Takes the mark off the map again"),
-    Section("Replay"),
-    Action("Offer it again", startReplay)
+        .about("再次从地图上移除标记"),
+    Section("重玩"),
+    Action("再次提供", startReplay)
         .icon(icons::clock)
         .needs(needs<replayNeeds>)
-        .about("A test: it counts as not done until you finish it; make a save of your own first"),
+        .about("测试：完成之前算作未完成；首先保存你自己的"),
 };
 
 Page missionPages[MissionList::most];
@@ -171,7 +171,7 @@ List<const Item> writeRows() {
     return {rows, used};
 }
 
-constexpr Item nothing[] = {Info("Nothing", [](TextWriter &out) { out.append("known by the game"); })};
+constexpr Item nothing[] = {Info("无", [](TextWriter &out) { out.append("known by the game"); })};
 
 struct Group {
     const char *name;
@@ -204,18 +204,18 @@ constexpr Item items[] = {
     groupItem<1>(),
     groupItem<2>(),
     groupItem<3>(),
-    Section("Replay"),
-    Info("Replayed mission", [](TextWriter &out) { replay.writeStatus(out); })
+    Section("重玩"),
+    Info("重玩任务", [](TextWriter &out) { replay.writeStatus(out); })
         .needs(needs<replayNeeds>)
-        .about("Pick a mission above that is done to replay it"),
-    Action("Put it back as it was", putBack)
+        .about("选择上面已完成的任务来重玩它"),
+    Action("恢复原状", putBack)
         .needs(needs<replayNeeds>)
-        .about("Ends the replay, and the mission counts as done again"),
-    Section("Help"),
-    Toggle("Help with button prompts", quickEventAssist)
+        .about("重播结束，任务再次算作完成"),
+    Section("帮助"),
+    Toggle("显示按键提示", quickEventAssist)
         .foundBy("qte assist quick time event")
         .needs(needs<quickEventNeeds>)
-        .about("Presses the buttons and moves the sticks when a scene asks for it"),
+        .about("当场景需要时按下按钮并移动操纵杆"),
 };
 static_assert(count(groups) == 4, "each group has its row");
 
@@ -241,4 +241,4 @@ void frame() {
 
 const Feature missionsFeature = {.settings = settings, .init = init, .frame = frame};
 
-const Page missionsPage = {.title = "Missions", .items = items};
+const Page missionsPage = {.title = "任务", .items = items};

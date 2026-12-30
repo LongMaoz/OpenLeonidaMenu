@@ -16,7 +16,7 @@ bool carpet;
 
 constexpr int32_t onWater = 1;
 constexpr int32_t onAir = 2;
-constexpr const char *walkNames[] = {"Off", "Water", "Air", nullptr};
+constexpr const char *walkNames[] = {"关闭", "水", "空中", nullptr};
 
 constexpr float feet = 1.0F; /* metres below the middle of the player */
 
@@ -379,31 +379,31 @@ constexpr auto floorNeeds = listOf<propNeeds, Entity::removeNeeds, natives::enti
 constexpr const OffsetId *floatNeeds = needs<nearbyNeeds, natives::entitySetVelocity>;
 
 constexpr Item walkOnWaterItems[] = {
-    Choice("Walk on", walkOn, walkNames)
+    Choice("继续行走", walkOn, walkNames)
         .needs(needs<floorNeeds, natives::surfaceHeight>)
-        .about("You walk on the water, or in the air at the height where you are now"),
-    Toggle("Magic carpet", carpet).needs(needs<floorNeeds>).about("You stand on a surfboard and walk through the air"),
-    Toggle("Sink in water", sinking)
+        .about("你在水面上行走，或者在你现在所处的高度的空中行走"),
+    Toggle("魔毯", carpet).needs(needs<floorNeeds>).about("你站在冲浪板上，在空中行走"),
+    Toggle("沉入水中", sinking)
         .needs(needs<Entity::moveNeeds, menu::natives::pedSwimming, menu::natives::pedMaxBreath, natives::entityHeight,
                      menu::addresses::entityWater, values::entityId>)
-        .about("While you swim, you go down to the bottom and walk there; you do not run out of air"),
-    Toggle("Walk under water", walksUnderWater)
+        .about("当你游泳时，你会下到底部并步行到那里；你没有耗尽空气"),
+    Toggle("水下行走", walksUnderWater)
         .needs(needs<menu::addresses::entityWater, values::entityId>)
-        .about("You walk on the bottom as if there were no water"),
+        .about("你走在水底就像没有水一样"),
 };
 
 constexpr Item floatingCarItems[] = {
-    Action("Smash", [] { smash.start(); })
+    Action("粉碎", [] { smash.start(); })
         .needs(needs<Entity::moveNeeds, nearbyNeeds, natives::entityFreeze, natives::explosion>)
-        .about("You rise, crash down and throw away everything within 25 m; on foot only"),
-    Toggle("Vehicles float around me", psychokinesis)
+        .about("你升起、坠落并扔掉25 m内的所有东西；只能步行"),
+    Toggle("载具在我周围漂浮", psychokinesis)
         .foundBy("psychokinesis cars")
         .needs(floatNeeds)
-        .about("Up to 8 vehicles within 20 m circle above the ground around you"),
-    Action("Throw the floating vehicles", throwAll)
+        .about("您周围距地面 20 m 范围内最多有 8 辆车"),
+    Action("抛掷漂浮的载具", throwAll)
         .partOf(psychokinesis)
         .needs(floatNeeds)
-        .about("Throws them to where you look and switches the row above off"),
+        .about("将它们扔到您看到的地方并关闭上面的行"),
 };
 
 } // namespace

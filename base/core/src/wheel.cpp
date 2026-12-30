@@ -18,7 +18,7 @@ namespace {
 /* Together with R3. The other hand is then free to point. */
 constexpr uint32_t wheelButtons[] = {buttons::padLeft, buttons::padDown, buttons::padUp, buttons::padRight};
 constexpr const char *buttonNames[] = {
-    "R3 + D-pad Left", "R3 + D-pad Down", "R3 + D-pad Up", "R3 + D-pad Right", nullptr,
+    "R3 + 方向键左", "R3 + 方向键下", "R3 + 方向键上", "R3 + 方向键右", nullptr,
 };
 static_assert(count(buttonNames) == count(wheelButtons) + 1, "every button needs a name");
 
@@ -265,7 +265,7 @@ Input withoutOurs(Input input, uint32_t taken) {
 }
 
 void explainEmptyWheel() {
-    showHelp("The quick wheel is empty. In the menu, press Triangle on a row to put it there.");
+    showHelp("快捷轮盘为空。在菜单中某行按三角键即可添加。");
 }
 
 /* --- Arranging ------------------------------------------------------------------------------- */
@@ -355,10 +355,10 @@ bool arrange(const Input &input) {
 /* --- The page -------------------------------------------------------------------------------- */
 
 constexpr Item items[] = {
-    Choice("Hold to open", buttonChoice, buttonNames).about("Skips the buttons that open the menu"),
-    Info("Rows on it", [](TextWriter &out) { out.append(wheelRows.size(), " of ", mostOnWheel); })
-        .about("Eight on each of its five pages"),
-    Action("Arrange the wheel", [] { arrangeWheel({}); }).about("Move its rows, or take them off"),
+    Choice("按住打开", buttonChoice, buttonNames).about("跳过打开菜单的按钮"),
+    Info("行数", [](TextWriter &out) { out.append(wheelRows.size(), " of ", mostOnWheel); })
+        .about("五页，每页八个"),
+    Action("调整轮盘", [] { arrangeWheel({}); }).about("移动其行，或将其取下"),
 };
 
 constexpr Setting settings[] = {
@@ -394,7 +394,7 @@ const Feature quickWheelFeature = {
     .leaveHud = takeWheelOutOfHud,
 };
 
-const Page quickWheelPage = {.title = "Quick wheel", .items = items};
+const Page quickWheelPage = {.title = "快捷轮盘", .items = items};
 
 namespace {
 
@@ -517,7 +517,7 @@ void arrangeWheel(const RowPath &path) {
         wheelRows.add(path, shownPage);
     }
     if (wheelRows.size() == 0) {
-        showNotice("The wheel is empty: Triangle on any row adds it");
+        showNotice("轮盘为空：在任意行按三角键即可添加");
         return;
     }
     const WheelPlace found = wheelRows.find(path);

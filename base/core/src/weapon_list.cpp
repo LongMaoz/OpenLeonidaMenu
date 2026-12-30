@@ -161,8 +161,8 @@ constexpr WeaponInfo weapons[] = {
 };
 
 constexpr const char *kindNames[] = {
-    "Pistols",      "Revolvers", "Submachine guns", "Shotguns", "Assault rifles", "Tactical rifles", "Sniper rifles",
-    "Machine guns", "Launchers", "Thrown",          "Melee",    "Sports",         "Tools",
+    "手枪",      "左轮手枪", "冲锋枪", "霰弹枪", "突击步枪", "战术步枪", "狙击步枪",
+    "机枪", "发射器", "投掷武器",          "近战",    "跑车",         "工具",
 };
 
 static_assert(count(kindNames) == weaponKinds);

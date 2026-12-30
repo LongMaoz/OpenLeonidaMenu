@@ -14,32 +14,32 @@ namespace {
 constexpr Part clothesParts[] = {
     clothesRows,
 };
-Page clothesPage = {.title = "Clothes"};
+Page clothesPage = {.title = "服装"};
 
 constexpr Part faceParts[] = {
     faceRows,
 };
-Page facePage = {.title = "Face"};
+Page facePage = {.title = "表情"};
 
 constexpr Part modelParts[] = {
-    modelRows, Section("Options"), modelOptionRows, Section("Possess"), possessRows,
+    modelRows, Section("选项"), modelOptionRows, Section("附身"), possessRows,
 };
-Page modelPage = {.title = "Be somebody else"};
+Page modelPage = {.title = "变身他人"};
 
 constexpr Part looksParts[] = {
     whoRows,
     randomOutfitRows,
     othersOutfitRows,
-    who::forEverybody(Submenu("Clothes", clothesPage).about("Everything that the shops sell, piece by piece")),
+    who::forEverybody(Submenu("服装", clothesPage).about("商店里卖的所有东西，一件一件")),
     hairRows,
-    who::forEverybody(Submenu("Face", facePage).about("Make-up, eyes, nails and the shape of the face")),
+    who::forEverybody(Submenu("表情", facePage).about("化妆、眼睛、指甲和脸型")),
     tattooRows,
     bodyAndOutfitRows,
     savedOutfitRows,
     who::forPlayer(
-        Submenu("Be somebody else", modelPage).foundBy("model ped swap").about("Play as any other person or animal")),
-    who::forPlayer(Submenu("Adult", playerAdultPage).icon(icons::person)),
-    who::forPlayer(Section("Options")),
+        Submenu("变身他人", modelPage).foundBy("model ped swap").about("扮演任何其他人或动物")),
+    who::forPlayer(Submenu("成人", playerAdultPage).icon(icons::person)),
+    who::forPlayer(Section("选项")),
     outfitOptionRows,
     resetOutfitRows,
 };
@@ -47,7 +47,7 @@ constexpr Part looksParts[] = {
 } // namespace
 
 Page looksTree = {
-    .title = "Clothes & looks",
+    .title = "服装与外观",
     .opened = [](const Page &page) { who::open(page, mayBeDressed); },
     .hasFixedRows = true,
 };

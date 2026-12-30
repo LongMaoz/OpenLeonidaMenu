@@ -33,21 +33,21 @@ constexpr Setting settings[] = {
 };
 
 constexpr Item items[] = {
-    Action("Teleport forward", goForward)
+    Action("向前传送", goForward)
         .needs(needs<Player::teleportNeeds>)
-        .about("Through walls too, at the height where you are"),
-    Number("How far forward", distance, distanceRange, " m").about("For Teleport forward"),
-    Action("Teleport up", [] { goUpTo(static_cast<float>(altitude)); })
+        .about("也可以穿过墙壁，在你所在的高度"),
+    Number("向前距离", distance, distanceRange, " m").about("用于向前传送"),
+    Action("向上传送", [] { goUpTo(static_cast<float>(altitude)); })
         .needs(needs<Player::teleportNeeds>)
-        .about("You fall down again, so have a parachute or an aircraft"),
-    Number("How high up", altitude, altitudeRange, " m").about("For Teleport up: the height above the sea"),
-    Action("Teleport to space", [] { goUpTo(4000.0F); })
+        .about("你又摔倒了，所以有降落伞或者飞机"),
+    Number("向上高度", altitude, altitudeRange, " m").about("对于向上传送：海拔高度"),
+    Action("传送到太空", [] { goUpTo(4000.0F); })
         .needs(needs<Player::teleportNeeds>)
-        .about("4 km up; you fall down again, so have a parachute or an aircraft"),
+        .about("4公里向上；你又摔倒了，所以有降落伞或者飞机"),
 };
 
 } // namespace
 
 const Feature heightFeature = {.settings = settings};
 
-const Page heightPage = {.title = "Forward & up", .items = items};
+const Page heightPage = {.title = "向前与向上", .items = items};

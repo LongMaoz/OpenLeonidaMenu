@@ -219,49 +219,49 @@ constexpr Setting settings[] = {
     {"police_on_map", policeOnMap, false}, {"incognito", incognito, false},
 };
 
-constexpr const char *difficultyNames[] = {"Game's own", "Very easy", "Easy", "Normal", "Hard", "Very hard", nullptr};
-constexpr const char *limitNames[] = {"Game's own", "0/6", "1/6", "2/6", "3/6", "4/6", "5/6", "6/6", nullptr};
+constexpr const char *difficultyNames[] = {"游戏默认", "非常简单", "简单", "普通", "困难", "非常困难", nullptr};
+constexpr const char *limitNames[] = {"游戏默认", "0/6", "1/6", "2/6", "3/6", "4/6", "5/6", "6/6", nullptr};
 constexpr IntRange starRange = {.min = 0, .max = Player::mostStars, .step = 1, .initial = 0};
 
 constexpr const OffsetId *levelNeeds = needs<Player::wantedNeeds>;
 
 constexpr Item wantedItems[] = {
-    Number("Wanted level", stars, starRange, "/6")
+    Number("通缉等级", stars, starRange, "/6")
         .icon(icons::star)
         .onChange(setStars)
         .needs(levelNeeds)
-        .about("Your stars now; Left and Right change them"),
-    Toggle("Never wanted", neverWanted)
+        .about("现在你的星星；左和右改变它们"),
+    Toggle("永不通缉", neverWanted)
         .icon(icons::cctvOff)
         .needs(needs<Player::wantedNeeds, menu::natives::policeActive>)
-        .about("You lose your stars at once whenever you get any"),
-    Action("Clear wanted level", clear).icon(icons::starOutline).needs(levelNeeds).about("Takes away all your stars"),
-    Toggle("Police ignore me", ignored)
+        .about("每当你获得星星时，你就会立刻失去星星"),
+    Action("清除通缉等级", clear).icon(icons::starOutline).needs(levelNeeds).about("带走你所有的星星"),
+    Toggle("警察无视我", ignored)
         .icon(icons::policeStation)
         .needs(needs<menu::natives::policeIgnore, menu::natives::crimesIgnore>)
-        .about("The police leave you alone and new crimes add no stars; the ones you have stay"),
+        .about("警察不会打扰你，新的犯罪行为也不会增加星星；那些你留下来的"),
 };
 
 constexpr Item policeItems[] = {
-    Toggle("Lock wanted level", frozen)
+    Toggle("锁定通缉等级", frozen)
         .foundBy("freeze")
         .icon(icons::cctv)
         .needs(levelNeeds)
-        .about("You keep the number of stars that you have now"),
-    Toggle("Crimes add no stars", noCrimes)
+        .about("您保留现在拥有的星星数量"),
+    Toggle("犯罪不加星", noCrimes)
         .needs(needs<menu::natives::crimesIgnore>)
-        .about("New crimes give you no stars; the ones you have stay"),
-    Choice("Max wanted level", limit, limitNames)
+        .about("新的犯罪行为不会给你星星；那些你留下来的"),
+    Choice("最高通缉等级", limit, limitNames)
         .withoutPosition()
         .needs(needs<natives::wantedMax, natives::wantedPoints, natives::wantedSetMaxPoints>)
-        .about("You never get more stars than this"),
-    Toggle("Police on the map", policeOnMap)
+        .about("你永远不会得到比这更多的星星"),
+    Toggle("地图显示警察", policeOnMap)
         .needs(needs<mapMarkNeeds, nearbyNeeds, menu::natives::pedGroup, natives::entityHealth>)
-        .about("Marks up to 16 police officers within 250 m"),
-    Choice("Police difficulty", difficulty, difficultyNames)
+        .about("250 m 范围内最多标记 16 名警察"),
+    Choice("警察难度", difficulty, difficultyNames)
         .icon(icons::policeStation)
         .needs(needs<menu::natives::policeDifficulty, menu::natives::policeResetDifficulty>)
-        .about("How dangerous the police are"),
+        .about("警察有多危险"),
 };
 
 } // namespace

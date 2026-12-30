@@ -14,7 +14,7 @@ namespace finds {
 
 constexpr int32_t aimed = 0;
 constexpr const char *names[] = {
-    "At the crosshair", "Nearest person or animal", "Nearest vehicle", "Nearest object", nullptr,
+    "准星处", "最近人物或动物", "最近载具", "最近物体", nullptr,
 };
 constexpr EntityKind kinds[] = {EntityKind::None, EntityKind::Person, EntityKind::Vehicle, EntityKind::Object};
 static_assert(count(names) == count(kinds) + 1, "a kind for each name");
@@ -205,34 +205,34 @@ constexpr Setting settings[] = {
 constexpr auto findNeeds = listOf<nearbyNeeds, cameraRayNeeds, natives::entityHealth, natives::entityVelocity>;
 
 constexpr Item items[] = {
-    Choice("Look at", find, finds::names).needs(needs<findNeeds>).about("What the rows below are about"),
-    Toggle("Keep this one", isKept).needs(needs<findNeeds>).about("Stays with it when you look at something else"),
-    Toggle("Show on the screen", isOnScreen)
+    Choice("观察对象", find, finds::names).needs(needs<findNeeds>).about("下面几行是关于什么的"),
+    Toggle("保留此对象", isKept).needs(needs<findNeeds>).about("当你看其他东西时，会留在它上面"),
+    Toggle("在屏幕上显示", isOnScreen)
         .needs(needs<findNeeds>)
-        .about("Also shows it below the crosshair while the menu is closed"),
-    Section("What it is"),
-    about<writeKind>("Kind").needs(needs<findNeeds>).about("Whether it is a person, an animal, a vehicle or an object"),
+        .about("菜单关闭时也会在准星下方显示它"),
+    Section("对象信息"),
+    about<writeKind>("Kind").needs(needs<findNeeds>).about("无论是人、动物、载具还是物体"),
     about<writeName>("Name").needs(needs<findNeeds>),
-    about<writeModel>("Model").needs(needs<findNeeds>).about("The number by which the game knows it"),
+    about<writeModel>("Model").needs(needs<findNeeds>).about("游戏知道的数字"),
     about<writeHealth>("Health").needs(needs<findNeeds>),
     about<writeDistance>("Distance").needs(needs<findNeeds>),
     about<writeSpeed>("Speed").needs(needs<findNeeds>),
-    Section("What to do with it"),
-    Action("Make a copy", withTarget<copy>)
+    Section("操作"),
+    Action("复制", withTarget<copy>)
         .needs(needs<findNeeds, vehicleNeeds, personNeeds, propNeeds>)
-        .about("Puts the same one in front of you"),
-    Action("Freeze", withTarget<[] { hold(true); }>)
+        .about("把同一个放在你面前"),
+    Action("冻结", withTarget<[] { hold(true); }>)
         .needs(needs<findNeeds, menu::natives::entityHold, natives::entityFreeze>)
-        .about("It cannot move until you choose Let go"),
-    Action("Let go", withTarget<[] { hold(false); }>)
+        .about("它无法移动，直到您选择放手"),
+    Action("放开", withTarget<[] { hold(false); }>)
         .needs(needs<findNeeds, menu::natives::entityHold, natives::entityFreeze>)
-        .about("It can move again after Freeze"),
-    Action("Push away", withTarget<pushAway>)
+        .about("冻结后可以再次移动"),
+    Action("推开", withTarget<pushAway>)
         .needs(needs<findNeeds, natives::entitySetVelocity>)
-        .about("It flies away from you"),
-    Action("Remove", withTarget<remove>)
+        .about("它飞离你而去"),
+    Action("移除", withTarget<remove>)
         .needs(needs<findNeeds, Entity::removeNeeds>)
-        .about("It is gone at once; not the vehicle you are in"),
+        .about("它立刻就消失了；不是您所在的载具"),
 };
 
 } // namespace
@@ -243,4 +243,4 @@ Entity inspectedEntity() {
 
 const Feature inspectorFeature = {.settings = settings, .init = [] { target = {}; }, .frame = frame};
 
-const Page inspectorPage = {.title = "What I look at", .items = items};
+const Page inspectorPage = {.title = "观察对象", .items = items};

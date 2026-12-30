@@ -25,7 +25,7 @@ struct Colours {
 };
 
 constexpr const char *lookNames[] = {
-    "Off", "Black and white", "Sepia", "Golden", "Cold", "Faded", "Vivid", "Neon", "Toxic", nullptr,
+    "关闭", "黑白", "复古棕", "金色", "冷色", "褪色", "鲜艳", "霓虹", "荧光绿", nullptr,
 };
 constexpr Colours looks[] = {
     {},
@@ -97,24 +97,24 @@ constexpr Setting settings[] = {
 };
 
 constexpr Item items[] = {
-    Action("Reset colours", reset).about("The picture has its normal colours again"),
-    Choice("Look", look, lookNames).needs(needs<colourNeeds>).about("The three rows below change it further"),
-    Number("Red", red, percentRange, "%")
+    Action("重置颜色", reset).about("图片又恢复正常颜色了"),
+    Choice("外观", look, lookNames).needs(needs<colourNeeds>).about("下面三行进一步改变它"),
+    Number("红色", red, percentRange, "%")
         .shows(percentOfNormal)
         .needs(needs<colourNeeds>)
-        .about("How much red the picture has; 100% is normal"),
-    Number("Green", green, percentRange, "%")
+        .about("图片有多少红色； 100%是正常的"),
+    Number("绿色", green, percentRange, "%")
         .shows(percentOfNormal)
         .needs(needs<colourNeeds>)
-        .about("How much green the picture has; 100% is normal"),
-    Number("Blue", blue, percentRange, "%")
+        .about("图片中有多少绿色； 100%是正常的"),
+    Number("蓝色", blue, percentRange, "%")
         .shows(percentOfNormal)
         .needs(needs<colourNeeds>)
-        .about("How much blue the picture has; 100% is normal"),
+        .about("图片有多少蓝色； 100%是正常的"),
 };
 
 } // namespace
 
 const Feature coloursFeature = {.settings = settings, .init = [] { change.reset(); }, .frame = frame};
 
-const Page coloursPage = {.title = "Colours", .items = items};
+const Page coloursPage = {.title = "颜色", .items = items};

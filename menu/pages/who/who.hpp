@@ -9,7 +9,7 @@
 /*
  * Whom the rows of a page are about. The page starts with whoRows, and says so when it opens:
  *
- *     Page looksPage = {.title = "Looks", .opened = [](const Page &page) { who::open(page, mayBeDressed); }};
+ *     Page looksPage = {.title = "外观", .opened = [](const Page &page) { who::open(page, mayBeDressed); }};
  *
  * It is about the player at first and again once the menu leaves the page. In between, on the page and those below it,
  * the chosen ones stay the same and have a mark in the world.

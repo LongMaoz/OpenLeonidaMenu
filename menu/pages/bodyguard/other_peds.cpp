@@ -12,12 +12,12 @@ using namespace ol;
 
 namespace {
 
-constexpr const char *modelNames[] = {"Gangs", "Police", "Passers-by", "Dogs", nullptr};
+constexpr const char *modelNames[] = {"帮派", "警察", "路人", "狗", nullptr};
 constexpr int32_t modelGroups[] = {peopleGroup::gangs, peopleGroup::police, peopleGroup::men};
 constexpr int32_t dogs = count(modelGroups);
 static_assert(count(modelNames) == dogs + 2, "one name for each group, and the dogs");
 
-constexpr const char *petNames[] = {"German shepherd", "Doberman", "Border collie", nullptr};
+constexpr const char *petNames[] = {"德国牧羊犬", "杜宾犬", "边境牧羊犬", nullptr};
 constexpr uint64_t petModels[] = {0x1cfe14f55d98ce23, 0x72fa12a8666efef6, 0xdbba7c3d07b76953};
 static_assert(count(petNames) == count(petModels) + 1, "one name for each pet");
 
@@ -191,41 +191,41 @@ constexpr const OffsetId *fighterNeeds = needs<personNeeds, fightNeeds, natives:
 constexpr const OffsetId *removeNeeds = needs<Entity::removeNeeds>;
 
 constexpr Item spawnedPedItems[] = {
-    Action("Remove everybody I added", deleteAll)
+    Action("移除我添加的所有人物", deleteAll)
         .needs(removeNeeds)
-        .about("Attackers, sentries and your pet; not your bodyguards"),
+        .about("攻击者、哨兵和你的宠物；不是你的保镖"),
 };
 
 constexpr Item petItems[] = {
-    Choice("Pet", pet, petNames)
+    Choice("宠物", pet, petNames)
         .onConfirm(spawnPet)
         .needs(needs<personNeeds, formationNeeds, fightNeeds>)
-        .about("Cross brings it; it walks beside you, and there is one at a time"),
-    Toggle("Pet fights for me", petFights)
+        .about("×键带来了它；它走在你身边，一次只有一个"),
+    Toggle("宠物为我战斗", petFights)
         .needs(needs<fightNeeds>)
-        .about("It attacks the same people as your bodyguards do"),
+        .about("它和你的保镖攻击同一个人"),
 };
 
 constexpr Item enemyItems[] = {
-    Choice("Who they are", model, modelNames).about("For attackers and sentries"),
-    Number("How many", amount, amountRange).about("How many attackers come on foot"),
-    Action("Attackers on foot", [] { wanted = amount; })
+    Choice("身份", model, modelNames).about("对于攻击者和哨兵"),
+    Number("数量", amount, amountRange).about("有多少袭击者徒步前来"),
+    Action("步行袭击者", [] { wanted = amount; })
         .foundBy("spawn")
         .needs(fighterNeeds)
-        .about("They come from 12 to 20 m away and attack you"),
-    Action("Attackers in a parked vehicle", [] { attackVehicle.sendCar(); })
+        .about("他们从 12 到 20 m 外攻击你"),
+    Action("驾驶停放载具的袭击者", [] { attackVehicle.sendCar(); })
         .needs(needs<AttackVehicle::carNeeds>)
-        .about("Two of them take a parked vehicle near you"),
-    Action("Attackers in a helicopter", [] { attackVehicle.sendHelicopter(); })
+        .about("其中两人驾驶一辆停在您附近的载具"),
+    Action("直升机袭击者", [] { attackVehicle.sendHelicopter(); })
         .needs(needs<AttackVehicle::helicopterNeeds>)
-        .about("A pilot and gunners who fly after you"),
-    Action("Put a sentry here", [] { spawnAhead(nextModel(), sentryAppeared); })
+        .about("跟随你飞行的飞行员和炮手"),
+    Action("在此设置哨兵", [] { spawnAhead(nextModel(), sentryAppeared); })
         .needs(fighterNeeds)
-        .about("Somebody on your side who stays here and fights"),
-    Action("Remove attackers", deleteAttackers)
+        .about("你身边有人留在这里并战斗"),
+    Action("移除袭击者", deleteAttackers)
         .foundBy("delete")
         .needs(removeNeeds)
-        .about("Also those in a vehicle or a helicopter"),
+        .about("还有那些在载具或直升机上的人"),
 };
 
 } // namespace

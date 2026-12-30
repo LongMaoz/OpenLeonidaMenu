@@ -82,4 +82,4 @@ void openGroups(const Page & /*page*/) {
 
 } // namespace
 
-Page variantsPage = {.title = "Special weapons", .opened = openGroups, .keepsRows = true};
+Page variantsPage = {.title = "特殊武器", .opened = openGroups, .keepsRows = true};

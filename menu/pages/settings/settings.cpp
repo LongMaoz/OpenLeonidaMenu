@@ -5,47 +5,47 @@ using namespace ol;
 namespace {
 
 constexpr Item allOffItems[] = {
-    Action("Disable all mods", switchAllOff)
+    Action("禁用所有模组", switchAllOff)
         .foundBy("reset turn off everything")
-        .about("Switches off everything that changes the game; the settings of the menu stay"),
-    Action("Undo: disable all mods", undoAllOff)
-        .about("Switches on again what that switched off, until the game closes"),
+        .about("关闭一切改变游戏规则的东西；菜单的设置保持不变"),
+    Action("撤销：禁用所有模组", undoAllOff)
+        .about("再次打开关闭的内容，直到游戏关闭"),
 };
 
 constexpr Item lookSettingItems[] = {
-    Choice("Theme", config.theme.accent, themeNames)
+    Choice("主题", config.theme.accent, themeNames)
         .icon(icons::brush)
         .color([](const Item & /*item*/) { return colorOf(config.theme, ColoredPart::Message); })
-        .about("Your own ones go into the folder \"themes\" beside the settings on the console"),
-    Submenu("Colours & fonts", colorsPage)
+        .about("您自己的进入控制台设置旁边的“主题”文件夹"),
+    Submenu("颜色与字体", colorsPage)
         .icon(icons::brush)
-        .about("Your own colours for the menu, and how its texts look"),
-    Submenu("Layout", layoutPage).icon(icons::laptop).about("Where the menu is, how big it is, and what it shows"),
+        .about("您自己的菜单颜色及其文本的外观"),
+    Submenu("布局", layoutPage).icon(icons::laptop).about("菜单在哪里、有多大以及显示什么"),
 };
 
 constexpr Item shortcutItems[] = {
-    Submenu("Hotkeys", hotkeysPage).about("Hold R3 and R1 and press another button, without opening the menu"),
-    Submenu("Quick wheel", quickWheelPage)
-        .about("Up to 40 rows of the menu at hand while you play; Triangle on a row adds it"),
+    Submenu("热键", hotkeysPage).about("按住R3和R1并按另一个按钮，而不打开菜单"),
+    Submenu("快捷轮盘", quickWheelPage)
+        .about("游戏时快捷轮盘最多可放 40 行菜单；在任意行按 △ 键可添加"),
 };
 
 constexpr Item buttonItems[] = {
-    Choice("Open menu: left button", config.openLeft, openLeftNames)
-        .about("Press it together with the right button to open the menu"),
-    Choice("Open menu: right button", config.openRight, openRightNames)
-        .about("Press it together with the left button to open the menu"),
-    Toggle("Search with R3", config.search)
+    Choice("打开菜单：左键", config.openLeft, openLeftNames)
+        .about("与右键一起按下可打开菜单"),
+    Choice("打开菜单：右键", config.openRight, openRightNames)
+        .about("与左按钮一起按下可打开菜单"),
+    Toggle("使用 R3 搜索", config.search)
         .needs(needs<typingNeeds>)
-        .about("Finds rows by their name, on this page and the pages below it"),
+        .about("在此页面及其下面的页面上按名称查找行"),
 };
 
 constexpr Item connectionItems[] = {
-    Toggle("Allow external apps", config.otherPrograms)
+    Toggle("允许外部程序", config.otherPrograms)
         .foundBy("http api network")
-        .about("Every app and web page on your network can use this menu: the HTTP API on port 8114"),
-    Toggle("Allow external input", config.externalInput)
+        .about("网络上的每个应用程序和网页都可以使用此菜单：端口 8114 上的 HTTP API"),
+    Toggle("允许外部输入", config.externalInput)
         .foundBy("enable controller")
-        .about("A program can play like a controller, on port 8115; not part of the HTTP API"),
+        .about("程序可以像手柄一样在端口 8115 上运行；不是 HTTP API 的一部分"),
 };
 
 } // namespace

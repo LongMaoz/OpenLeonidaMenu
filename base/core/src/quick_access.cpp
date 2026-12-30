@@ -187,11 +187,11 @@ void fillPage(const Page & /*page*/) {
     }
     addList("On now", {activeCopies, activeCount}, Group::Active);
     if (!areAllActive) {
-        addRow(Info("There are more: switch some off first", nullptr), {.group = Group::Active});
+        addRow(Info("已达上限：请先关闭一些", nullptr), {.group = Group::Active});
     }
     addList("Used last", {usedCopies, usedCount}, Group::Used);
     if (rowCount == 0) {
-        addRow(Info("Triangle on any row adds it here", nullptr), {});
+        addRow(Info("在任意行按三角键可添加到这里", nullptr), {});
     }
     cursor = rowOf(pathBefore, before.group, cursor);
     quickAccessPage.items = {items, rowCount};
@@ -202,7 +202,7 @@ void fillPage(const Page & /*page*/) {
 const Feature quickAccessFeature = {.settings = settings};
 
 Page quickAccessPage = {
-    .title = "Quick access",
+    .title = "快捷入口",
     .opened = fillPage,
     .picture =
         [](const Item &item) {

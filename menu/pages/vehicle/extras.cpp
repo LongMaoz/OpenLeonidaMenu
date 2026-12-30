@@ -81,7 +81,7 @@ class SeatHold {
     static inline bool isOn_ = false;
 };
 
-constexpr const char *transparencyNames[] = {"Off", "25%", "50%", "75%", "Invisible", nullptr};
+constexpr const char *transparencyNames[] = {"关闭", "25%", "50%", "75%", "隐身", nullptr};
 
 void applyTransparency(const Entity &vehicle, bool on) {
     constexpr int32_t opacities[] = {255, 90, 75, 40, 0}; /* vehicles stay solid above 100 */
@@ -211,123 +211,123 @@ constexpr const OffsetId *moveNeeds = needs<stuntNeeds>;
 constexpr auto seatNeeds = listOf<menu::natives::pedSeat, Vehicle::seatNeeds>;
 
 constexpr Item lastCarItems[] = {
-    Action("Bring my last vehicle", bringVehicle)
+    Action("带来我上次的载具", bringVehicle)
         .foundBy("car come")
         .needs(needs<natives::entityMove, natives::vehicleOnGround, addresses::entityObject>)
-        .about("Puts the last vehicle you used in front of you; on foot only"),
-    Action("Copy my last vehicle", clone)
+        .about("将您最后使用的载具放在您面前；只能步行"),
+    Action("复制我上次的载具", clone)
         .foundBy("clone car")
         .needs(needs<vehicleNeeds>)
-        .about("A new one of the same model, without its paint and parts"),
+        .about("同一型号的新的，没有油漆和零件"),
 };
 
 constexpr Item carLookItems[] = {
-    Choice("Tyre smoke colour", tyreSmoke::color, tyreSmoke::colorNames)
+    Choice("轮胎烟雾颜色", tyreSmoke::color, tyreSmoke::colorNames)
         .color(tyreSmoke::sampleOf)
         .needs(needs<tyreSmoke::needed>)
-        .about("The smoke when the tyres spin or slide"),
-    Choice("See-through", transparency, transparencyNames)
+        .about("轮胎打滑或打滑时冒烟"),
+    Choice("透视", transparency, transparencyNames)
         .withoutPosition()
         .onChange(changeTransparency)
         .needs(needs<menu::natives::entitySetAlpha, menu::natives::entityResetAlpha>)
-        .about("Only the look: it still hits things"),
+        .about("仅外观：它仍然击中物体"),
 };
 
 constexpr Item driftItems[] = {
-    Toggle("Drift mode", driftMode)
+    Toggle("漂移模式", driftMode)
         .needs(needs<handlingNeeds, menu::addresses::handlingWheels>)
-        .about("Your vehicle slides easily in bends; takes the place of Grip below"),
-    Toggle("Instant stop", stunts::instantStop)
+        .about("您的载具在弯道中轻松滑动；代替下面的 Grip"),
+    Toggle("立即停车", stunts::instantStop)
         .needs(moveNeeds)
-        .about("Hold L2 and Cross together to stand still at once"),
+        .about("将L2和Cross放在一起即可立即静止"),
 };
 
 constexpr Item stuntItems[] = {
-    Choice("Trick", stunts::trick, stunts::trickNames)
+    Choice("特技", stunts::trick, stunts::trickNames)
         .onConfirm(stunts::runTrick)
         .needs(moveNeeds)
-        .about("Cross does it with the vehicle you are in; Slingshot pulls it back, then shoots it forward"),
-    Choice("Drive on two wheels", stunts::balance, stunts::balanceNames)
+        .about("×键用你乘坐的载具来做这件事；弹弓把它拉回来，然后向前射"),
+    Choice("两轮驾驶", stunts::balance, stunts::balanceNames)
         .foundBy("stunt")
         .needs(moveNeeds)
-        .about("Keeps your vehicle on two wheels as long as you hold R1"),
-    Toggle("Hydraulics", gadgets::hydraulics)
+        .about("只要按住 R1，载具就会保持两轮行驶"),
+    Toggle("液压悬挂", gadgets::hydraulics)
         .needs(moveNeeds)
-        .about("Press L1 to hop; the left stick tilts the vehicle"),
-    Toggle("Spin", stunts::spin).needs(moveNeeds).about("Your vehicle turns around all the time"),
+        .about("按L1跳跃；左摇杆使载具倾斜"),
+    Toggle("旋转", stunts::spin).needs(moveNeeds).about("你的车一直在掉头"),
 };
 
 constexpr Item seatItems[] = {
-    Action("Next seat", changeSeat<takeNextSeat>)
+    Action("下一个座位", changeSeat<takeNextSeat>)
         .needs(needs<seatNeeds, Person::enterNeeds>)
-        .about("The next one that is free"),
-    Action("Climb over to the seat beside me", changeSeat<climbOver>)
+        .about("下一张是免费的"),
+    Action("爬到旁边的座位", changeSeat<climbOver>)
         .needs(needs<seatNeeds, menu::natives::pedShiftSeat, natives::pedSetFlag>)
-        .about("Only when nobody sits there"),
-    Action("Sit in the back", changeSeat<sitInTheBack>)
+        .about("只有当没人坐在那里的时候"),
+    Action("坐在后排", changeSeat<sitInTheBack>)
         .needs(needs<seatNeeds, Person::enterNeeds>)
-        .about("The first free seat behind the front ones"),
+        .about("前排后面的第一个空闲座位"),
 };
 
 constexpr Item drivingHelpItems[] = {
-    Toggle("Drive me to waypoint", gadgets::autoDrive)
+    Toggle("载我到导航点", gadgets::autoDrive)
         .foundBy("auto autopilot car")
         .onChange(gadgets::changeAutoDrive)
         .needs(
             needs<menu::natives::pedDriveTo, natives::pedStopTasks, menu::natives::pedSeat, menu::addresses::waypoint>)
-        .about("Sit at the wheel: the game drives for you and stops when you arrive"),
-    Number("Speed limiter", stunts::speedLimit, stunts::speedLimits, " km/h")
+        .about("坐在方向盘上：游戏为您驾驶并在您到达时停止"),
+    Number("限速器", stunts::speedLimit, stunts::speedLimits, " km/h")
         .shows(lowestIs<"Off">)
         .needs(moveNeeds)
-        .about("Your vehicle never goes faster than this"),
+        .about("您的载具永远不会比这更快"),
 };
 
 constexpr Item carWeaponItems[] = {
-    Choice("Vehicle weapons", carWeapons::weapon, carWeapons::weaponNames)
+    Choice("车载武器", carWeapons::weapon, carWeapons::weaponNames)
         .foundBy("car")
         .needs(needs<carWeapons::needed>)
-        .about("Hold R3 to fire while you drive; bombs need a height of 20 m"),
-    Toggle("Collision bomb", crowd::collisionBomb)
+        .about("开车时按住R3开火；炸弹高度需要20 m"),
+    Toggle("碰撞炸弹", crowd::collisionBomb)
         .needs(needs<crowdNeeds, natives::pedExplosion>)
-        .about("A hard crash makes an explosion in front of your vehicle"),
+        .about("严重碰撞会在您的载具前方发生爆炸"),
 };
 
 constexpr Item troubleItems[] = {
-    Toggle("Freeze vehicle", frozen)
+    Toggle("冻结载具", frozen)
         .foundBy("car")
         .needs(needs<natives::entityFreeze, natives::entityMove, natives::entitySpin, Entity::velocityNeeds>)
-        .about("Your vehicle does not move until you switch this off"),
-    Toggle("Vehicle on fire", burning)
+        .about("在您关闭此功能之前，您的载具不会移动"),
+    Toggle("载具着火", burning)
         .foundBy("car burn")
         .needs(needs<menu::natives::entityBurn, menu::natives::entityStopBurning>)
-        .about("Switching it off puts the fire out"),
+        .about("将其关闭即可将火扑灭"),
 };
 
 constexpr Item breakVehicleItems[] = {
-    Action("Break the engine", killEngine)
+    Action("损坏引擎", killEngine)
         .foundBy("kill")
         .needs(needs<natives::vehicleSetEngineHealth>)
-        .about("It stops until you repair the vehicle"),
-    Action("Empty the tank", [] { Player::current().lastVehicle().setFuel(0.0F); })
+        .about("它会停止，直到您修理载具为止"),
+    Action("清空油箱", [] { Player::current().lastVehicle().setFuel(0.0F); })
         .foundBy("fuel gas")
         .needs(needs<natives::vehicleSetFuel>)
-        .about("Leaves no fuel or charge"),
-    Action("Burst the tyres", [] { devices::burstTyres(Player::current().lastVehicle()); })
+        .about("不留下任何燃料或费用"),
+    Action("爆胎", [] { devices::burstTyres(Player::current().lastVehicle()); })
         .needs(needs<menu::natives::vehicleBreak>)
-        .about("All of them at once"),
-    Action("Wreck the body", [] { devices::wreckBody(Player::current().lastVehicle()); })
+        .about("全部同时"),
+    Action("损坏车身", [] { devices::wreckBody(Player::current().lastVehicle()); })
         .foundBy("destroy")
         .needs(needs<menu::natives::vehicleBreak>)
-        .about("It still drives, but looks like after a bad crash"),
-    Action("Explode", [] { Player::current().lastVehicle().explode(); })
+        .about("它仍然可以行驶，但看起来像是经历了一次严重的碰撞之后"),
+    Action("爆炸", [] { Player::current().lastVehicle().explode(); })
         .needs(needs<natives::vehicleExplode>)
-        .about("The vehicle you used last, also while you sit in it"),
+        .about("您上次使用的载具，以及您坐在车内时的载具"),
 };
 
 constexpr Item carryItems[] = {
-    Choice("Carry the nearest vehicle", carry::mode, carry::modeNames)
+    Choice("抬起最近载具", carry::mode, carry::modeNames)
         .needs(needs<carry::needed>)
-        .about("The nearest vehicle within 25 m goes with you until you choose Off"),
+        .about("25 m 内最近的载具会跟随您，直到您选择关闭"),
 };
 
 void init() {

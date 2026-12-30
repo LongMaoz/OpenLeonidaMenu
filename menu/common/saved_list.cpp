@@ -57,7 +57,7 @@ void SavedSlots::replace(Slot &slot) {
         kind_.save(slot.number);
         slot.act = Use;
         writeLabels();
-        showHelp("It is replaced.");
+        showHelp("已替换。");
     }
 }
 
@@ -75,7 +75,7 @@ void SavedSlots::clear(Slot &slot) {
         slot.act = Use;
         slot.name[0] = '\0';
         writeLabels();
-        showHelp("It is cleared.");
+        showHelp("已清除。");
     }
 }
 

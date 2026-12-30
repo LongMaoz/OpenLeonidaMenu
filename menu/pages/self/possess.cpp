@@ -423,31 +423,31 @@ constexpr Setting settings[] = {
 constexpr const OffsetId *possessNeeds = needs<menu::natives::playerBecome, natives::entityKeep, nearbyNeeds>;
 
 constexpr Item cloneMyselfItems[] = {
-    Action("Somebody like me", clone)
+    Action("像我的人物", clone)
         .foundBy("clone yourself")
         .needs(needs<personNeeds>)
-        .about("Puts another of your character beside you, maybe in other clothes"),
+        .about("将你的另一个角色放在你旁边，也许穿着其他衣服"),
 };
 
 constexpr Item possessItems[] = {
-    Number("Possess range", radius, radiusRange, " m").about("How far away the person may be"),
-    Action("Possess the nearest person", possess)
+    Number("附身范围", radius, radiusRange, " m").about("这个人可能距离多远"),
+    Action("附身最近人物", possess)
         .foundBy("ped become")
         .needs(possessNeeds)
-        .about("You become whoever is nearest on foot; your own body stays where it is"),
-    Action("Possess the nearest animal", possessAnimal)
+        .about("你就成为步行距离最近的人；你自己的身体留在原处"),
+    Action("附身最近动物", possessAnimal)
         .foundBy("become")
         .needs(needs<menu::natives::playerBecome, natives::entityKeep, nearbyNeeds, values::archetypeSpecies>)
-        .about("You become the nearest animal within 50 m"),
-    Action("Return to my character", goBack)
+        .about("你成为50 m内最近的动物"),
+    Action("回到我的角色", goBack)
         .needs(possessNeeds)
-        .about("If your body is gone, load your save to get it back"),
-    Toggle("Hold Square to possess", holdSquare)
+        .about("如果您的身体消失了，请加载您的保存以将其恢复"),
+    Toggle("按住方块键附身", holdSquare)
         .needs(possessNeeds)
-        .about("Hold it for one second to become the nearest person or animal"),
-    Toggle("Attack as an animal", attacksAsAnimal)
+        .about("按住一秒成为最近的人或动物"),
+    Toggle("以动物形态攻击", attacksAsAnimal)
         .needs(needs<AnimalAttack::needs>)
-        .about("Hold R2 to run at whoever is in front of you and bite them"),
+        .about("按住 R2 向你前面的任何人跑去并咬他们"),
 };
 
 } // namespace

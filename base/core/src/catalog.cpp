@@ -204,11 +204,11 @@ void LastUsed::writeRows(List<Item> rows, const Catalog &catalog, List<const Cat
                            .id(rowIdOf(catalog, entry))
                            .copyOf(writeWay);
     }
-    rows[0] = used > 0 ? Section("Last used") : emptyRow;
+    rows[0] = used > 0 ? Section("上次使用") : emptyRow;
     for (int32_t i = used + 1; i <= most; i++) {
         rows[i] = emptyRow;
     }
-    rows[most + 1] = used > 0 ? Section("All") : emptyRow;
+    rows[most + 1] = used > 0 ? Section("全部") : emptyRow;
 }
 
 } // namespace ol

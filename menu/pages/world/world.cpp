@@ -37,7 +37,7 @@ void keepEmpty() {
 /* --- Blackout -------------------------------------------------------------------------------- */
 
 int32_t blackout;
-constexpr const char *blackoutNames[] = {"Off", "City", "Everything", nullptr};
+constexpr const char *blackoutNames[] = {"关闭", "城市", "全部", nullptr};
 constexpr int32_t everything = 2;
 
 /* A test of the game that is never shown. Not all of them will do: some are switched off or have a low priority. */
@@ -106,29 +106,29 @@ void frame() {
 }
 
 constexpr Item densityItems[] = {
-    Number("Amount of people", peoplePercent, peopleRange, "%")
+    Number("人流量", peoplePercent, peopleRange, "%")
         .shows(percentOfNormal)
         .foundBy("density peds pedestrians")
         .needs(needs<peopleDensityNeeds>)
-        .about("100% is normal; more also raises the game's limit for people, which can cost frames"),
-    Toggle("Packed streets", packedStreets)
+        .about("100%为正常；更多也会提高游戏对人物的限制，这可能会导致帧数增加"),
+    Toggle("拥挤街道", packedStreets)
         .needs(needs<trafficDensityNeeds, fillNeeds>)
-        .about("As many vehicles as the game allows"),
-    Toggle("Ghost town", ghostTown)
+        .about("游戏允许的载具数量尽可能多"),
+    Toggle("空城", ghostTown)
         .needs(needs<menu::natives::peopleDensity, menu::natives::streetPeopleDensity, menu::natives::scenarioDensity,
                      menu::natives::trafficDensity>)
-        .about("Takes away all people and vehicles, and no new ones come"),
-    Action("Fill the streets now", fillStreets).needs(needs<fillNeeds>).about("Brings new people and vehicles at once"),
+        .about("带走了所有的人和载具，没有新的来了"),
+    Action("立即填满街道", fillStreets).needs(needs<fillNeeds>).about("立即带来新的人员和载具"),
 };
 
 constexpr Item blackoutItems[] = {
-    Choice("Blackout", blackout, blackoutNames)
+    Choice("停电", blackout, blackoutNames)
         .needs(blackoutNeeds)
-        .about("City puts out the lights of the city, Everything all the others too"),
-    Toggle("Stop engines nearby", emp)
+        .about("城市熄灭了城市的灯光，其他一切也都熄灭了"),
+    Toggle("关闭附近引擎", emp)
         .foundBy("emp blackout cars")
         .needs(needs<nearbyNeeds, natives::vehicleStartEngine, natives::entitySetVelocity>)
-        .about("Of all vehicles within 100 m, but not yours"),
+        .about("100 m 内的所有载具中，但不是你的"),
 };
 
 } // namespace

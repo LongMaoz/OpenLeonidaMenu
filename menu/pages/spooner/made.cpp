@@ -58,12 +58,12 @@ class MadeRows {
                 Choice(row.label, row.act, acts).with(&row).onConfirm(use).needs(needs<madeNeeds, natives::entityMove>);
         }
         if (rows_.isEmpty()) {
-            items_[used++] = Info("Nothing", [](TextWriter &out) { out.append("added yet"); });
+            items_[used++] = Info("无", [](TextWriter &out) { out.append("added yet"); });
         }
-        items_[used++] = Action("Look again", collectAgain).needs(needs<madeNeeds>).about("Fills this list again");
-        items_[used++] = Action("Remove all of them", removeAll)
+        items_[used++] = Action("再看一次", collectAgain).needs(needs<madeNeeds>).about("再次填写此列表");
+        items_[used++] = Action("全部移除", removeAll)
                              .needs(needs<madeNeeds>)
-                             .about("Everything in this list, vehicles too");
+                             .about("此列表中的所有内容，还有载具");
         madePage.items = {items_, used};
     }
 
@@ -87,7 +87,7 @@ class MadeRows {
 
     enum Act : uint8_t { Go, Bring, Delete };
 
-    static constexpr const char *acts[] = {"Go there", "Bring here", "Remove", nullptr};
+    static constexpr const char *acts[] = {"前往", "带到此处", "移除", nullptr};
 
     struct Row {
         Entity entity;
@@ -112,7 +112,7 @@ class MadeRows {
     static void use(const Item &item) {
         const auto &row = item.context<Row>();
         if (!row.entity) {
-            showHelp("It is gone.");
+            showHelp("已清除。");
         } else if (row.act == Go) {
             goTo(row.entity);
         } else if (row.act == Bring) {
@@ -155,6 +155,6 @@ const Feature madeFeature = {
 };
 
 Page madePage = {
-    .title = "Everything I added",
+    .title = "我添加的所有内容",
     .opened = [](const Page & /*page*/) { MadeRows::rows().collect(); },
 };

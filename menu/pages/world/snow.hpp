@@ -6,7 +6,7 @@
 extern bool snowyGround;
 extern int32_t snowfall;
 
-inline constexpr const char *snowfallNames[] = {"Natural", "Light", "Heavy", "Blizzard", nullptr};
+inline constexpr const char *snowfallNames[] = {"自然", "小", "大", "暴风雪", nullptr};
 
 inline constexpr auto snowyGroundNeeds =
     ol::listOf<menu::addresses::groundCover, menu::addresses::groundCoverSand, menu::addresses::groundCoverSnow,

@@ -45,92 +45,92 @@ void setDirt() {
 constexpr IntRange dirtRange = {.min = 0, .max = 100, .step = 10, .initial = 0};
 
 constexpr Item quickFixItems[] = {
-    Action("Repair vehicle", repair)
+    Action("修复载具", repair)
         .foundBy("fix car")
         .needs(needs<Vehicle::repairNeeds>)
-        .about("The vehicle you are in, or the last one, is as good as new"),
-    Action("Flip upright", [] { putUpright(vehicleToFix()); })
+        .about("您乘坐的载具或最后一辆载具就像新的一样"),
+    Action("翻正", [] { putUpright(vehicleToFix()); })
         .needs(needs<uprightNeeds>)
-        .about("Puts your vehicle back on its wheels"),
+        .about("让您的载具恢复原状"),
 };
 
 constexpr Item getVehicleItems[] = {
-    Submenu("All vehicles", spawnPage)
+    Submenu("所有载具", spawnPage)
         .foundBy("spawn cars")
         .icon(icons::carSport)
-        .about("Every vehicle of the game, by kind"),
-    Submenu("Ready-made versions", looksPage)
+        .about("游戏中的每辆车，按类型分类"),
+    Submenu("预设版本", looksPage)
         .icon(icons::carSport)
-        .about("Vehicles with the colours and parts that the game gives them"),
-    Toggle("Fly a UFO", ufoOn)
+        .about("具有游戏赋予的颜色和零件的载具"),
+    Toggle("驾驶 UFO", ufoOn)
         .onChange(switchUfo)
         .needs(needs<ufoNeeds>)
-        .about("A helicopter that looks like a UFO; all helicopters are silent while you have it"),
-    Choice("Disguise my vehicle", disguise::choice, disguise::names)
+        .about("一架看起来像UFO的直升机；当你拥有它时，所有直升机都会保持沉默"),
+    Choice("伪装我的载具", disguise::choice, disguise::names)
         .needs(needs<disguise::needs>)
-        .about("It looks like this object, but drives as always"),
-    Number("Disguise height", disguise::height, disguise::heightRange, " cm")
+        .about("它看起来像这个物体，但驱动一如既往"),
+    Number("伪装高度", disguise::height, disguise::heightRange, " cm")
         .partOf([] { return disguise::choice != 0; })
         .needs(needs<disguise::needs>)
-        .about("Moves the object up or down until it looks right"),
+        .about("向上或向下移动对象，直到看起来正确为止"),
 };
 
 constexpr Item personalVehicleItems[] = {
-    Action("Make this my personal vehicle", personal::choose)
+    Action("设为我的个人载具", personal::choose)
         .foundBy("car")
         .needs(needs<personalNeeds>)
-        .about("Marks your vehicle on the map, so that you can bring it to you"),
-    Action("Bring my personal vehicle", personal::bring)
+        .about("在地图上标记您的载具，以便您可以将其带到您身边"),
+    Action("取来我的个人载具", personal::bring)
         .needs(needs<personalNeeds, bringVehicleNeeds>)
-        .about("Puts it on a free place near you; when it is gone, you get the same one anew"),
-    Action("Forget my personal vehicle", personal::forget)
+        .about("将其放在您附近的空闲位置；当它消失时，你又会得到同样的一个"),
+    Action("遗忘我的个人载具", personal::forget)
         .needs(needs<personalNeeds>)
-        .about("Removes the mark; the vehicle stays where it is"),
+        .about("去除标记；载具停留在原处"),
 };
 
 constexpr Item customizeItems[] = {
-    Submenu("Parts", customizePage).icon(icons::wrench).about("Wheels, bodywork, lights, windows and small things"),
-    Submenu("Paint", paintPage).icon(icons::toolbox).about("Colours, finishes and the paints of the garages"),
-    Submenu("Stance & wheels", stancePage).about("How high it is, and how its wheels stand"),
-    Submenu("Engine sound", engineSoundPage).shows(writeEngineSound).about("Your vehicle sounds like another one"),
+    Submenu("部件", customizePage).icon(icons::wrench).about("车轮、车身、灯光、窗户和小东西"),
+    Submenu("车漆", paintPage).icon(icons::toolbox).about("车库的颜色、饰面和油漆"),
+    Submenu("姿态与轮毂", stancePage).about("它有多高，以及它的轮子如何站立"),
+    Submenu("引擎音效", engineSoundPage).shows(writeEngineSound).about("您的载具听起来与另一辆车相似"),
 };
 
 constexpr Item plateItems[] = {
-    Choice("Plate text", plate::choice, plate::texts)
+    Choice("车牌文字", plate::choice, plate::texts)
         .onConfirm(plate::useChoice)
         .needs(needs<plateNeeds>)
-        .about("Cross puts it on the plates of your vehicle"),
-    Action("Write my own plate", plate::typeOwn)
+        .about("×键把它放在你的车牌上"),
+    Action("自定义车牌", plate::typeOwn)
         .needs(needs<plateNeeds, typingNeeds>)
-        .about("Up to 8 letters and digits, for the vehicle you used last"),
-    Action("Random plate", plate::useRandom)
+        .about("您上次使用的载具最多 8 个字母和数字"),
+    Action("随机车牌", plate::useRandom)
         .needs(needs<menu::natives::vehicleRandomPlate>)
-        .about("Any letters and digits"),
+        .about("任何字母和数字"),
 };
 
 constexpr Item maxOutItems[] = {
-    Toggle("Max performance", maxPerformance)
+    Toggle("最大性能", maxPerformance)
         .needs(needs<Vehicle::partNeeds>)
-        .about("The best brakes, gearbox and turbo while you drive; then it gets its own back"),
-    Action("Max out vehicles nearby", maxOutNearby)
+        .about("驾驶时最好的刹车、变速箱和涡轮增压器；然后它自己回来了"),
+    Action("拉满附近载具", maxOutNearby)
         .foundBy("cars chrome")
         .needs(needs<Vehicle::partNeeds, nearbyNeeds>)
-        .about("The best parts and chrome for all other vehicles within 40 m"),
+        .about("适用于 40 m 范围内所有其他载具的最佳零件和镀铬"),
 };
 
 constexpr Item cleanVehicleItems[] = {
-    Action("Repair the engine", [] { vehicleToFix().repairEngine(); })
+    Action("修复引擎", [] { vehicleToFix().repairEngine(); })
         .foundBy("fix")
         .needs(needs<Vehicle::engineNeeds>)
-        .about("Only the engine: dents stay"),
-    Action("Refill fuel & charger", [] { vehicleToFix().setFuel(1.0F); })
+        .about("仅发动机：留下凹痕"),
+    Action("补满燃油与电量", [] { vehicleToFix().setFuel(1.0F); })
         .needs(needs<natives::vehicleSetFuel>)
-        .about("A full tank or battery"),
-    Action("Wash", wash).needs(needs<natives::vehicleWash>).about("Takes off all dirt"),
-    Number("Dirt", dirt, dirtRange, "%")
+        .about("充满的油箱或电池"),
+    Action("清洗", wash).needs(needs<natives::vehicleWash>).about("去除所有污垢"),
+    Number("污垢", dirt, dirtRange, "%")
         .onChange(setDirt)
         .needs(needs<menu::natives::vehicleSetDirt>)
-        .about("How dirty your vehicle is"),
+        .about("您的载具有多脏"),
 };
 
 } // namespace

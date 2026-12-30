@@ -134,22 +134,22 @@ constexpr Item slider(const char *label, PictureEffect &effect, const IntRange &
 }
 
 constexpr Item pictureItems[] = {
-    Action("Reset the picture", reset).needs(pictureNeeds).about("Every slider below is normal again"),
-    slider("Exposure", exposure, fromMiddle).about("How bright the picture is"),
-    slider("Contrast", contrast, fromMiddle).about("The difference between bright and dark"),
-    slider("Highlights", highlights, fromMiddle).about("The bright parts of the picture"),
-    slider("Shadows", shadows, fromHalf).about("The dark parts of the picture"),
-    slider("Saturation", saturation, fromHalf).about("How strong the colours are"),
-    slider("Sharpness", sharpness, fromZero).about("Makes edges clearer"),
-    slider("Grain", grain, fromZero).about("Small dots, as in an old film"),
-    slider("Temperature", temperature, fromMiddle).about("From cold and blue to warm and orange"),
-    slider("Tint", tint, fromMiddle).about("From green to pink"),
-    slider("Gamma", gamma, fromHalf).about("How bright what is between bright and dark is"),
-    slider("Lens flare", lensFlare, fromHalf).about("Spots of light when you look at the sun or a lamp"),
-    slider("Bloom", bloom, fromHalf).about("How much bright things glow"),
+    Action("重置画面", reset).needs(pictureNeeds).about("下面的每个滑块又恢复正常了"),
+    slider("Exposure", exposure, fromMiddle).about("图片有多亮"),
+    slider("Contrast", contrast, fromMiddle).about("亮与暗的区别"),
+    slider("Highlights", highlights, fromMiddle).about("图片中明亮的部分"),
+    slider("Shadows", shadows, fromHalf).about("图片的暗部"),
+    slider("Saturation", saturation, fromHalf).about("颜色有多浓"),
+    slider("Sharpness", sharpness, fromZero).about("让边缘更清晰"),
+    slider("Grain", grain, fromZero).about("小点，就像老电影中一样"),
+    slider("Temperature", temperature, fromMiddle).about("从冷蓝色到暖橙色"),
+    slider("Tint", tint, fromMiddle).about("从绿色到粉色"),
+    slider("Gamma", gamma, fromHalf).about("明与暗之间的东西有多亮"),
+    slider("Lens flare", lensFlare, fromHalf).about("当您看太阳或灯时出现光斑"),
+    slider("Bloom", bloom, fromHalf).about("有多少明亮的东西会发光"),
     slider("Coloured edges", aberration, fromZero)
         .foundBy("chromatic aberration")
-        .about("Things have a line of colour around them, as in a cheap camera"),
+        .about("物体周围有一条颜色线，就像廉价视角一样"),
 };
 
 } // namespace

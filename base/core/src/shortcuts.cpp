@@ -195,19 +195,19 @@ void openAddTo(const Page & /*page*/) {
     isOnQuickAccess = quickAccessPaths().find(added) >= 0;
     isPinned = pinnedPaths().find(added) >= 0;
     if (isInMenu(quickAccessFeature)) {
-        items[size++] = Toggle("Quick access", isOnQuickAccess)
+        items[size++] = Toggle("快捷入口", isOnQuickAccess)
                             .onChange([] {
                                 changeList(quickAccessPaths(), isOnQuickAccess, "Quick access is full");
                                 isOnQuickAccess = quickAccessPaths().find(added) >= 0;
                             })
-                            .about("One page with your own rows, first in the main menu");
+                            .about("一个页面有您自己的行，位于主菜单的第一个");
     }
     if (isInMenu(hotkeysFeature)) {
-        const Item row = Info("Hotkey", showsHotkey).about("Buttons that use the row while the menu is closed");
+        const Item row = Info("热键", showsHotkey).about("菜单关闭时使用行的按钮");
         items[size++] = isAtOnce ? row.onConfirm([] { pickHotkeyFor(added, addedLabel); }) : row;
     }
     if (isInMenu(quickWheelFeature)) {
-        const Item row = Info("Quick wheel", showsWheel).about("Puts the row on the wheel and lets you arrange it");
+        const Item row = Info("快捷轮盘", showsWheel).about("将行放在轮子上并让您安排它");
         items[size++] = isAtOnce ? row.onConfirm([] { arrangeWheel(added); }) : row;
     }
     if (isInMenu(pinsFeature)) {
@@ -217,7 +217,7 @@ void openAddTo(const Page & /*page*/) {
                                 changeList(pinnedPaths(), isPinned, "There is no room for more pinned rows");
                                 isPinned = pinnedPaths().find(added) >= 0;
                             })
-                            .about("Shows the row first on its own page");
+                            .about("首先在其自己的页面上显示该行");
     }
     addToPage.items = {items, size};
 }
@@ -261,9 +261,9 @@ void showAddTo(Navigation &navigation) {
             if (const int32_t place = quickAccessPaths().find(added); added && place >= 0) {
                 quickAccessPaths().remove(place);
                 navigation.reload();
-                showNotice("The menu no longer has this row, so it is off quick access");
+                showNotice("菜单中已没有该行，已从快捷入口移除");
             } else {
-                showNotice("This row cannot be added");
+                showNotice("无法添加该行");
             }
             return;
         }

@@ -434,7 +434,7 @@ constinit SavedList<count(savedBodies)> bodies({
 });
 
 constexpr Page savedBodiesPage = {
-    .title = "Saved bodies",
+    .title = "已保存身体",
     .items = bodies.rows(),
     .opened = [](const Page & /*page*/) { bodies.open(); },
     .hasFixedRows = true,
@@ -483,24 +483,24 @@ constexpr Item slider(const char *label, int32_t &value, const IntRange &range) 
 
 void showControls();
 
-constexpr const char *controlNames[] = {"Classic", "Fine sliders", nullptr};
+constexpr const char *controlNames[] = {"经典", "精细滑块", nullptr};
 int32_t controls;
 
 constexpr Item controlsItem =
-    Choice("Controls", controls, controlNames)
+    Choice("操作", controls, controlNames)
         .icon(icons::dumbbell)
         .onChange(showControls)
-        .about("The rows of Classic can stay in your save, Fine sliders last until a restart");
-constexpr Item resetItem = Action("Reset body", resetBody)
+        .about("经典的行可以保留在您的保存中，精细的滑块将持续到重新启动为止");
+constexpr Item resetItem = Action("重置身体", resetBody)
                                .icon(icons::hanger)
                                .needs(partNeeds)
-                               .about("Every row of this page goes back to normal");
-constexpr Item savedItem = saved(Info("Kept in your save", nullptr).about("Rows with this mark stay in your save"));
+                               .about("此页面的每一行都恢复正常");
+constexpr Item savedItem = saved(Info("保存到存档", nullptr).about("带有此标记的行会保留在您的保存中"));
 constexpr Item lostItem =
-    lost(Info("Until game restart", nullptr).about("Rows with this mark are normal again after a restart of the game"));
+    lost(Info("直到游戏重启", nullptr).about("有此标记的行重新启动游戏后又恢复正常"));
 
 constexpr Item savedBodiesItem =
-    Submenu("Saved bodies", savedBodiesPage).about("Up to 10 bodies, kept in the settings of the menu");
+    Submenu("已保存身体", savedBodiesPage).about("最多 10 个主体，保存在菜单的设置中");
 
 constexpr Item partItems[] = {
     controlsItem,
@@ -508,13 +508,13 @@ constexpr Item partItems[] = {
     resetItem,
     savedItem,
     lostItem,
-    Section("Whole body"),
-    part("Build", BodyPart::Build).about("A muscle or body fat rating under Story & progress goes before this one"),
-    slider("Body size", bodyNow.size, sizeRange).about("Makes the whole body bigger"),
+    Section("全身"),
+    part("Build", BodyPart::Build).about("故事和进度下的肌肉或身体脂肪评级位于此之前"),
+    slider("Body size", bodyNow.size, sizeRange).about("使整个身体变大"),
     part("Body fat", BodyPart::BodyFat),
     part("Muscle", BodyPart::Muscle),
     part("Muscle look", BodyPart::MuscleLook),
-    Section("Chest"),
+    Section("胸部"),
     part("Chest fat", BodyPart::ChestFat),
     part("Chest muscle", BodyPart::ChestMuscle),
     part("Breast size", BodyPart::BreastSize),
@@ -523,27 +523,27 @@ constexpr Item partItems[] = {
     part("Breast spacing", BodyPart::BreastSpacing),
     part("Chest height", BodyPart::ChestHeight),
     slider("Cleavage", bodyNow[BodySlider::Cleavage], fatRange),
-    Section("Belly & waist"),
+    Section("腹部与腰部"),
     part("Belly fat", BodyPart::BellyFat),
     part("Belly muscle", BodyPart::BellyMuscle),
     part("Belly roundness", BodyPart::BellyRoundness),
     part("Belly shape", BodyPart::BellyShape),
     part("Love handles fat", BodyPart::LoveHandlesFat),
     part("Love handles muscle", BodyPart::LoveHandlesMuscle),
-    Section("Hips & butt"),
+    Section("臀部"),
     part("Hip fat", BodyPart::HipFat),
     part("Hip muscle", BodyPart::HipMuscle),
     part("Hip height", BodyPart::HipHeight),
     part("Butt fat", BodyPart::ButtFat),
     part("Butt muscle", BodyPart::ButtMuscle),
     part("Butt volume", BodyPart::ButtVolume),
-    Section("Legs"),
+    Section("腿部"),
     part("Thigh fat", BodyPart::ThighFat),
     part("Thigh muscle", BodyPart::ThighMuscle),
     part("Upper thigh width", BodyPart::ThighWidth),
     part("Calf fat", BodyPart::CalfFat),
     part("Calf muscle", BodyPart::CalfMuscle),
-    Section("Arms & shoulders"),
+    Section("手臂与肩膀"),
     part("Shoulder fat", BodyPart::ShoulderFat),
     part("Shoulder muscle", BodyPart::ShoulderMuscle),
     part("Upper arm fat", BodyPart::UpperArmFat),
@@ -553,7 +553,7 @@ constexpr Item partItems[] = {
     part("Arm muscle", BodyPart::ArmMuscle),
     part("Forearm fat", BodyPart::ForearmFat),
     part("Forearm muscle", BodyPart::ForearmMuscle),
-    Section("Back & neck"),
+    Section("背部与颈部"),
     part("Back fat", BodyPart::BackFat),
     part("Back muscle", BodyPart::BackMuscle),
     part("Neck fat", BodyPart::NeckFat),
@@ -565,11 +565,11 @@ constexpr Item sliderItems[] = {
     savedBodiesItem,
     resetItem,
     lostItem,
-    Section("Whole body"),
+    Section("全身"),
     slider("Body fat", bodyNow.fat, allFatRange),
     slider("Body muscle", bodyNow.muscle, allMuscleRange),
-    slider("Body size", bodyNow.size, sizeRange).about("Makes the whole body bigger"),
-    Section("Chest"),
+    slider("Body size", bodyNow.size, sizeRange).about("使整个身体变大"),
+    Section("胸部"),
     slider("Chest fat", bodyNow[BodySlider::ChestFat], fatRange),
     slider("Chest muscle", bodyNow[BodySlider::ChestMuscle], muscleRange),
     slider("Breast size", bodyNow[BodySlider::BreastSize], fatRange),
@@ -578,13 +578,13 @@ constexpr Item sliderItems[] = {
     slider("Breast roundness", bodyNow[BodySlider::BreastRoundness], fatRange),
     slider("Cleavage", bodyNow[BodySlider::Cleavage], fatRange),
     slider("Chest height", bodyNow[BodySlider::ChestHeight], fatRange),
-    Section("Belly & waist"),
+    Section("腹部与腰部"),
     slider("Belly fat", bodyNow[BodySlider::BellyFat], fatRange),
     slider("Belly muscle", bodyNow[BodySlider::BellyMuscle], muscleRange),
     slider("Belly roundness", bodyNow[BodySlider::BellyRoundness], muscleRange),
     slider("Love handles", bodyNow[BodySlider::LoveHandles], fatRange),
     slider("Love handles muscle", bodyNow[BodySlider::LoveHandlesMuscle], muscleRange),
-    Section("Hips & butt"),
+    Section("臀部"),
     slider("Hip fat", bodyNow[BodySlider::HipFat], fatRange),
     slider("Hip muscle", bodyNow[BodySlider::HipMuscle], muscleRange),
     slider("Hip width", bodyNow[BodySlider::HipWidth], muscleRange),
@@ -592,12 +592,12 @@ constexpr Item sliderItems[] = {
     slider("Butt fat", bodyNow[BodySlider::ButtFat], fatRange),
     slider("Butt muscle", bodyNow[BodySlider::ButtMuscle], muscleRange),
     slider("Butt size", bodyNow[BodySlider::ButtSize], muscleRange),
-    Section("Legs"),
+    Section("腿部"),
     slider("Thigh fat", bodyNow[BodySlider::ThighFat], fatRange),
     slider("Thigh muscle", bodyNow[BodySlider::ThighMuscle], muscleRange),
     slider("Calf fat", bodyNow[BodySlider::CalfFat], fatRange),
     slider("Calf muscle", bodyNow[BodySlider::CalfMuscle], muscleRange),
-    Section("Arms & shoulders"),
+    Section("手臂与肩膀"),
     slider("Shoulder fat", bodyNow[BodySlider::ShoulderFat], fatRange),
     slider("Shoulder muscle", bodyNow[BodySlider::ShoulderMuscle], muscleRange),
     slider("Upper arm fat", bodyNow[BodySlider::UpperArmFat], fatRange),
@@ -606,7 +606,7 @@ constexpr Item sliderItems[] = {
     slider("Triceps", bodyNow[BodySlider::Triceps], muscleRange),
     slider("Forearm fat", bodyNow[BodySlider::ForearmFat], fatRange),
     slider("Forearm muscle", bodyNow[BodySlider::ForearmMuscle], muscleRange),
-    Section("Back & neck"),
+    Section("背部与颈部"),
     slider("Back fat", bodyNow[BodySlider::BackFat], fatRange),
     slider("Back muscle", bodyNow[BodySlider::BackMuscle], muscleRange),
     slider("Neck fat", bodyNow[BodySlider::NeckFat], fatRange),
@@ -638,4 +638,4 @@ void reset() {
 
 const Feature bodyShapeFeature = {.settings = settings, .init = reset, .frame = [] { changer.update(); }};
 
-Page bodyShapePage = {.title = "Body shape", .items = partItems, .opened = openPage};
+Page bodyShapePage = {.title = "体型", .items = partItems, .opened = openPage};

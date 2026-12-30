@@ -96,7 +96,7 @@ void reset() {
     animated::forgetEverybody();
 }
 
-constexpr const char *blendNames[] = {"Off", "Smooth", "Very smooth", nullptr};
+constexpr const char *blendNames[] = {"关闭", "平滑", "非常平滑", nullptr};
 
 constexpr Setting settings[] = {
     {"animation_loop", loop, true},
@@ -107,11 +107,11 @@ constexpr Setting settings[] = {
 constexpr const OffsetId *playNeeds = needs<clipNeeds, natives::pedStopTasks, nearbyNeeds>;
 
 constexpr Item favouriteItem =
-    Action("Add or remove as favourite", [] { favouriteClips::change(chosen); }).about("The animation you played last");
+    Action("添加/取消收藏", [] { favouriteClips::change(chosen); }).about("您上次播放的动画");
 
 void openClips(const Page &page);
 
-Page clipsPage = {.title = "Dances & moves", .opened = openClips, .keepsRows = true};
+Page clipsPage = {.title = "舞蹈与动作", .opened = openClips, .keepsRows = true};
 
 void openClips(const Page & /*page*/) {
     static Catalog clips;
@@ -126,7 +126,7 @@ void openClips(const Page & /*page*/) {
 
 void openFavourites(const Page &page);
 
-Page favouritesPage = {.title = "My favourites", .opened = openFavourites};
+Page favouritesPage = {.title = "我的收藏", .opened = openFavourites};
 
 void openFavourites(const Page & /*page*/) {
     static CatalogEntry entries[favouriteClips::most];
@@ -146,23 +146,23 @@ void openFavourites(const Page & /*page*/) {
 }
 
 constexpr Item animationItems[] = {
-    who::forEverybody(Action("Stop animation", stop)
+    who::forEverybody(Action("停止动作", stop)
                           .needs(needs<natives::pedStopTasks>)
-                          .about("Those chosen above move normally again")),
-    Info("Playing now", [](TextWriter &out) { nowPlaying.write(out); })
+                          .about("以上选择的人再次正常移动")),
+    Info("正在播放", [](TextWriter &out) { nowPlaying.write(out); })
         .needs(needs<menu::natives::animationProgress>)
-        .about("What the chosen one does, and how far it is"),
-    who::forEverybody(Submenu("Dances & moves", clipsPage).about("Animations of the game, by group")),
-    who::forEverybody(Submenu("Things to do", thingsToDoPage).about("Smoke, sit, exercise or work, until you stop it")),
+        .about("被选中的人做什么，能走多远"),
+    who::forEverybody(Submenu("舞蹈与动作", clipsPage).about("游戏动画（按组）")),
+    who::forEverybody(Submenu("可做动作", thingsToDoPage).about("抽烟、坐着、锻炼或工作，直到你停止为止")),
 };
 
 constexpr Item favouriteClipItems[] = {
-    who::forEverybody(Submenu("My favourites", favouritesPage).about("Add one with Add or remove as favourite below")),
+    who::forEverybody(Submenu("我的收藏", favouritesPage).about("通过下面的“添加或移除为收藏夹”添加一项")),
 };
 
 constexpr Item clipOptionItems[] = {
-    Toggle("Repeat", loop).foundBy("loop").about("Plays the animation again and again until you stop it"),
-    Choice("Smooth start", blend, blendNames).foundBy("blend").about("How softly one movement goes over into the next"),
+    Toggle("重复", loop).foundBy("loop").about("一遍又一遍地播放动画，直到停止为止"),
+    Choice("平滑起步", blend, blendNames).foundBy("blend").about("一个动作如何轻柔地过渡到下一个动作"),
     favouriteItem,
 };
 

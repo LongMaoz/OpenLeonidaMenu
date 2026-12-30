@@ -8,7 +8,7 @@ namespace tyreSmoke {
 extern int32_t color;
 
 inline constexpr const char *colorNames[] = {
-    "Natural", "Red", "Orange", "Yellow", "Green", "Cyan", "Blue", "Purple", "Pink", "Black", "Rainbow", nullptr,
+    "自然", "红色", "橙色", "黄色", "绿色", "青色", "蓝色", "紫色", "粉色", "黑色", "彩虹", nullptr,
 };
 
 /* noColor for "Natural" and "Rainbow". */

@@ -13,8 +13,8 @@ namespace {
 
 /* In the order of the row. */
 enum class Whom : int32_t { Jason, Lucia, People, Bodyguards };
-constexpr const char *whomNames[] = {"Jason", "Lucia", "NPCs", "Bodyguards", nullptr};
-constexpr const char *howManyNames[] = {"Nearest", "3 nearest", "5 nearest", "All nearby", "Pick from a list", nullptr};
+constexpr const char *whomNames[] = {"杰森", "露西娅", "NPC", "保镖", nullptr};
+constexpr const char *howManyNames[] = {"最近", "最近 3 个", "最近 5 个", "附近全部", "从列表选择", nullptr};
 
 constexpr float reach = 40.0F;     /* metres */
 constexpr float anywhere = 1.0e5F; /* the same, for the other character */
@@ -193,14 +193,14 @@ void keepChoice() {
     }
     switch (choice.update(isThere, Candidates::find)) {
     case LockedChoice::Change::Replaced:
-        showHelp("Somebody you chose is gone. Look who has the mark now.");
+        showHelp("所选人物已离开，请查看当前标记对象。");
         break;
     case LockedChoice::Change::Nobody:
-        showHelp("Nobody you chose is here any more. Choose again.");
+        showHelp("所选人物都已不在这里，请重新选择。");
         break;
     case LockedChoice::Change::Fewer:
         if (howMany() != HowMany::All) {
-            showHelp("Somebody you chose is gone.");
+            showHelp("所选人物已离开。");
         }
         break;
     case LockedChoice::Change::None:
@@ -219,7 +219,7 @@ struct Listed {
 Listed listed[LockedChoice::most];
 Item listItems[count(listed)];
 
-constexpr Item emptyList[] = {Info("Nobody is near", nullptr)};
+constexpr Item emptyList[] = {Info("附近无人", nullptr)};
 
 void pick(const Item &item) {
     auto &entry = listed[&item.context<Listed>() - listed];
@@ -255,7 +255,7 @@ void openList(const Page & /*page*/) {
     listPage.items = size > 0 ? List<const Item>(listItems, size) : List<const Item>(emptyList);
 }
 
-Page listPage = {.title = "Pick people", .items = emptyList, .opened = openList};
+Page listPage = {.title = "选择人物", .items = emptyList, .opened = openList};
 
 void writePicked(TextWriter &out) {
     const LockedChoice::Entities &people = choice.entities();
@@ -294,24 +294,24 @@ void markChosen() {
 /* --- The rows -------------------------------------------------------------------------------- */
 
 constexpr Item items[] = {
-    Choice("Who", whomIndex, whomNames)
+    Choice("对象", whomIndex, whomNames)
         .withoutPosition()
         .icon(icons::people)
         .onChange(choose)
         .needs(needs<who::needed>)
-        .about("Whom this page is about. It is about you again when you leave it"),
-    Choice("Which ones", howManyIndex, howManyNames)
+        .about("此页面是关于谁的。当你离开时它又与你有关"),
+    Choice("哪些", howManyIndex, howManyNames)
         .withoutPosition()
         .onChange(choose)
         .onConfirm(chooseAgain)
         .needs(needs<who::needed>)
         .partOf(isCrowd)
-        .about("They stay chosen and have a mark; Cross chooses again"),
-    Submenu("Pick people", listPage)
+        .about("他们被选中并被标记；×键再次选择"),
+    Submenu("选择人物", listPage)
         .shows(writePicked)
         .needs(needs<who::needed>)
         .partOf(isPicking)
-        .about("Those around you, with a white mark for the one in the list"),
+        .about("您周围的人，列表中的人有白色标记"),
 };
 
 void frame() {

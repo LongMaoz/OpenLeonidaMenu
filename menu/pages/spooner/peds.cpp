@@ -10,7 +10,7 @@ namespace {
 
 constexpr int32_t mostRain = 30;
 
-constexpr const char *animalNames[] = {"Dogs", "Cats", "Birds", "Sea life", "Reptiles", "Farm", "Wild", nullptr};
+constexpr const char *animalNames[] = {"狗", "猫", "鸟类", "海洋生物", "爬行动物", "农场", "野生", nullptr};
 static_assert(count(animalNames) == peopleGroup::animals + 1, "one name for each group of animals");
 
 int32_t animal;
@@ -88,15 +88,15 @@ void openGroups(const Page & /*page*/) {
 }
 
 constexpr Item animalItems[] = {
-    Choice("Animal", animal, animalNames).about("The kind of animal for the rows below"),
-    Action("Get a random one", [] { spawnPed(randomAnimal()); })
+    Choice("动物", animal, animalNames).about("下面各行的动物种类"),
+    Action("随机获取", [] { spawnPed(randomAnimal()); })
         .foundBy("spawn")
         .needs(needs<personNeeds>)
-        .about("Any animal of this kind, in front of you"),
-    Toggle("Rain animals", isRaining).needs(needs<personNeeds>).about("They fall from the sky around you"),
-    Number("Most animals", rainAmount, rainRange)
+        .about("任何这种动物，在你面前"),
+    Toggle("动物雨", isRaining).needs(needs<personNeeds>).about("它们从你周围的天空坠落"),
+    Number("多数动物", rainAmount, rainRange)
         .partOf(isRaining)
-        .about("When there are more, the oldest ones go away"),
+        .about("当有更多的时候，最老的就消失了"),
 };
 
 } // namespace
@@ -131,6 +131,6 @@ bool deleteAllPeds() {
 
 const Feature pedsFeature = {.settings = settings, .init = reset, .frame = frame};
 
-Page pedsPage = {.title = "Choose who", .opened = openGroups, .keepsRows = true};
+Page pedsPage = {.title = "选择对象", .opened = openGroups, .keepsRows = true};
 
 const Rows animalRows = animalItems;

@@ -92,7 +92,7 @@ List<const Item> Shelf::rows(ClothesSlot emptied) {
 void Shelf::writeRows(bool showsWorn) {
     int32_t used = 0;
     if (emptied_ != ClothesSlot::None) {
-        const Item none = Action("None", [] {
+        const Item none = Action("无", [] {
                               fitting::takeOff({.slot = shelf.emptied_});
                               shelf.writeRows(false);
                           }).needs(needs<Clothes::needs>);
@@ -117,7 +117,7 @@ void Shelf::writeRows(bool showsWorn) {
             row = row.icon(icons::check, colors::green);
         }
         if (isWorn && canBeTakenOff(worn)) {
-            row = row.about("Cross takes it off again");
+            row = row.about("×键再次脱下它");
         }
         items_[used++] = row;
     }

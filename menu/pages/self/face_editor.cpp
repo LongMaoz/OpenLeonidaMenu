@@ -213,23 +213,23 @@ template <int32_t index> constexpr Item presetItem() {
 }
 
 constexpr Item items[] = {
-    Action("Random face", makeRandomFace).needs(needs<shapeNeeds>).about("Any head and ears; the skin stays"),
-    Action("Reset face", [] { face = {}; })
+    Action("随机脸型", makeRandomFace).needs(needs<shapeNeeds>).about("任何头部和耳朵；皮肤留下来"),
+    Action("重置脸型", [] { face = {}; })
         .needs(needs<shapeNeeds>)
-        .about("Head and ears are normal again; the skin stays"),
-    Section("Head"),
+        .about("头部和耳朵恢复正常；皮肤留下来"),
+    Section("头部"),
     slider("Head size", FacePart::HeadSize, bothWays),
-    Section("Ears"),
+    Section("耳朵"),
     slider("Left ear size", FacePart::LeftEarSize, onlyMore),
     slider("Right ear size", FacePart::RightEarSize, onlyMore),
     slider("Left ear sticks out", FacePart::LeftEarAngle, bothWays),
     slider("Right ear sticks out", FacePart::RightEarAngle, bothWays),
-    Section("Skin"),
-    Number("Skin tone", tone, toneRange).onChange(wearTone).needs(needs<Clothes::needs>).about("From light to dark"),
-    Action("My own skin tone", wearOwnTone)
+    Section("皮肤"),
+    Number("肤色", tone, toneRange).onChange(wearTone).needs(needs<Clothes::needs>).about("从亮到暗"),
+    Action("使用我的肤色", wearOwnTone)
         .needs(needs<Clothes::needs>)
-        .about("The one you had before the first change"),
-    Section("Presets"),
+        .about("第一次更改之前的那个"),
+    Section("预设"),
     presetItem<0>(),
     presetItem<1>(),
     presetItem<2>(),
@@ -260,7 +260,7 @@ void reset() {
 const Feature faceEditorFeature = {.settings = settings, .init = reset, .frame = updateFace};
 
 const Page faceEditorPage = {
-    .title = "Shape of the face",
+    .title = "脸型",
     .items = items,
     .opened = [](const Page & /*page*/) { showTone(dresser.pieceIn(skinSlot).id); },
 };

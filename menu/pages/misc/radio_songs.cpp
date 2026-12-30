@@ -123,7 +123,7 @@ class SongRows {
 
     [[nodiscard]] List<const Item> items() {
         static constexpr Item none[] = {
-            Info("No songs", [](TextWriter &out) { out.append("known by the game"); }),
+            Info("无歌曲", [](TextWriter &out) { out.append("known by the game"); }),
         };
         for (int32_t i = 0; i < size_; i++) {
             songRowItems[i] = Action(rows_[i].label, [](const Item &item) {
@@ -251,8 +251,8 @@ void openLetters(const Page & /*page*/) {
 } // namespace
 
 Item songRowItems[mostSongRows];
-Page stationSongsPage = {.title = "Songs of this station", .opened = openStation};
-Page allSongsPage = {.title = "Songs of all stations", .opened = openLetters};
+Page stationSongsPage = {.title = "本电台歌曲", .opened = openStation};
+Page allSongsPage = {.title = "所有电台歌曲", .opened = openLetters};
 
 void skipSong() {
     const StationId station = stationNow();

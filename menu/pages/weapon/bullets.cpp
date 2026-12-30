@@ -91,44 +91,44 @@ const Setting settings[] = {
 };
 
 constexpr Item bulletItems[] = {
-    Toggle("One shot kill", oneShot)
+    Toggle("一枪毙命", oneShot)
         .needs(needs<shotNeeds, natives::entitySetHealth, natives::vehicleExplode>)
-        .about("People you shoot die, and vehicles explode"),
-    Toggle("Rapid fire", rapid)
+        .about("你开枪打死的人，载具爆炸"),
+    Toggle("快速射击", rapid)
         .needs(needs<cameraRayNeeds, bulletNeeds>)
-        .about("Aim with L2 and hold R2 to shoot many more bullets"),
-    Choice("Explosive bullets", explosive, explosionNames)
+        .about("使用 L2 瞄准并按住 R2 可发射更多子弹"),
+    Choice("爆炸弹", explosive, explosionNames)
         .needs(needs<shotNeeds, natives::pedExplosion>)
-        .about("Your shots explode where they hit, but not close to you"),
-    Choice("Explosion size", size, sizeNames)
+        .about("你的子弹在击中的地方爆炸，但不会靠近你"),
+    Choice("爆炸范围", size, sizeNames)
         .partOf([] { return explosive != 0; })
         .withoutPosition()
-        .about("How big the explosions of your shots are"),
-    Toggle("Fire bullets", fire)
+        .about("你的射击爆炸有多大"),
+    Toggle("火焰弹", fire)
         .foundBy("ammo")
         .needs(needs<shotNeeds, natives::pedExplosion>)
-        .about("Starts a fire where you hit, but not close to you"),
-    Toggle("Forcefield bullets", pushing)
+        .about("在你击中的地方起火，但不靠近你"),
+    Toggle("力场弹", pushing)
         .needs(needs<shotNeeds, natives::entitySetVelocity>)
-        .about("What you shoot is thrown away from you"),
-    Choice("Bullet type", bulletType, bulletTypeNames)
+        .about("你拍摄的东西会被扔掉"),
+    Choice("子弹类型", bulletType, bulletTypeNames)
         .needs(needs<shotNeeds, specialBulletNeeds>)
-        .about("Your gun also fires a rocket or a stun bullet; rockets not within 10 m"),
-    Toggle("Guided rockets", guidedRockets)
+        .about("你的枪还可以发射火箭弹或眩晕弹；火箭不在 10 m 范围内"),
+    Toggle("追踪火箭", guidedRockets)
         .needs(needs<guidedRocketNeeds>)
-        .about("Turn the camera to steer your rockets while they fly"),
-    Toggle("Flamethrower", flamethrower)
+        .about("转动视角来控制火箭飞行"),
+    Toggle("喷火器", flamethrower)
         .needs(needs<flamethrowerNeeds>)
-        .about("Hold R2: fire comes from your hands, up to 12 m; also without a gun, on foot only"),
+        .about("按住R2：火从你的手中发出，最远12 m；也没有枪，只能步行"),
 };
 
 constexpr Item quietExplosionItems[] = {
-    Toggle("No explosion effects", noExplosionEffects)
+    Toggle("关闭爆炸特效", noExplosionEffects)
         .needs(needs<explosionNeeds>)
-        .about("Explosions show no fire or smoke, but still do damage"),
-    Toggle("No explosion camera shake", noExplosionShake)
+        .about("爆炸没有起火或冒烟，但仍然造成损害"),
+    Toggle("关闭爆炸镜头抖动", noExplosionShake)
         .needs(needs<explosionNeeds>)
-        .about("The picture stays still when something explodes"),
+        .about("当物体爆炸时图片保持静止"),
 };
 
 } // namespace

@@ -36,7 +36,7 @@ bool isMod(const bool &toggle) {
 
 /* Whether the first choice is to leave the game as it is. */
 bool canBeOff(const Item::ChoiceValue &choice) {
-    constexpr const char *offNames[] = {"Off", "Normal", "Game", "Game's own", "Natural", "Auto"};
+    constexpr const char *offNames[] = {"关闭", "普通", "游戏", "游戏默认", "自然", "自动"};
     const char *const first = choice.names[0];
     // NOLINTNEXTLINE(readability-use-anyofallof): there is no standard library here
     for (const char *name : offNames) {
@@ -227,7 +227,7 @@ void switchAllOff() {
         isFirst = false;
         switchedOff.add(one);
     });
-    showHelp("All mods are off.");
+    showHelp("所有模组已关闭。");
 }
 
 void undoAllOff() {
@@ -256,7 +256,7 @@ void undoAllOff() {
         }
     }
     switchedOff.clear();
-    showHelp("Your mods are on again.");
+    showHelp("你的模组已重新开启。");
 }
 
 const Feature allOffFeature = {

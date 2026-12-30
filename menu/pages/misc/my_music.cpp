@@ -311,11 +311,11 @@ void writeTime(TextWriter &out) {
 
 void openSongs(const Page &page);
 
-Page songsPage = {.title = "Choose a song", .opened = openSongs};
+Page songsPage = {.title = "选择歌曲", .opened = openSongs};
 
 void openSongs(const Page & /*page*/) {
     static constexpr Item none[] = {
-        Info("No songs", [](TextWriter &out) { out.append("in the folder"); }),
+        Info("无歌曲", [](TextWriter &out) { out.append("in the folder"); }),
     };
     const auto count = clamp<int32_t>(Music::songCount(), 0, mostSongRows);
     for (int32_t i = 0; i < count; i++) {
@@ -325,38 +325,38 @@ void openSongs(const Page & /*page*/) {
 }
 
 constexpr Item items[] = {
-    Toggle("My music on the radio", isOn)
+    Toggle("电台播放我的音乐", isOn)
         .onChange(turnOnOrOff)
-        .about("Plays the songs of the folder below instead of a station"),
-    Submenu("Choose a song", songsPage).about("All songs of the folder below"),
-    Section("Now playing"),
-    Info("Song", [](TextWriter &out) { out.append(music.songName()); }),
-    Info("Time", writeTime),
-    Toggle("Pause", isPaused)
+        .about("播放下面文件夹中的歌曲而不是电台"),
+    Submenu("选择歌曲", songsPage).about("以下文件夹中的所有歌曲"),
+    Section("正在播放"),
+    Info("歌曲", [](TextWriter &out) { out.append(music.songName()); }),
+    Info("时间", writeTime),
+    Toggle("暂停", isPaused)
         .onChange([] { Music::setPaused(isPaused); })
-        .about("My music stops until you switch this off"),
-    Action("Next song",
+        .about("我的音乐会停止，直到你将其关闭"),
+    Action("下一首",
            [] {
                if (music.isOn()) {
                    music.skip(1);
                }
            }),
-    Action("Previous song",
+    Action("上一首",
            [] {
                if (music.isOn()) {
                    music.skip(-1);
                }
            }),
-    Toggle("Shuffle", myMusicShuffle).onChange([] { music.arrange(); }).about("Plays the songs in a random order"),
-    Section("Folder"),
-    Info("Folder", [](TextWriter &out) { out.append(files::music); }).about("Where your songs belong on the console"),
-    Info("Songs", [](TextWriter &out) { out.append(Music::songCount()); }).about("How many are in the folder"),
-    Action("Look for new songs", Music::readFolder).about("Press this after you put songs in the folder"),
+    Toggle("随机播放", myMusicShuffle).onChange([] { music.arrange(); }).about("以随机顺序播放歌曲"),
+    Section("文件夹"),
+    Info("文件夹", [](TextWriter &out) { out.append(files::music); }).about("您的歌曲在控制台上的位置"),
+    Info("歌曲", [](TextWriter &out) { out.append(Music::songCount()); }).about("文件夹里有多少个"),
+    Action("查找新歌曲", Music::readFolder).about("将歌曲放入文件夹后按此键"),
 };
 
 } // namespace
 
-const Page myMusicPage = {.title = "My music", .items = items};
+const Page myMusicPage = {.title = "我的音乐", .items = items};
 
 void updateMyMusic() {
     if (areKnown(needs<myMusicNeeds>)) {

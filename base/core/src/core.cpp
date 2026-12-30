@@ -320,7 +320,7 @@ void typeNumber(const Item &item, const RowPath &path) {
     typeText(item.label(), start.text(), [](const char *text) {
         const uint32_t before = hashOfValue(*typedItem);
         if (!setTyped(*typedItem, text)) {
-            showNotice("That is not a number that fits here");
+            showNotice("该数字超出范围");
         } else if (hashOfValue(*typedItem) != before) {
             noteUse(typedPath);
         }

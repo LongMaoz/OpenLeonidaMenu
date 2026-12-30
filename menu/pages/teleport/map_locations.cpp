@@ -200,12 +200,12 @@ void MapLocations::go(const Item &item) {
     locations.isLeaving_ = teleportToMark(isSame ? now.position : chosen.position());
 }
 
-const Item nothing[] = {Info("Nothing", [](TextWriter &out) { out.append("on the map"); })};
+const Item nothing[] = {Info("无", [](TextWriter &out) { out.append("on the map"); })};
 
 } // namespace
 
 Page mapLocationsPage = {
-    .title = "Nearest on the map",
+    .title = "地图上最近",
     .opened =
         [](const Page & /*page*/) {
             locations.collect();

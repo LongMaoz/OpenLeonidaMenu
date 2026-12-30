@@ -20,8 +20,8 @@ constexpr VehicleModel models[] = {
     VehicleModel::LandstalkerXL, VehicleModel::Buffalo19, VehicleModel::StreetBlazer, VehicleModel::None,
 };
 constexpr const char *modelNames[] = {
-    "Same as mine", "Granger",       "Baller",         "Cavalcade XL", "Landstalker XL",
-    "Buffalo 19",   "Street Blazer", "Saved vehicles", nullptr,
+    "与我相同", "格兰杰",       "巴勒",         "凯雷德 XL", "陆地追猎者 XL",
+    "布法罗 19",   "街头暴走者", "已保存载具", nullptr,
 };
 static_assert(count(modelNames) == count(models) + 1, "one name for each model");
 constexpr int32_t fromGarage = count(models) - 1;
@@ -494,7 +494,7 @@ void addNearestCar() {
     }
     cars.add(ConvoyCar(vehicle, true));
     isOn = true;
-    showHelp("Your bodyguards take this vehicle when you drive.");
+    showHelp("你驾驶时保镖会乘坐这辆载具。");
 }
 
 void think(const Player &player, const Vehicle &vehicle) {
@@ -554,26 +554,26 @@ constexpr auto convoyNeeds =
            menu::natives::pedLeaveVehicle, menu::natives::pedFollowVehicle, menu::natives::pedDriverSkill>;
 
 constexpr Item convoyItems[] = {
-    Toggle("Follow me in their own vehicles", isOn)
+    Toggle("开各自载具跟随我", isOn)
         .onChange(change)
         .needs(needs<convoyNeeds>)
-        .about("Your bodyguards drive behind you, and get out when you do"),
-    Choice("What they drive", model, modelNames).partOf(isOn).about("The menu brings these for them"),
-    Action("Take the nearest empty vehicle", addNearestCar)
+        .about("你的保镖在你身后开车，当你开车时就下车"),
+    Choice("他们开什么车", model, modelNames).partOf(isOn).about("菜单为他们带来了这些"),
+    Action("乘坐最近的空载具", addNearestCar)
         .partOf(isOn)
         .needs(needs<convoyNeeds, nearbyNeeds, Entity::moveNeeds>)
-        .about("They use one from the street instead of a new one"),
-    Number("Guards in each vehicle", ridersPerCar, ridersRange)
+        .about("他们使用街上的一件而不是新的"),
+    Number("每辆载具的保镖数", ridersPerCar, ridersRange)
         .partOf(isOn)
-        .about("How many sit in one, with the driver"),
-    Number("Space between vehicles", spacing, spacingRange, " m").partOf(isOn).about("How far apart they drive"),
-    Toggle("Catch up when they fall behind", catchesUp)
+        .about("一辆多少人坐，连司机"),
+    Number("车辆间距", spacing, spacingRange, " m").partOf(isOn).about("他们开车相距多远"),
+    Toggle("掉队时追赶", catchesUp)
         .partOf(isOn)
-        .about("Puts them on the road behind you when they are lost"),
-    Submenu("Which saved vehicles", garagePage)
+        .about("当他们迷路时将它们放在您身后的路上"),
+    Submenu("选择已保存载具", garagePage)
         .partOf(isOn)
         .shows(writeGarageSlot)
-        .about("For Saved vehicles above: which of yours they drive"),
+        .about("对于上面保存的载具：他们驾驶的是您的哪辆车"),
 };
 
 } // namespace

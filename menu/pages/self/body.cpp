@@ -259,51 +259,51 @@ constexpr const OffsetId *healthNeeds = needs<Person::healthNeeds>;
 constexpr const OffsetId *cleanNeeds = needs<menu::natives::pedCleanBlood, menu::natives::pedCleanDirt>;
 
 constexpr Item healthItems[] = {
-    Toggle("Infinite health", infiniteHealth)
+    Toggle("无限生命", infiniteHealth)
         .needs(needs<Person::healthNeeds, natives::pedDamageScale>)
-        .about("Hits do not hurt you, but still knock you over"),
-    Toggle("Infinite stamina", infiniteStamina)
+        .about("击中不会伤害你，但仍会将你击倒"),
+    Toggle("无限体力", infiniteStamina)
         .needs(needs<menu::natives::pedRestoreStamina, natives::pedSetFlag>)
-        .about("You never get tired from running"),
-    Toggle("Infinite focus", infiniteFocus)
+        .about("跑步你永远不会感到疲倦"),
+    Toggle("无限专注", infiniteFocus)
         .needs(needs<addresses::entityObject, menu::addresses::pedMeters, menu::natives::pedSetFocus>)
-        .about("Keeps the focus meter full"),
-    Toggle("Infinite breath", infiniteBreath)
+        .about("保持对焦表满"),
+    Toggle("无限气息", infiniteBreath)
         .needs(needs<menu::natives::pedMaxBreath>)
-        .about("You can stay under water as long as you want"),
-    Toggle("Never fall over", noRagdoll)
+        .about("只要你愿意，你可以在水下待多久"),
+    Toggle("永不跌倒", noRagdoll)
         .foundBy("ragdoll")
         .needs(needs<menu::natives::pedCanRagdoll>)
-        .about("You stay on your feet, whatever hits you"),
-    Toggle("Focus with any character", focusForAll)
+        .about("无论发生什么，你都站稳脚跟"),
+    Toggle("任意角色使用专注", focusForAll)
         .foundBy("model")
         .needs(needs<addresses::entityObject, menu::addresses::pedMeters, menu::natives::pedGiveMeter,
                      menu::natives::pedMeterActive, menu::natives::pedStopMeter, menu::natives::pedSetFocus>)
-        .about("Everybody you play as can use focus, not only the two main characters"),
+        .about("你扮演的每个人都可以使用焦点，而不仅仅是两个主角"),
 };
 
 constexpr Item cleanBodyItems[] = {
-    Number("Health", health, healthRange, "%")
+    Number("生命值", health, healthRange, "%")
         .onChange(setHealth)
         .needs(healthNeeds)
-        .about("How much health you have; it changes at once"),
-    Action("Clean me", cleanPlayer).needs(cleanNeeds).about("Removes blood, dirt, marks and water from you"),
-    Toggle("Always clean", autoClean)
+        .about("您的生命值状况如何；它立即改变"),
+    Action("清洁自己", cleanPlayer).needs(cleanNeeds).about("去除您身上的血液、污垢、痕迹和水"),
+    Toggle("始终干净", autoClean)
         .foundBy("auto")
         .needs(cleanNeeds)
-        .about("Removes blood, dirt and water from you all the time"),
-    Toggle("Lock sweat", lockSweat)
+        .about("始终清除您身上的血液、污垢和水"),
+    Toggle("锁定汗量", lockSweat)
         .needs(needs<menu::natives::pedSetSweat>)
-        .about("Keeps your sweat at the number below"),
-    Number("Sweat", sweat, sweatRange, "%")
+        .about("让您的汗水保持在以下数字"),
+    Number("出汗", sweat, sweatRange, "%")
         .partOf(lockSweat)
         .onChange(changeSweat)
         .needs(needs<menu::natives::pedSetSweat>)
-        .about("How much sweat stays on you"),
+        .about("你身上还残留着多少汗水"),
 };
 
 constexpr Item suicideItems[] = {
-    Action("Suicide", [] { Player::current().setHealth(0); }).needs(healthNeeds).about("You die at once"),
+    Action("自杀", [] { Player::current().setHealth(0); }).needs(healthNeeds).about("你立刻就死了"),
 };
 
 } // namespace

@@ -47,9 +47,9 @@ constexpr Tie ties[] = {
 static_assert(count(ties) == LentTies::count);
 
 constexpr const char *tieNames[] = {
-    "None",          "Navy, checked", "Black",  "Purple", "Orange, checked", "Burgundy, striped",
-    "Grey, striped", "Dark red",      "Navy 1", "Navy 2", "Pink, striped",   "Black, patterned",
-    "Grey",          "Charcoal",      nullptr,
+    "无",          "藏青格纹", "黑色",  "紫色", "橙色格纹", "酒红条纹",
+    "灰色条纹", "深红",      "藏青 1", "藏青 2", "粉色条纹",   "黑色花纹",
+    "灰色",          "炭灰",      nullptr,
 };
 static_assert(count(tieNames) == count(ties) + 2, "one name for each tie");
 

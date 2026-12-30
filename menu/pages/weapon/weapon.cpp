@@ -50,23 +50,23 @@ const Setting settings[] = {
 };
 
 constexpr Item ammoItems[] = {
-    Toggle("Infinite ammo", infiniteAmmo)
+    Toggle("无限弹药", infiniteAmmo)
         .needs(needs<menu::natives::pedInfiniteAmmo>)
-        .about("Your ammo never gets less, but you still have to reload"),
-    Toggle("No reload", noReload).needs(needs<menu::natives::pedInfiniteClip>).about("The magazine never gets empty"),
-    Action("Max ammo", fillHeldGun)
+        .about("你的弹药永远不会减少，但你仍然需要重新装弹"),
+    Toggle("无需换弹", noReload).needs(needs<menu::natives::pedInfiniteClip>).about("杂志永远不会空"),
+    Action("弹药上限", fillHeldGun)
         .needs(needs<ammoNeeds>)
-        .about("Fills the ammo and the magazine of the weapon in your hand"),
-    Action("Refill the magazine", refillClip)
+        .about("填满手中武器的弹药和弹匣"),
+    Action("补满弹匣", refillClip)
         .foundBy("clip ammo")
         .needs(needs<ammoNeeds>)
-        .about("Loads the gun in your hand without using your ammo"),
+        .about("在不使用弹药的情况下将枪装在手中"),
 };
 
 constexpr Item crosshairItems[] = {
-    Choice("Crosshair style", crosshair, crosshairNames)
+    Choice("准星样式", crosshair, crosshairNames)
         .needs(needs<crosshairNeeds>)
-        .about("For the weapon in your hand; Game's own gives back the normal one"),
+        .about("为了你手中的武器；游戏本身回归正常"),
 };
 
 } // namespace

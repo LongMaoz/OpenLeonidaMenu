@@ -86,7 +86,7 @@ Airstrike strike;
 
 /* --- Aiming ---------------------------------------------------------------------------------- */
 
-constexpr const char *slowNames[] = {"Off", "While aiming", "While shooting", nullptr};
+constexpr const char *slowNames[] = {"关闭", "瞄准时", "射击时", nullptr};
 constexpr int32_t whileAiming = 1;
 constexpr int32_t whileShooting = 2;
 
@@ -96,7 +96,7 @@ struct LightColor {
     uint8_t blue;
 };
 
-constexpr const char *laserNames[] = {"Red", "Green", "Blue", "White", "Yellow", "Pink", "Cyan", "Orange", nullptr};
+constexpr const char *laserNames[] = {"红色", "绿色", "蓝色", "白色", "黄色", "粉色", "青色", "橙色", nullptr};
 constexpr LightColor laserColors[] = {
     {.red = 255, .green = 0, .blue = 0},   {.red = 0, .green = 255, .blue = 0},
     {.red = 0, .green = 60, .blue = 255},  {.red = 255, .green = 255, .blue = 255},
@@ -145,8 +145,8 @@ void whileAimingAt(const RayEnd &end) {
 
 /* The names begin with "Off". */
 constexpr const char *impactNames[] = {
-    "Off",         "Firework", "Flashbang", "Rocket blast", "Sparks", "Electric", "Embers",
-    "Blood burst", "Glass",    "Dust",      "Sand",         "Water",  nullptr,
+    "关闭",         "烟花", "闪光弹", "火箭爆炸", "火花", "电击", "余烬",
+    "血爆", "玻璃",    "灰尘",      "沙",         "水",  nullptr,
 };
 constexpr Particle impacts[] = {
     Particle::named("exp_grd_firework", "exp_core"),
@@ -247,56 +247,56 @@ const Setting settings[] = {
 };
 
 constexpr Item aimModeItems[] = {
-    Choice("Slow motion aim", slowAim, slowNames)
+    Choice("慢动作瞄准", slowAim, slowNames)
         .needs(needs<World::slowMotionNeeds>)
-        .about("Slows the game down while you aim with L2, or only while you also shoot"),
-    Toggle("Aim snap", aimSnap)
+        .about("当你用 L2 瞄准时或仅当你射击时减慢游戏速度"),
+    Toggle("自动锁敌", aimSnap)
         .needs(needs<aimbotNeeds>)
-        .about("Turns the camera to the nearest target for a moment when you press L2"),
-    Toggle("Triggerbot", triggerbot)
+        .about("按 L2 时将视角暂时转向最近的目标"),
+    Toggle("自动扳机", triggerbot)
         .needs(needs<cameraRayNeeds, bulletNeeds>)
-        .about("Shoots by itself when you aim at somebody with L2"),
-    Toggle("Night vision while aiming", aimNightVision)
+        .about("当你用 L2 瞄准某人时会自动射击"),
+    Toggle("瞄准时夜视", aimNightVision)
         .needs(needs<effectNeeds>)
-        .about("Goes on when you aim with L2, and off again"),
-    Toggle("Laser sight", laser)
+        .about("当您用 L2 瞄准时亮起，然后再次熄灭"),
+    Toggle("激光瞄准器", laser)
         .needs(needs<cameraRayNeeds, menu::natives::light>)
-        .about("A small light on the place you aim at with L2"),
-    Choice("Laser colour", laserColor, laserNames).partOf(laser).color(laserSample).about("The colour of that light"),
+        .about("L2瞄准的地方有一个小灯"),
+    Choice("激光颜色", laserColor, laserNames).partOf(laser).color(laserSample).about("那光的颜色"),
 };
 
 constexpr Item invisibleWeaponItems[] = {
-    Toggle("Invisible weapon", invisible)
+    Toggle("隐形武器", invisible)
         .needs(needs<menu::natives::pedWeaponVisible>)
-        .about("Only the look: it still shoots"),
+        .about("仅外观：它仍然在拍摄"),
 };
 
 constexpr Item moreBulletItems[] = {
-    Toggle("Tenfold bullets", tenfold)
+    Toggle("十倍子弹", tenfold)
         .needs(needs<shotNeeds, bulletNeeds>)
-        .about("Each shot fires nine more bullets around it"),
-    Toggle("Airstrike gun", airstrike)
+        .about("每次射击都会在周围发射九颗子弹"),
+    Toggle("空袭枪", airstrike)
         .needs(needs<shotNeeds, natives::pedExplosion>)
-        .about("Four rockets fall on the place you shoot, if it is more than 10 m away"),
+        .about("如果距离超过 10 m，四枚火箭会落在您射击的地方"),
 };
 
 constexpr Item impactItems[] = {
-    Choice("Hit effect", impact, impactNames)
+    Choice("命中特效", impact, impactNames)
         .foundBy("impact fx")
         .needs(needs<shotNeeds, particleNeeds, natives::particleStartAt>)
-        .about("An effect where your shots hit; it does no damage"),
-    Toggle("Muzzle fireworks", firework)
+        .about("射击命中的效果；它不会造成任何损害"),
+    Toggle("枪口烟花", firework)
         .needs(needs<shotNeeds, particleNeeds>)
-        .about("Fireworks at your hand with every shot"),
+        .about("每一次射击都在你的手上绽放烟花"),
 };
 
 constexpr Item gunModeItems[] = {
-    Choice("Gun mode", mode, shotModeNames)
+    Choice("武器模式", mode, shotModeNames)
         .needs(needs<shotNeeds, Entity::moveNeeds, addresses::entityObject>)
-        .about("What your shots do; Magnet already works while you aim with L2"),
-    Choice("Magnet pulls", magnetTarget, magnetTargetNames)
+        .about("你的镜头会做什么；当您使用 L2 瞄准时，磁铁已经开始工作"),
+    Choice("磁力吸附", magnetTarget, magnetTargetNames)
         .partOf([] { return mode == static_cast<int32_t>(ShotMode::Magnet); })
-        .about("What comes from up to 60 m to the place you aim at with L2"),
+        .about("从距离 L2 60 m 到您瞄准的地方会发生什么"),
 };
 
 } // namespace

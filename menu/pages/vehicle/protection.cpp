@@ -65,56 +65,56 @@ const Setting settings[] = {
 };
 
 constexpr Item items[] = {
-    Toggle("No visual damage", noDents)
+    Toggle("无外观损伤", noDents)
         .needs(needs<menu::natives::vehicleDents, menu::natives::vehicleSolid, menu::natives::vehicleBreakable,
                      menu::natives::vehicleSolidParts, menu::natives::vehicleSoft>)
-        .about("No dents, and no parts that fall off"),
-    Toggle("Bulletproof tyres", bulletproofTyres)
+        .about("无凹痕，无零件脱落"),
+    Toggle("防弹轮胎", bulletproofTyres)
         .needs(needs<menu::natives::vehicleTyresBurst>)
-        .about("Nothing can burst them"),
-    Toggle("Infinite fuel", infiniteFuel)
+        .about("没有什么可以击碎他们"),
+    Toggle("无限燃油", infiniteFuel)
         .needs(needs<natives::vehicleSetFuel>)
-        .about("The tank or charge never gets empty"),
-    Toggle("Flip upright by itself", autoFlip)
+        .about("油箱或装料永远不会空"),
+    Toggle("自动翻正", autoFlip)
         .foundBy("auto")
         .needs(needs<uprightNeeds>)
-        .about("Puts your vehicle on its wheels when it lies on its side or roof"),
-    Section("When you get in a vehicle"),
-    Toggle("Repair it when I get in", repairsOnEntering)
+        .about("当载具侧放或车顶侧放时，将载具放在车轮上"),
+    Section("进入载具时"),
+    Toggle("上车时修复", repairsOnEntering)
         .needs(needs<Vehicle::repairNeeds>)
-        .about("Every vehicle is as good as new, also one you take from the street"),
-    Toggle("Fill it up when I get in", fillsOnEntering)
+        .about("每辆车都像新的一样，甚至是你从街上买来的"),
+    Toggle("上车时加满", fillsOnEntering)
         .needs(needs<natives::vehicleSetFuel>)
-        .about("A full tank or charge; Infinite fuel keeps it full as you drive"),
-    Toggle("Wash it when I get in", washesOnEntering)
+        .about("充满的油箱或装料；无限燃油让您在驾驶时保持满载"),
+    Toggle("上车时清洗", washesOnEntering)
         .needs(needs<natives::vehicleWash>)
-        .about("Every vehicle you get in is clean"),
+        .about("您乘坐的每辆车都是干净的"),
 };
 
 constexpr Item stealItems[] = {
-    Toggle("Steal locked vehicles", opensLocked)
+    Toggle("偷取上锁载具", opensLocked)
         .foundBy("cars")
         .needs(needs<openNeeds>)
-        .about("Those within 12 m open and start without hacking; Off locks them again"),
-    Toggle("No police tracker", noTracker)
+        .about("12m以内的打开启动无需破解；关闭再次锁定它们"),
+    Toggle("无警察追踪器", noTracker)
         .needs(needs<Vehicle::partNeeds>)
-        .about("The police cannot find the vehicle you drive by its tracker"),
-    Action("Remove trackers nearby", removeNearbyTrackers)
+        .about("警察无法通过追踪器找到您驾驶的载具"),
+    Action("移除附近追踪器", removeNearbyTrackers)
         .needs(needs<Vehicle::partNeeds, nearbyNeeds>)
-        .about("From all vehicles within 150 m, and the one you are in"),
+        .about("来自 150 m 范围内的所有载具以及您所在的载具"),
 };
 
 constexpr Item vehicleGodItems[] = {
-    Toggle("God mode", godMode)
+    Toggle("上帝模式", godMode)
         .needs(needs<natives::entityInvincible>)
-        .about("The vehicle you are in cannot be damaged"),
+        .about("您所在的载具不会被损坏"),
 };
 
 constexpr Item carForcefieldItems[] = {
-    Toggle("Vehicle forcefield", crowd::forcefield)
+    Toggle("载具力场", crowd::forcefield)
         .foundBy("car force field")
         .needs(needs<crowdNeeds>)
-        .about("Vehicles in front of you fly out of the way while you drive"),
+        .about("当您开车时，前方的载具会飞出让路"),
 };
 
 } // namespace
@@ -129,7 +129,7 @@ void repairVehicle(const Vehicle &vehicle) {
 
 const Feature protectionFeature = {.settings = settings, .frame = frame, .events = &events};
 
-const Page protectionPage = {.title = "Protection", .items = items};
+const Page protectionPage = {.title = "保护", .items = items};
 
 const Rows stealRows = stealItems;
 const Rows vehicleGodRows = vehicleGodItems;

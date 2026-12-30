@@ -42,7 +42,7 @@ class Storing {
         if (!isStored || triesLeft_ == 0) {
             triesLeft_ = 0;
             if (stored_ > 0) {
-                showHelp("Your other guns are in your storage.");
+                showHelp("你的其他武器已存入仓库。");
             } else {
                 showProblem("The game did not accept it.");
             }
@@ -99,7 +99,7 @@ void saveLoadout() {
     for (int32_t i = 0; i < places.size(); i++) {
         places[i] = i < carried.size() ? static_cast<uint32_t>(carried[i]) : 0;
     }
-    showHelp("Loadout saved.");
+    showHelp("配置已保存。");
 }
 
 void restoreLoadout() {
@@ -143,36 +143,36 @@ constexpr Setting settings[] = {
 };
 
 constexpr Item items[] = {
-    Action("Remove all weapons", [] { isEmptying = true; })
+    Action("移除所有武器", [] { isEmptying = true; })
         .needs(needs<carriedNeeds, menu::natives::inventoryPutAway, menu::natives::pedRemoveItem>)
-        .about("Your own ones go to storage, the others are gone"),
-    Section("Guns on you"),
-    Toggle("Carry every gun", carryAllGuns)
+        .about("你自己的进入存储，其他的都消失了"),
+    Section("携带武器"),
+    Toggle("携带全部武器", carryAllGuns)
         .needs(needs<addresses::inventoryOf, addresses::entityObject>)
-        .about("No limit to how many guns you carry"),
-    Action("Put my other guns in storage", [] { storing.start(); })
+        .about("携带枪支数量没有限制"),
+    Action("将其他武器存入仓库", [] { storing.start(); })
         .needs(needs<carriedNeeds, menu::natives::inventoryPutAway, natives::pedCurrentWeapon>)
-        .about("All guns of your own, except the one in your hand"),
-    Action("Next gun", equipNext)
+        .about("自己所有的枪，除了手中的那把"),
+    Action("下一把武器", equipNext)
         .needs(needs<carriedNeeds, natives::pedEquipWeapon>)
-        .about("Takes the next one that you carry in your hand"),
-    Section("Loadout"),
-    Action("Save loadout", saveLoadout)
+        .about("拿起您手中的下一个"),
+    Section("配置"),
+    Action("保存配置", saveLoadout)
         .needs(needs<carriedNeeds, natives::pedCurrentWeapon>)
-        .about("Remembers the weapons you carry, also after a restart; replaces the last ones"),
-    Action("Restore loadout", restoreLoadout)
+        .about("记住你携带的武器，重启后也是如此；替换最后一个"),
+    Action("恢复配置", restoreLoadout)
         .needs(needs<Inventory::weaponNeeds, carriedNeeds>)
-        .about("Gives back the saved weapons that you do not have"),
+        .about("返还你没有的已保存武器"),
 };
 
 constexpr Item parachuteItems[] = {
-    Action("Get a parachute", giveParachute)
+    Action("获取降落伞", giveParachute)
         .foundBy("give")
         .needs(needs<Inventory::itemNeeds>)
-        .about("Puts one in your inventory"),
-    Toggle("Infinite parachutes", endlessParachutes)
+        .about("将一个放入您的库存中"),
+    Toggle("无限降落伞", endlessParachutes)
         .needs(needs<Inventory::itemNeeds>)
-        .about("You get a new one when you have none"),
+        .about("当你没有的时候你会得到一个新的"),
 };
 
 } // namespace
@@ -181,6 +181,6 @@ bool carryAllGuns;
 
 const Feature inventoryFeature = {.settings = settings, .init = [] { storing.stop(); }, .frame = frame};
 
-const Page inventoryPage = {.title = "My guns", .items = items};
+const Page inventoryPage = {.title = "我的武器", .items = items};
 
 const Rows parachuteRows = parachuteItems;

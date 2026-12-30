@@ -578,7 +578,7 @@ void sendEvents(const Navigation &navigation) {
 void greetListeners() {
     const uint32_t listeners = box().listeners;
     if (listeners > listenersBefore) {
-        showNotice("An external app is connected");
+        showNotice("已连接外部程序");
     }
     listenersBefore = listeners;
 }

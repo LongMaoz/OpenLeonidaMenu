@@ -25,12 +25,12 @@ bool isSilent;
 int32_t silentShot;
 int32_t field; /* how far from the crosshair a target may be */
 
-constexpr const char *helpNames[] = {"Assist", "Lock on", nullptr};
+constexpr const char *helpNames[] = {"辅助", "锁定", nullptr};
 constexpr IntRange strengthRange = {.min = 1, .max = 10, .step = 1, .initial = 5};
 
-constexpr const char *silentNames[] = {"Hit", "Knock down", nullptr};
+constexpr const char *silentNames[] = {"命中", "击倒", nullptr};
 constexpr int32_t knocksDown = 1;
-constexpr const char *fieldNames[] = {"Everywhere", "5 degrees", "10 degrees", "20 degrees", "45 degrees", nullptr};
+constexpr const char *fieldNames[] = {"任意部位", "5 度", "10 度", "20 度", "45 度", nullptr};
 constexpr float fieldAngles[] = {pi, 5.0F * degree, 10.0F * degree, 20.0F * degree, 45.0F * degree};
 static_assert(count(fieldNames) == count(fieldAngles) + 1, "one name for each angle");
 
@@ -327,54 +327,54 @@ bool needsTarget() {
 }
 
 constexpr Item items[] = {
-    Toggle("Aimbot", isOn).needs(needs<aimbotNeeds>).about("Helps you aim at people while you hold L2"),
-    Choice("Aim help", help, helpNames)
+    Toggle("自瞄", isOn).needs(needs<aimbotNeeds>).about("帮助您在按住 L2 时瞄准人群"),
+    Choice("瞄准辅助", help, helpNames)
         .partOf(isOn)
         .needs(needs<aimbotNeeds>)
-        .about("Assist pulls gently; Lock on stays on one target until the right stick picks another"),
-    Number("Assist strength", strength, strengthRange)
+        .about("辅助轻轻拉动；锁定一个目标，直到右摇杆选择另一个目标"),
+    Number("辅助强度", strength, strengthRange)
         .partOf([] { return isOn && help == static_cast<int32_t>(Help::Assist); })
         .needs(needs<aimbotNeeds>)
-        .about("How hard Assist pulls, and how much it slows the right stick near a target"),
-    Number("Lock on softness", smoothness, smoothRange)
+        .about("Assist 拉动的力度，以及靠近目标时右摇杆的减慢程度"),
+    Number("锁定柔和度", smoothness, smoothRange)
         .shows(lowestIs<"At once">)
         .partOf(locksOn)
         .needs(needs<aimbotNeeds>)
-        .about("Higher turns more slowly to a new target"),
-    Toggle("Lock on to the next after a kill", goesToNext)
+        .about("更高的速度更慢地转向新目标"),
+    Toggle("击杀后锁定下一个", goesToNext)
         .partOf(locksOn)
         .needs(needs<aimbotNeeds>)
-        .about("When off, push the right stick to choose the next one"),
-    Section("Silent aim"),
-    Toggle("Silent aim", isSilent)
+        .about("关闭时，推动右摇杆选择下一个"),
+    Section("静默自瞄"),
+    Toggle("静默自瞄", isSilent)
         .needs(needs<targetNeeds, shotNeeds, bulletNeeds>)
-        .about("Every shot also hits the target closest to the crosshair"),
-    Choice("Silent shots", silentShot, silentNames)
+        .about("每次射击也会击中最接近准星的目标"),
+    Choice("静默射击", silentShot, silentNames)
         .partOf(isSilent)
         .needs(needs<targetNeeds, shotNeeds, Topple::needs>)
-        .about("Hit does damage, Knock down only makes the target fall"),
-    Section("Targets"),
-    Choice("Aim at", targetRules.part, aimPartNames)
+        .about("击中会造成伤害，击倒只会使目标掉落"),
+    Section("目标"),
+    Choice("瞄准部位", targetRules.part, aimPartNames)
         .partOf(needsTarget)
-        .about("The part of the body that the shots go for"),
-    Choice("Area around the crosshair", field, fieldNames)
+        .about("注射的身体部位"),
+    Choice("准星周围范围", field, fieldNames)
         .partOf(needsTarget)
         .withoutPosition()
-        .about("How far from the crosshair a target may be; Assist never looks further than 6 degrees"),
-    Number("Max distance", targetRules.reach, reachRange, " m")
+        .about("目标距离十字线有多远；辅助视线永远不会超过 6 度"),
+    Number("最大距离", targetRules.reach, reachRange, " m")
         .partOf(needsTarget)
-        .about("Whoever is further away is no target"),
-    Toggle("Enemies only", targetRules.enemiesOnly).partOf(needsTarget).about("Only people who attack you"),
-    Toggle("Target police", targetRules.police).partOf(needsTarget).about("Police officers are targets too"),
-    Toggle("Target people in vehicles", targetRules.inVehicles)
+        .about("谁离得远，谁就不是目标"),
+    Toggle("仅敌人", targetRules.enemiesOnly).partOf(needsTarget).about("只有攻击你的人"),
+    Toggle("瞄准警察", targetRules.police).partOf(needsTarget).about("警察也是目标"),
+    Toggle("瞄准车内人员", targetRules.inVehicles)
         .partOf(needsTarget)
-        .about("Drivers and passengers are targets too"),
-    Toggle("Target animals", targetRules.animals).partOf(needsTarget).about("Animals are targets too"),
+        .about("司机和乘客也是目标"),
+    Toggle("瞄准动物", targetRules.animals).partOf(needsTarget).about("动物也是目标"),
 };
 
 constexpr Item steadyAimItems[] = {
-    Toggle("No recoil", noRecoil).needs(needs<recoilNeeds>).about("Shots do not move your aim"),
-    Toggle("No sway", noSway).needs(needs<shakeNeeds>).about("Your aim does not move by itself"),
+    Toggle("无后坐力", noRecoil).needs(needs<recoilNeeds>).about("射击不会移动你的目标"),
+    Toggle("无晃动", noSway).needs(needs<shakeNeeds>).about("你的目标不会自行移动"),
 };
 
 } // namespace
@@ -391,6 +391,6 @@ const Feature aimbotFeature = {
     .frame = frame,
 };
 
-const Page aimbotPage = {.title = "Aimbot", .items = items};
+const Page aimbotPage = {.title = "自瞄", .items = items};
 
 const Rows steadyAimRows = steadyAimItems;

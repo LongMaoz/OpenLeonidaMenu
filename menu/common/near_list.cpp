@@ -98,9 +98,9 @@ void NearList::collect() {
         items_[used++] = rules_.itemFor(row).with(&row).needs(rules_.needs);
     }
     if (rows_.isEmpty()) {
-        items_[used++] = Info("Nothing", [](TextWriter &out) { out.append("near you"); });
+        items_[used++] = Info("无", [](TextWriter &out) { out.append("near you"); });
     }
-    items_[used++] = Action("Look again", [] { opened->collect(); }).needs(rules_.needs).about("Fills this list again");
+    items_[used++] = Action("再看一次", [] { opened->collect(); }).needs(rules_.needs).about("再次填写此列表");
     page_->items = {items_, used};
 }
 

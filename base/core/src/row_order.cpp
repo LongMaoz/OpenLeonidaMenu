@@ -4,8 +4,8 @@ namespace ol {
 
 namespace {
 
-constexpr Item pinnedHeading = Section("Pinned");
-constexpr Item othersHeading = Section("Other rows");
+constexpr Item pinnedHeading = Section("已固定");
+constexpr Item othersHeading = Section("其他行");
 
 } // namespace
 

@@ -221,18 +221,18 @@ void chooseTwerk() {
 /* --- Pages ----------------------------------------------------------------------------------- */
 
 constexpr Item playerItems[] = {
-    Action("Naked", stripMe)
+    Action("裸体", stripMe)
         .needs(needs<Clothes::needs>)
-        .about("Takes off all your clothes; put them back with the row below"),
-    Action("Put clothes back", dressMe)
+        .about("脱掉你所有的衣服；将它们放回下面的行中"),
+    Action("穿回衣服", dressMe)
         .needs(needs<Clothes::needs>)
-        .about("Puts back the clothes you had on before Naked"),
+        .about("把你之前穿的衣服放回去"),
 };
 
 constexpr Item bodyguardItems[] = {
-    Action("Naked", stripBodyguards)
+    Action("裸体", stripBodyguards)
         .needs(needs<Clothes::needs>)
-        .about("Takes off all clothes of every bodyguard you have"),
+        .about("脱掉你所有保镖的所有衣服"),
 };
 
 constexpr Item peopleItems[] = {
@@ -240,34 +240,34 @@ constexpr Item peopleItems[] = {
     nearbyPick::placeItem<pick>,
     nearbyPick::radiusItem,
     nearbyPick::who<pick>,
-    Action("Naked", stripChosen)
+    Action("裸体", stripChosen)
         .needs(needs<nearbyPick::needed, Clothes::needs>)
-        .about("Takes off all clothes of the marked person or of all nearby people"),
-    Action("Strip", stripChosen)
+        .about("脱掉被标记者或附近所有人的所有衣服"),
+    Action("脱衣", stripChosen)
         .needs(needs<nearbyPick::needed, Clothes::needs>)
-        .about("Takes off all clothes of the marked person or of all nearby people"),
-    Toggle("Strip (loop)", stripLoop)
+        .about("脱掉被标记者或附近所有人的所有衣服"),
+    Toggle("持续脱衣", stripLoop)
         .onChange(queueChosenForStripLoop)
         .needs(needs<nearbyPick::needed, Clothes::needs>)
-        .about("Strips them again and again, so they stay undressed"),
-    Action("Twerk", chooseTwerk)
+        .about("一次又一次地剥掉他们的衣服，让他们保持脱光的状态"),
+    Action("电臀舞", chooseTwerk)
         .needs(needs<nearbyPick::needed, nearbyNeeds, clipNeeds>)
-        .about("Plays the Twerk animation on the marked person or on all nearby people"),
+        .about("对标记的人或所有附近的人播放电臀舞动画"),
 };
 
 const Page peoplePage = {
-    .title = "People nearby",
+    .title = "附近人物",
     .items = peopleItems,
     .opened = [](const Page & /*page*/) { pick.open(); },
 };
 
 /* --- Animations ------------------------------------------------------------------------------ */
 
-constexpr Item stopItem = Action("Stop animation", stopClip)
+constexpr Item stopItem = Action("停止动作", stopClip)
                               .needs(needs<natives::pedStopTasks>)
-                              .about("Stops the dance and lets you move again");
+                              .about("停止舞蹈，让你再次动起来");
 
-constexpr Item peopleItem = Submenu("People nearby", peoplePage).icon(icons::person);
+constexpr Item peopleItem = Submenu("附近人物", peoplePage).icon(icons::person);
 
 void openAnimations(const Page & /*page*/) {
     static Catalog catalog;
@@ -302,6 +302,6 @@ void init() {
 
 const Feature adultFeature = {.init = init, .frame = frame};
 
-Page adultAnimationsPage = {.title = "Adult", .opened = openAnimations};
-const Page playerAdultPage = {.title = "Adult", .items = playerItems};
-const Page bodyguardAdultPage = {.title = "Adult (guards)", .items = bodyguardItems};
+Page adultAnimationsPage = {.title = "成人", .opened = openAnimations};
+const Page playerAdultPage = {.title = "成人", .items = playerItems};
+const Page bodyguardAdultPage = {.title = "成人（保镖）", .items = bodyguardItems};

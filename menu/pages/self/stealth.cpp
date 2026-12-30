@@ -52,25 +52,25 @@ constexpr Setting settings[] = {
 constexpr const OffsetId *alphaNeeds = needs<menu::natives::entitySetAlpha, menu::natives::entityResetAlpha>;
 
 constexpr Item invisibleItems[] = {
-    Toggle("Incognito mode", incognito)
+    Toggle("隐匿模式", incognito)
         .needs(needs<incognitoNeeds>)
-        .about("People and police ignore you, and you never get wanted stars"),
-    Toggle("Invisible", invisible)
+        .about("人们和警察忽视你，你永远不会得到通缉的明星"),
+    Toggle("隐身", invisible)
         .needs(alphaNeeds)
-        .about("Only changes how you look; use Incognito mode so that nobody notices you"),
-    Number("How visible", visibility, visibilityRange, "%")
+        .about("只会改变你的外表；使用隐身模式，这样就没有人注意到您"),
+    Number("可见度", visibility, visibilityRange, "%")
         .foundBy("alpha invisibility transparent")
         .partOf(invisible)
         .needs(alphaNeeds)
-        .about("How much of you can still be seen; 0% is nothing"),
+        .about("还能看到多少你的身影； 0%不算什么"),
 };
 
 constexpr Item stepNoiseItems[] = {
-    Number("Noise of my steps", stepNoise, noiseRange, "%")
+    Number("脚步噪音", stepNoise, noiseRange, "%")
         .shows(percentOfNormal)
         .needs(needs<addresses::entityObject, menu::addresses::pedPresence, menu::values::presenceHeard,
                      menu::values::presenceNoise>)
-        .about("How far away others hear you walk and run; 100% is normal, 0% next to nothing"),
+        .about("多远的地方别人就能听到你走路和跑步的声音； 100%是正常的，0%几乎没有"),
 };
 
 } // namespace

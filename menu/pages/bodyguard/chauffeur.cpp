@@ -11,7 +11,7 @@ namespace {
 namespace trip {
 
 constexpr int32_t toWaypoint = 0;
-constexpr const char *names[] = {"To my waypoint", "Around", nullptr};
+constexpr const char *names[] = {"前往导航点", "绕圈", nullptr};
 
 } // namespace trip
 
@@ -27,10 +27,10 @@ constexpr Style styles[] = {
     {.speed = 25.0F, .rules = careful},
     {.speed = 40.0F, .rules = careless},
 };
-constexpr const char *styleNames[] = {"Calm", "Fast", "Reckless", nullptr};
+constexpr const char *styleNames[] = {"平稳", "快速", "鲁莽", nullptr};
 static_assert(count(styleNames) == count(styles) + 1, "one name for each style");
 
-constexpr const char *seatNames[] = {"In front", "In the back", nullptr};
+constexpr const char *seatNames[] = {"前方", "后方", nullptr};
 
 int32_t destinationKind;
 int32_t style;
@@ -283,19 +283,19 @@ constexpr Setting settings[] = {
 };
 
 constexpr Item chauffeurItems[] = {
-    Action("Call a chauffeur", [] { chauffeur.call(); })
+    Action("呼叫司机", [] { chauffeur.call(); })
         .needs(needs<personNeeds, fightNeeds, Person::enterNeeds, Vehicle::seatNeeds, Vehicle::engineNeeds,
                      Entity::removeNeeds, menu::addresses::waypoint, menu::natives::pedSeat, menu::natives::pedDriveTo,
                      menu::natives::pedDriveAround, menu::natives::pedDriverSkill>)
-        .about("Takes the wheel of the vehicle you sit in and drives you"),
-    Choice("Drive me", destinationKind, trip::names)
+        .about("控制您所坐载具的方向盘并驾驶您"),
+    Choice("载我", destinationKind, trip::names)
         .onChange([] { chauffeur.plan(); })
-        .about("For To my waypoint, set one on the map first"),
-    Choice("Driving style", style, styleNames)
+        .about("对于“到我的航点”，请先在地图上设置一个"),
+    Choice("驾驶风格", style, styleNames)
         .onChange([] { chauffeur.plan(); })
-        .about("Reckless goes through red lights and around others"),
-    Choice("My seat", seat, seatNames).about("Where you sit while the chauffeur drives"),
-    Action("Send the chauffeur away", [] { chauffeur.sendAway(); }).about("You take the wheel again"),
+        .about("鲁莽闯红灯并绕过他人"),
+    Choice("我的座位", seat, seatNames).about("司机开车时您坐在哪里"),
+    Action("让司机离开", [] { chauffeur.sendAway(); }).about("你再次掌舵"),
 };
 
 } // namespace

@@ -206,7 +206,7 @@ void removeNearbyTrackers() {
         remove(own);
     }
     if (removed != 0) {
-        showHelp("The trackers are gone.");
+        showHelp("追踪器已移除。");
     } else {
         showProblem("No vehicle near you has a tracker.");
     }

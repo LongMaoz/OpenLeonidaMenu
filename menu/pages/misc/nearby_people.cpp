@@ -129,7 +129,7 @@ void calmDown(const Entity &entity) {
 
 /* --- Weapons --------------------------------------------------------------------------------- */
 
-constexpr const char *weaponNames[] = {"Pistol", "Baseball bat", "Knife", nullptr};
+constexpr const char *weaponNames[] = {"手枪", "棒球棒", "刀", nullptr};
 constexpr Weapon weapons[] = {Weapon::KloseK17, Weapon::BaseballBat, Weapon::CombatKnife};
 static_assert(count(weaponNames) == count(weapons) + 1, "one name for each weapon");
 
@@ -246,52 +246,52 @@ constexpr Item items[] = {
     nearbyPick::placeItem<pick>,
     nearbyPick::radiusItem,
     nearbyPick::who<pick>,
-    Section("What they do"),
+    Section("行为"),
     NearbySwitch::item<coming>("Come to me", needs<nearbyPick::needed, natives::pedWalkTo>)
-        .about("They keep running to you until you switch it off"),
+        .about("他们会一直跑向你，直到你把它关掉"),
     NearbySwitch::item<following>("Follow me", needs<nearbyPick::needed, Person::followNeeds>)
-        .about("They walk with you as friends do"),
+        .about("他们像朋友一样与你同行"),
     action<pick, walkAway>("Walk away", needs<nearbyPick::needed, menu::natives::pedWander>)
-        .about("They go on with their day"),
+        .about("他们继续他们的一天"),
     action<pick, scare>("Run away from me", needs<nearbyPick::needed, menu::natives::pedFlee>),
     action<pick, cower>("Cower", needs<nearbyPick::needed, menu::natives::pedCower>)
-        .about("They hide their head in fear for 10 seconds"),
+        .about("他们害怕地低头10秒"),
     NearbySwitch::item<ducking>("Duck", needs<nearbyPick::needed, menu::natives::pedDuck>)
-        .about("They stay down until you switch it off"),
+        .about("它们会一直保持不动，直到您将其关闭为止"),
     action<pick, attackPlayer>("Attack me", fightItemNeeds),
-    Action("Fight each other", fightEachOther)
+    Action("互相战斗", fightEachOther)
         .needs(fightItemNeeds)
-        .about("The marked one fights with whoever is nearest to you"),
-    action<pick, calmDown>("Calm down", fightItemNeeds).about("Ends a fight and what else you made them do"),
-    Section("Harm"),
+        .about("被标记的人会与离你最近的人战斗"),
+    action<pick, calmDown>("Calm down", fightItemNeeds).about("结束战斗以及你还让他们做什么"),
+    Section("伤害"),
     action<pick, kill>("Kill", needs<nearbyPick::needed, natives::entitySetHealth>),
     action<pick, nearbyActs::explode>("Explode", needs<nearbyPick::needed, natives::pedExplosion>),
     action<pick, nearbyActs::setOnFire>("Set on fire", needs<nearbyActs::burnNeeds>),
     action<pick, nearbyActs::putOut>("Put out the fire", needs<nearbyActs::burnNeeds>),
-    Action("Launch into the sky", [] { pick.each([](const Entity &entity) { launch.start(entity); }); })
+    Action("射向天空", [] { pick.each([](const Entity &entity) { launch.start(entity); }); })
         .needs(needs<nearbyPick::needed, natives::explosion, Entity::velocityNeeds>)
-        .about("They fly up with a bang"),
+        .about("它们“砰”的一声飞了起来"),
     action<pick, knockOver>("Knock over", needs<nearbyPick::needed, Topple::needs>)
-        .about("They fall over and get up again"),
-    Section("Weapons"),
-    Choice("Give a weapon", weapon, weaponNames)
+        .about("他们跌倒并再次站起来"),
+    Section("武器"),
+    Choice("发放武器", weapon, weaponNames)
         .onConfirm([] { pick.each([](const Entity &entity) { armed.give(entity); }); })
         .needs(needs<nearbyPick::needed, Inventory::weaponNeeds>)
-        .about("Cross gives it to them; not to animals"),
+        .about("×键把它给了他们；不给动物"),
     action<pick, takeWeapons>("Take their weapons",
                               needs<nearbyPick::needed, carriedNeeds, menu::natives::pedRemoveItem>)
-        .about("All that they carry"),
-    Section("Switches"),
-    NearbySwitch::item<frozen>("Freeze", needs<nearbyPick::needed, natives::entityFreeze>).about("They cannot move"),
+        .about("他们携带的一切"),
+    Section("开关"),
+    NearbySwitch::item<frozen>("Freeze", needs<nearbyPick::needed, natives::entityFreeze>).about("他们无法移动"),
     NearbySwitch::item<invincible>("Invincible", needs<nearbyPick::needed, Entity::invincibleNeeds>)
-        .about("Nothing hurts them"),
+        .about("没有什么能伤害他们"),
     NearbySwitch::item<invisible>("Invisible", needs<nearbyPick::needed, natives::entityVisible>),
-    Section("Other"),
+    Section("其他"),
     action<pick, bring>("Teleport to me",
                         needs<nearbyPick::needed, natives::entitySetPosition, menu::natives::pedLeaveVehicle>),
-    action<pick, revive>("Revive", needs<nearbyPick::needed, Person::reviveNeeds>).about("The dead stand up again"),
+    action<pick, revive>("Revive", needs<nearbyPick::needed, Person::reviveNeeds>).about("死去的人再次站起来"),
     action<pick, nearbyActs::remove>("Remove", needs<nearbyPick::needed, Entity::removeNeeds>)
-        .about("Takes them out of the world"),
+        .about("带他们走出这个世界"),
 };
 
 void frame() {
@@ -320,7 +320,7 @@ bool stop() {
 const Feature nearbyPeopleFeature = {.init = init, .frame = frame, .stop = stop};
 
 const Page nearbyPeoplePage = {
-    .title = "People near me",
+    .title = "附近人物",
     .items = items,
     .opened = [](const Page & /*page*/) { pick.open(); },
 };

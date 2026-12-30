@@ -11,7 +11,7 @@
  *     constinit SavedList<10> places({.useName = "Go there", .use = goTo, ...});
  *
  *     const Page placesPage = {
- *         .title = "My places",
+ *         .title = "我的地点",
  *         .items = places.rows(),
  *         .opened = [](const Page &) { places.open(); },
  *         .hasFixedRows = true,
@@ -76,7 +76,7 @@ class SavedSlots {
             .thereWhile(isFull)
             .id(id)
             .needs(kind_.useNeeds)
-            .about("Left and right: replace it with what you have now, rename it or clear it");
+            .about("左和右：用你现在拥有的替换它，重命名它或清除它");
     }
 
     constexpr ol::Item saveRow(const Slot &first) const {

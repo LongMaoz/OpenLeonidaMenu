@@ -54,12 +54,12 @@ void change(const Clip &clip) {
         showProblem("Play an animation first.");
     } else if (place < size()) {
         remove(place);
-        showHelp("It is not a favourite any more.");
+        showHelp("已取消收藏。");
     } else if (place == most) {
         showProblem("There is no room for more favourites.");
     } else {
         put(place, clip);
-        showHelp("It is a favourite now.");
+        showHelp("已加入收藏。");
     }
 }
 

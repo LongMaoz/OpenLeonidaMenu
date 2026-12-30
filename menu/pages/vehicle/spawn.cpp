@@ -131,31 +131,31 @@ void openGroups(const Page & /*page*/) {
 }
 
 constexpr Item optionItems[] = {
-    Toggle("Put me in it", spawnInside).foundBy("spawn inside warp").about("You sit in every vehicle that you get"),
-    Toggle("Aircraft start in the air", spawnInAir)
+    Toggle("让我坐进去", spawnInside).foundBy("spawn inside warp").about("您坐在您获得的每辆车中"),
+    Toggle("飞行器空中启动", spawnInAir)
         .foundBy("spawn")
         .needs(needs<natives::entitySetVelocity, natives::vehicleKeepEngine, natives::vehicleStartEngine>)
-        .about("They start 100 m up and already fly; needs Put me in it"),
-    Toggle("Remove the one before", deletePrevious)
+        .about("它们从 100 米高的地方开始飞行；需要把我放进去"),
+    Toggle("移除前一个", deletePrevious)
         .foundBy("delete previous spawn")
-        .about("The last vehicle you got goes away when you get a new one"),
-    Toggle("Random colour", randomStyle)
+        .about("当您获得一辆新车时，您获得的最后一辆车就会消失"),
+    Toggle("随机颜色", randomStyle)
         .needs(needs<Vehicle::partNeeds>)
-        .about("Every vehicle you get has a random colour"),
-    Toggle("Random parts", customised)
+        .about("您获得的每辆车都有随机颜色"),
+    Toggle("随机部件", customised)
         .foundBy("customised customized")
         .needs(needs<Vehicle::partNeeds>)
-        .about("Also a random colour and the best performance"),
-    Toggle("Clean vehicles", isClean)
+        .about("也是随机颜色和最佳性能"),
+    Toggle("清洁载具", isClean)
         .foundBy("cars dirt")
-        .about("No dirt, rust or company logos; ready-made versions keep theirs"),
+        .about("无污垢、铁锈或公司徽标；现成的版本保留其版本"),
 };
 
 constexpr Item deleteSpawnItems[] = {
-    Action("Remove the last one I got", deleteLast)
+    Action("移除我最后获得的载具", deleteLast)
         .foundBy("delete spawned")
         .needs(needs<Entity::removeNeeds>)
-        .about("Not while you sit in it"),
+        .about("不是当你坐在里面的时候"),
 };
 
 } // namespace
@@ -202,8 +202,8 @@ void shootVehicle(VehicleModel model, const Vec3 &from, const Vec3 &velocity) {
 
 const Feature spawnFeature = {.settings = settings, .init = [] { lastSpawned = {}; }};
 
-Page spawnPage = {.title = "All vehicles", .opened = openGroups, .keepsRows = true};
+Page spawnPage = {.title = "所有载具", .opened = openGroups, .keepsRows = true};
 
-const Page spawnOptionsPage = {.title = "When I get one", .items = optionItems};
+const Page spawnOptionsPage = {.title = "获得载具时", .items = optionItems};
 
 const Rows deleteSpawnRows = deleteSpawnItems;

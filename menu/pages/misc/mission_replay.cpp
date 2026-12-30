@@ -47,7 +47,7 @@ void MissionReplay::start(const MissionPart &part) {
     }
     menu::natives::missionFlagClear.call(part_.record, doneFlag);
     pending_[UndoneField] = readPart().isDone() ? 0 : 1;
-    showHelp("The game offers it again. Go to its start.");
+    showHelp("游戏已重新提供该任务，请前往起点。");
 }
 
 void MissionReplay::putBack() {
@@ -72,7 +72,7 @@ void MissionReplay::putBack() {
         switchScript(part_, false);
     }
     forget();
-    showHelp("The mission is as it was.");
+    showHelp("任务已恢复原状。");
 }
 
 /* One that was undone stays pending until it is done again, so that it can be put back. The game goes on offering it
@@ -89,7 +89,7 @@ void MissionReplay::update() {
             switchScript(part, false);
         }
         if (hasRun_) {
-            showHelp("The replay is over.");
+            showHelp("重玩已结束。");
         }
         forget();
     }

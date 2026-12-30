@@ -101,7 +101,7 @@ void choose() {
     if (areKnown(needs<Vehicle::partNeeds>)) {
         saved.save(vehicle);
     }
-    showHelp("This is your personal vehicle now.");
+    showHelp("现在这是你的个人载具。");
 }
 
 void bring() {

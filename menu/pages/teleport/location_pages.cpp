@@ -52,8 +52,8 @@ Places sights;
 
 /* The order of placeKinds */
 constexpr const char *kindNames[] = {
-    "Shops",  "Food & nightlife", "Fun & sport",       "Vehicles & fuel",   "Homes & hotels",
-    "Travel", "City & money",     "Police & no entry", "Industry & sights",
+    "商店",  "美食与夜生活", "娱乐与运动",       "载具与加油站",   "住宅与酒店",
+    "旅行", "城市与金融",     "警察与禁区", "工业与景点",
 };
 constexpr int32_t kindCount = count(kindNames);
 
@@ -104,32 +104,32 @@ void openPlaces(const Page & /*page*/) {
 /* --- Collectibles ---------------------------------------------------------------------------- */
 
 Page cardsPage = {
-    .title = "Cards",
+    .title = "卡牌",
     .opened = [](const Page & /*page*/) { cards.open(cardsPage, cardGroups); },
     .keepsRows = true,
 };
 
-constexpr Item cardsItem = Submenu("Cards", cardsPage).icon(icons::cards).about("All 480 cards, one page for each set");
+constexpr Item cardsItem = Submenu("卡牌", cardsPage).icon(icons::cards).about("全部 480 张卡片，每套一页");
 
 } // namespace
 
 const Feature locationsFeature = {.settings = settings};
 
 const Page locationsPage = {
-    .title = "Places",
+    .title = "地点",
     .items = placeRows.items,
     .opened = openPlaces,
     .hasFixedRows = true,
 };
 
 Page collectiblesPage = {
-    .title = "Collectibles",
+    .title = "收集品",
     .opened = [](const Page & /*page*/) { collectibles.open(collectiblesPage, collectibleGroups, &cardsItem); },
     .keepsRows = true,
 };
 
 Page sightsPage = {
-    .title = "Jumps & sights",
+    .title = "跳跃与景点",
     .opened = [](const Page & /*page*/) { sights.open(sightsPage, sightGroups); },
     .keepsRows = true,
 };

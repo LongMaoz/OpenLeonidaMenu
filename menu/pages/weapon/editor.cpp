@@ -413,7 +413,7 @@ QuickSlot reticleSlot;
 QuickSlot signatureSlot;
 QuickSlot attachmentSlots[mostAttachments];
 
-constexpr Item noGun[] = {Info("Hold a gun to change it", nullptr)};
+constexpr Item noGun[] = {Info("手持武器即可修改", nullptr)};
 
 /* --- Attachments ----------------------------------------------------------------------------- */
 
@@ -507,7 +507,7 @@ void collectAttachments() {
 }
 
 Page attachmentsPage = {
-    .title = "Attachments",
+    .title = "配件",
     .items = noGun,
     .opened =
         [](const Page & /*page*/) {
@@ -548,7 +548,7 @@ void writeListed() {
     const auto marked = [](const Item &item, bool isWorn) {
         return isWorn ? item.icon(icons::check, colors::green) : item;
     };
-    listedItems[0] = marked(Action("None", takeOffListed).needs(needs<Gun::partNeeds>), !worn);
+    listedItems[0] = marked(Action("无", takeOffListed).needs(needs<Gun::partNeeds>), !worn);
     for (int32_t i = 0; i < listed.size(); i++) {
         const Option &option = listed[i];
         listedItems[i + 1] =
@@ -566,13 +566,13 @@ void openListed(Page &page, const Slot &slot) {
 }
 
 Page camoPage = {
-    .title = "Camo",
+    .title = "迷彩",
     .items = noGun,
     .opened = [](const Page & /*page*/) { openListed(camoPage, camo); },
 };
 
 Page woodPage = {
-    .title = "Wood",
+    .title = "木纹",
     .items = noGun,
     .opened = [](const Page & /*page*/) { openListed(woodPage, wood); },
 };
@@ -644,13 +644,13 @@ void openSurfaces(Page &page, int32_t first) {
 }
 
 Page coloursPage = {
-    .title = "Colours",
+    .title = "颜色",
     .items = noGun,
     .opened = [](const Page & /*page*/) { openSurfaces(coloursPage, 0); },
 };
 
 Page finishesPage = {
-    .title = "Finishes",
+    .title = "涂装",
     .items = noGun,
     .opened = [](const Page & /*page*/) { openSurfaces(finishesPage, surfaceCount); },
 };
@@ -701,32 +701,32 @@ Item editorItems[12];
 List<const Item> writeEditor() {
     int32_t used = 0;
     const auto add = [&used](const Item &item) { editorItems[used++] = item; };
-    add(Info("Weapon", writeGunName));
-    add(Submenu("Attachments", attachmentsPage).icon(icons::gun));
+    add(Info("武器", writeGunName));
+    add(Submenu("配件", attachmentsPage).icon(icons::gun));
     if (bench.has(camo.slot)) {
-        add(wornNames[count(surfaces)].showOn(Submenu("Camo", camoPage).icon(icons::brush), camo));
+        add(wornNames[count(surfaces)].showOn(Submenu("迷彩", camoPage).icon(icons::brush), camo));
     }
     if (layoutSlot.show(WeaponSlot::CamoLayout, "Camo layout")) {
-        add(layoutSlot.item().about("How much of the gun the camo covers"));
+        add(layoutSlot.item().about("迷彩覆盖了枪的多少部分"));
     }
-    add(Submenu("Colours", coloursPage).icon(icons::brush));
-    add(Submenu("Finishes", finishesPage).icon(icons::brush));
+    add(Submenu("颜色", coloursPage).icon(icons::brush));
+    add(Submenu("涂装", finishesPage).icon(icons::brush));
     if (bench.has(wood.slot)) {
-        add(wornNames[count(surfaces) + 1].showOn(Submenu("Wood", woodPage).icon(icons::brush), wood));
+        add(wornNames[count(surfaces) + 1].showOn(Submenu("木纹", woodPage).icon(icons::brush), wood));
     }
     if (reticleSlot.show(WeaponSlot::Reticle, "Reticle")) {
-        add(reticleSlot.item().about("The mark in the middle of the sight"));
+        add(reticleSlot.item().about("视线中间的标记"));
     }
     if (signatureSlot.show(findSignatureSlot(), "Signature")) {
         add(signatureSlot.item());
     }
-    add(Action("Reset look", resetLook).needs(needs<Gun::partNeeds>).about("Takes off camo, colours and finishes"));
-    add(Action("Fully equip", equipFully)
+    add(Action("重置外观", resetLook).needs(needs<Gun::partNeeds>).about("脱掉迷彩、颜色和饰面"));
+    add(Action("全部配件", equipFully)
             .needs(needs<Gun::partNeeds>)
-            .about("Puts an attachment in every empty place, and changes the magazine"));
-    add(Action("Gold plating", plateWithGold)
+            .about("在每个空的地方放一个附件，并更换杂志"));
+    add(Action("镀金", plateWithGold)
             .needs(needs<Gun::partNeeds>)
-            .about("Gold on every part of the gun that can have it"));
+            .about("枪上每个可以拥有它的部分都有金色"));
     return {editorItems, used};
 }
 
@@ -738,7 +738,7 @@ void openEditor() {
 } // namespace
 
 Page editorPage = {
-    .title = "Customize a gun",
+    .title = "改装武器",
     .items = noGun,
     .opened = [](const Page & /*page*/) { editGuns(editorPage, Workbench::heldGun); },
 };

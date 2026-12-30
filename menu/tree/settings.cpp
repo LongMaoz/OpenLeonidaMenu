@@ -11,29 +11,29 @@ namespace {
 constexpr Part buttonsParts[] = {
     buttonRows,
 };
-Page buttonsPage = {.title = "Buttons"};
+Page buttonsPage = {.title = "按键"};
 
 constexpr Part connectionsParts[] = {
     connectionRows,
 };
-Page connectionsPage = {.title = "Connections"};
+Page connectionsPage = {.title = "连接"};
 
 constexpr Part settingsParts[] = {
     allOffRows,
-    Section("Look"),
+    Section("外观"),
     lookSettingRows,
-    Section("Buttons"),
-    Submenu("Buttons", buttonsPage).about("What opens the menu, and what each button does"),
+    Section("按键"),
+    Submenu("按键", buttonsPage).about("什么打开菜单以及每个按钮的作用"),
     shortcutRows,
-    Section("More"),
+    Section("更多"),
     slowMenuRows,
-    Submenu("Connections", connectionsPage).about("Other apps and controllers that may use the menu"),
-    Submenu("About", aboutPage).about("The version of the menu and of the game"),
+    Submenu("连接", connectionsPage).about("可能使用菜单的其他应用程序和手柄"),
+    Submenu("关于", aboutPage).about("菜单和游戏的版本"),
 };
 
 } // namespace
 
-Page settingsTree = {.title = "Settings", .note = writeMenuVersion};
+Page settingsTree = {.title = "设置", .note = writeMenuVersion};
 
 namespace {
 

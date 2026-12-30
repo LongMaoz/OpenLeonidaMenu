@@ -191,7 +191,7 @@ constexpr int32_t slotCount = [] {
     return all;
 }();
 
-constexpr Item noClothes[] = {Info("Nothing in the shops for this character", nullptr)};
+constexpr Item noClothes[] = {Info("商店里没有该角色的物品", nullptr)};
 
 Page groupPages[count(groups)];
 Page slotPages[slotCount]; /* of all groups, one after the other */
@@ -317,10 +317,10 @@ class TieChoice {
     }
 
     [[nodiscard]] Item item() {
-        return Choice("Tie", number_, LentTies::names())
+        return Choice("领带", number_, LentTies::names())
             .withoutPosition()
             .needs(needs<Clothes::needs, outfitNeeds>)
-            .about("Goes with a shirt. It takes a moment to load");
+            .about("搭配衬衫。加载需要一点时间");
     }
 
     void frame() {
@@ -421,7 +421,7 @@ void removeTattoos() {
 }
 
 Page tattoosPage = {
-    .title = "Tattoos",
+    .title = "纹身",
     .items = noClothes,
     .opened =
         [](const Page & /*page*/) {
@@ -435,7 +435,7 @@ Page tattoosPage = {
                 };
                 tattooKinds[used++] = Submenu(areas[i].label, areaPages[i]);
             }
-            tattooKinds[used++] = Action("Remove all tattoos", removeTattoos).needs(needs<Clothes::needs>);
+            tattooKinds[used++] = Action("移除所有纹身", removeTattoos).needs(needs<Clothes::needs>);
             tattoosPage.items = {tattooKinds, used};
         },
 };
@@ -501,7 +501,7 @@ template <typename Test> List<ClothesPiece> wornPieces(Test test) {
 }
 
 Page wornPage = {
-    .title = "Take off",
+    .title = "脱下",
     .items = noClothes,
     .opened =
         [](const Page & /*page*/) {
@@ -760,7 +760,7 @@ constinit SavedList<count(outfits)> outfitList({
 });
 
 constexpr Page savedOutfitsPage = {
-    .title = "My outfits",
+    .title = "我的服装",
     .items = outfitList.rows(),
     .opened = [](const Page & /*page*/) { outfitList.open(); },
     .hasFixedRows = true,
@@ -768,7 +768,7 @@ constexpr Page savedOutfitsPage = {
 
 /* --- A new outfit every few seconds ---------------------------------------------------------- */
 
-constexpr const char *surpriseNames[] = {"Off", "5 seconds", "10 seconds", "30 seconds", "60 seconds", nullptr};
+constexpr const char *surpriseNames[] = {"关闭", "5 秒", "10 秒", "30 秒", "60 秒", nullptr};
 constexpr float surpriseSeconds[] = {0.0F, 5.0F, 10.0F, 30.0F, 60.0F};
 static_assert(count(surpriseNames) == count(surpriseSeconds) + 1, "one name for each time");
 
@@ -901,21 +901,21 @@ template <int32_t index> constexpr Item groupItem() {
 }
 
 constexpr Item randomOutfitItems[] = {
-    who::forEverybody(Action("Random outfit", [] { who::isPlayer() ? wearRandomOutfit() : randomOthers.start(); })
+    who::forEverybody(Action("随机服装", [] { who::isPlayer() ? wearRandomOutfit() : randomOthers.start(); })
                           .needs(clothesNeeds)
-                          .about("Any clothes from the shops, from head to toe")),
-    who::forEverybody(Action("Undo last change", fitting::undo)
+                          .about("商店里的任何衣服，从头到脚")),
+    who::forEverybody(Action("撤销上次更改", fitting::undo)
                           .needs(clothesNeeds)
-                          .about("Puts back on what was worn before the last change")),
+                          .about("恢复上次更换前所穿的衣服")),
 };
 
 constexpr Item othersOutfitItems[] = {
-    who::forOthers(Action("Their own clothes", giveBackOwnClothes)
+    who::forOthers(Action("各自原本服装", giveBackOwnClothes)
                        .needs(needs<Clothes::needs, outfitNeeds>)
-                       .about("Gives back all that they wore before you changed anything")),
-    who::forOthers(Action("Look like me", makeOthersLookLikeMe)
+                       .about("归还你改变任何东西之前他们穿的所有衣服")),
+    who::forOthers(Action("外观与我相同", makeOthersLookLikeMe)
                        .needs(needs<Clothes::needs, Lookalike::needs>)
-                       .about("Gives them your body and clothes")),
+                       .about("给他们你的身体和衣服")),
 };
 
 constexpr Item hairItems[] = {
@@ -923,25 +923,25 @@ constexpr Item hairItems[] = {
 };
 
 constexpr Item tattooItems[] = {
-    who::forEverybody(Submenu("Tattoos", tattoosPage)
+    who::forEverybody(Submenu("纹身", tattoosPage)
                           .icon(icons::named("blip_store_tattoo"))
                           .needs(clothesNeeds)
-                          .about("All tattoos of the game, by part of the body")),
+                          .about("游戏中所有纹身，按身体部位划分")),
 };
 
 constexpr Item outfitOptionItems[] = {
-    who::forPlayer(Toggle("Lock outfit", lock.isOn())
+    who::forPlayer(Toggle("锁定服装", lock.isOn())
                        .needs(clothesNeeds)
-                       .about("Puts your clothes back on when the game changes them, such as after a mission")),
-    who::forPlayer(Choice("Random outfit every", surprises.chosen(), surpriseNames)
+                       .about("当游戏改变衣服时，例如在执行任务后，将衣服重新穿上")),
+    who::forPlayer(Choice("随机换装间隔", surprises.chosen(), surpriseNames)
                        .withoutPosition()
                        .needs(clothesNeeds)
-                       .about("Changes your clothes again and again; Off gives back what you wore before")),
+                       .about("一次又一次地换衣服； Off 返还你之前穿的衣服")),
     who::forPlayer(wardrobeCamItem),
 };
 
 constexpr Item clothesItems[] = {
-    who::forPlayer(Submenu("Take off", wornPage).needs(clothesNeeds).about("Shows what you wear; Cross takes it off")),
+    who::forPlayer(Submenu("脱下", wornPage).needs(clothesNeeds).about("显示你的穿着；×键把它脱下来")),
     groupItem<2>(),
     groupItem<3>(),
     groupItem<4>(),
@@ -951,16 +951,16 @@ constexpr Item clothesItems[] = {
 
 constexpr Item faceItems[] = {
     groupItem<faceGroup>(),
-    who::forPlayer(Submenu("Shape of the face", faceEditorPage)
+    who::forPlayer(Submenu("脸型", faceEditorPage)
                        .icon(icons::person)
-                       .about("The size of the head and the ears, and your skin tone")),
+                       .about("头部和耳朵的大小以及肤色")),
 };
 
 constexpr Item savedOutfitItems[] = {
-    who::forEverybody(Submenu("My outfits", savedOutfitsPage)
+    who::forEverybody(Submenu("我的服装", savedOutfitsPage)
                           .foundBy("saved")
                           .needs(clothesNeeds)
-                          .about("Up to 20 outfits, kept in the settings of the menu")),
+                          .about("多达 20 套服装，保存在菜单设置中")),
 };
 
 void init() {

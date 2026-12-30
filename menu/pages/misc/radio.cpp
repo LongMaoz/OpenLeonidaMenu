@@ -149,37 +149,37 @@ void readStations() {
 constexpr const OffsetId *tuneNeeds = needs<radioNeeds>;
 
 constexpr Item items[] = {
-    Section("Now playing"),
-    Choice("Station", stationChoice, names)
+    Section("正在播放"),
+    Choice("电台", stationChoice, names)
         .onChange(tune)
         .onConfirm(tune)
         .needs(tuneNeeds)
-        .about("The station that plays now; left and right change it"),
-    Info("Song", writeSong<menu::natives::radioSongTitle>).needs(needs<radioNeeds, menu::natives::radioSongTitle>),
-    Info("Artist", writeSong<menu::natives::radioSongArtist>).needs(needs<radioNeeds, menu::natives::radioSongArtist>),
-    Info("Time", writeTime).needs(needs<radioNeeds, menu::natives::radioSongTime, menu::natives::radioSongLength>),
-    Action("Next song", skipSong).needs(needs<radioNeeds, skipNeeds>).about("Skips the rest of this one"),
-    Action("Next station", [] { tuneBeside(1); }).needs(tuneNeeds),
-    Action("Previous station", [] { tuneBeside(-1); }).needs(tuneNeeds),
-    Action("Radio off", switchOff).needs(tuneNeeds).about("Also switches Radio on foot off"),
-    Section("Songs"),
-    Submenu("Songs of this station", stationSongsPage)
+        .about("现在播放的电台；向左和向右改变它"),
+    Info("歌曲", writeSong<menu::natives::radioSongTitle>).needs(needs<radioNeeds, menu::natives::radioSongTitle>),
+    Info("歌手", writeSong<menu::natives::radioSongArtist>).needs(needs<radioNeeds, menu::natives::radioSongArtist>),
+    Info("时间", writeTime).needs(needs<radioNeeds, menu::natives::radioSongTime, menu::natives::radioSongLength>),
+    Action("下一首", skipSong).needs(needs<radioNeeds, skipNeeds>).about("跳过本节的其余部分"),
+    Action("下一个电台", [] { tuneBeside(1); }).needs(tuneNeeds),
+    Action("上一个电台", [] { tuneBeside(-1); }).needs(tuneNeeds),
+    Action("关闭电台", switchOff).needs(tuneNeeds).about("还可以关闭步行收音机"),
+    Section("歌曲"),
+    Submenu("本电台歌曲", stationSongsPage)
         .needs(needs<radioNeeds, songNeeds>)
-        .about("Choose a song to play it now"),
-    Submenu("Songs of all stations", allSongsPage)
+        .about("选择一首歌曲立即播放"),
+    Submenu("所有电台歌曲", allSongsPage)
         .needs(needs<radioNeeds, songNeeds>)
-        .about("By the first letter of the artist; the radio changes to its station"),
-    Submenu("My music", myMusicPage).needs(needs<myMusicNeeds>).about("Your own songs from a folder on the console"),
-    Section("Options"),
-    Toggle("Radio on foot", radioOnFoot).needs(needs<onFootNeeds>).about("The radio plays on when you get out"),
-    Choice("Station in every vehicle", everyCarStation, everyCarNames)
+        .about("通过艺术家的第一个字母；收音机更换电台"),
+    Submenu("我的音乐", myMusicPage).needs(needs<myMusicNeeds>).about("控制台文件夹中您自己的歌曲"),
+    Section("选项"),
+    Toggle("步行时开启电台", radioOnFoot).needs(needs<onFootNeeds>).about("当你出去时收音机会继续播放"),
+    Choice("每辆载具自动开电台", everyCarStation, everyCarNames)
         .onChange(changeEveryCar)
         .needs(needs<everyCarNeeds>)
-        .about("All vehicles within 150 m play it; you can still change it"),
-    Number("Radio volume", radioVolume, radioVolumeRange, "%")
+        .about("150m内所有载具都播放；你仍然可以改变它"),
+    Number("电台音量", radioVolume, radioVolumeRange, "%")
         .shows(percentOfNormal)
         .needs(needs<SoundVolume::needs>)
-        .about("How loud the radio is; 100% is normal"),
+        .about("收音机的声音有多大； 100%是正常的"),
 };
 
 constexpr Setting settings[] = {
@@ -272,7 +272,7 @@ const Feature radioFeature = {
 };
 
 const Page radioPage = {
-    .title = "Radio & my music",
+    .title = "电台与我的音乐",
     .items = items,
     .opened = [](const Page & /*page*/) { readStations(); },
     .hasFixedRows = true,

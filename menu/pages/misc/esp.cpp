@@ -24,10 +24,10 @@ int32_t thickness; /* on the stage */
 int32_t range;     /* metres */
 int32_t mostMarks = 1;
 
-constexpr const char *lineNames[] = {"Off", "From the top", "From the middle", "From the bottom", nullptr};
+constexpr const char *lineNames[] = {"关闭", "从顶部", "从中间", "从底部", nullptr};
 
 constexpr const char *colorNames[] = {
-    "By kind", "Friend or enemy", "White", "Red", "Green", "Blue", "Yellow", "Pink", nullptr,
+    "按类别", "敌友", "白色", "红色", "绿色", "蓝色", "黄色", "粉色", nullptr,
 };
 constexpr uint32_t colors[] = {
     0xF2F2F2, 0xFF4040, 0x40E060, 0x4090FF, 0xFFD040, 0xFF60C0,
@@ -247,54 +247,54 @@ bool marksSomething() {
 }
 
 constexpr Item items[] = {
-    Toggle("People", markPeople).needs(markNeeds).about("You see where they are, also behind walls"),
-    Toggle("Animals", markAnimals).needs(markNeeds).about("You see where they are, also behind walls"),
-    Toggle("Vehicles", markVehicles)
+    Toggle("人物", markPeople).needs(markNeeds).about("你看到他们在哪里，也在墙后面"),
+    Toggle("动物", markAnimals).needs(markNeeds).about("你看到他们在哪里，也在墙后面"),
+    Toggle("载具", markVehicles)
         .foundBy("cars")
         .needs(markNeeds)
-        .about("You see where they are, also behind walls"),
-    Toggle("The dead too", markDead)
+        .about("你看到他们在哪里，也在墙后面"),
+    Toggle("包括死者", markDead)
         .partOf(marksSomething)
         .needs(markNeeds)
-        .about("Also marks people and animals that are dead"),
-    Number("How far", range, rangeRange, " m").partOf(marksSomething).about("Nobody further away is marked"),
-    Number("How many at once", mostMarks, mostRange)
+        .about("也标记已死亡的人和动物"),
+    Number("距离", range, rangeRange, " m").partOf(marksSomething).about("更远的地方没有人被标记"),
+    Number("单次数量", mostMarks, mostRange)
         .partOf(marksSomething)
-        .about("Only the nearest ones are marked; fewer is better for the frame rate"),
-    Section("What to draw"),
-    Toggle("Boxes", showBoxes).partOf(marksSomething).needs(barNeeds).about("A box around each one"),
-    Toggle("Skeletons", showSkeletons)
-        .partOf(marksSomething)
-        .needs(needs<skeletonNeeds>)
-        .about("Only for the 8 nearest ones"),
-    Toggle("Circle around the head", showHeads)
+        .about("仅标记最近的；帧率越少越好"),
+    Section("显示内容"),
+    Toggle("方框", showBoxes).partOf(marksSomething).needs(barNeeds).about("每个人周围都有一个盒子"),
+    Toggle("骨骼", showSkeletons)
         .partOf(marksSomething)
         .needs(needs<skeletonNeeds>)
-        .about("Only for the 8 nearest ones"),
-    Choice("Lines to them", linesFrom, lineNames)
+        .about("仅适用于最近的 8 个"),
+    Toggle("头部圆圈", showHeads)
+        .partOf(marksSomething)
+        .needs(needs<skeletonNeeds>)
+        .about("仅适用于最近的 8 个"),
+    Choice("连线", linesFrom, lineNames)
         .partOf(marksSomething)
         .needs(barNeeds)
-        .about("Where on the screen the lines start"),
-    Toggle("Health", showHealth)
+        .about("线条在屏幕上的起始位置"),
+    Toggle("生命值", showHealth)
         .partOf(marksSomething)
         .needs(needs<screenBoxNeeds, natives::entityHealth, natives::pedMaxHealth>)
-        .about("A bar that shows how much health they have"),
-    Toggle("Names and distances", showLabels)
+        .about("显示他们的生命值状况的条形图"),
+    Toggle("名称与距离", showLabels)
         .partOf(marksSomething)
-        .about("Only for the 8 nearest ones; names only for vehicles"),
-    Toggle("Weapon in their hands", showWeapons)
+        .about("只针对最近的8个；仅用于载具的名称"),
+    Toggle("手持武器", showWeapons)
         .partOf(marksSomething)
         .needs(needs<Inventory::weaponNeeds>)
-        .about("Only for the 8 nearest ones"),
-    Section("Look"),
-    Choice("Colour", color, colorNames)
+        .about("仅适用于最近的 8 个"),
+    Section("外观"),
+    Choice("颜色", color, colorNames)
         .partOf(marksSomething)
         .color(chosenColor)
-        .about("By kind: another colour for people, animals and vehicles"),
-    Number("Thickness", thickness, thicknessRange)
+        .about("按种类：人、动物和载具的另一种颜色"),
+    Number("粗细", thickness, thicknessRange)
         .partOf(marksSomething)
         .needs(barNeeds)
-        .about("Of the boxes and lines"),
+        .about("盒子和线条"),
 };
 
 } // namespace

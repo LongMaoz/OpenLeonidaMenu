@@ -87,7 +87,7 @@ uint32_t colorOf(int32_t rate) {
 
 /* --- Temperatures and the fan ----------------------------------------------------------------- */
 
-constexpr const char *degreeNames[] = {"Celsius", "Fahrenheit", nullptr};
+constexpr const char *degreeNames[] = {"摄氏度", "华氏度", nullptr};
 
 /* From where on a value is a bit high, and too high. */
 struct Limits {
@@ -255,17 +255,17 @@ constexpr Setting settings[] = {
 constexpr auto policeNeeds = needs<natives::wantedLevel, menu::natives::policeActive, menu::natives::policeHiddenTime>;
 
 constexpr Item items[] = {
-    Toggle("FPS", showRate).about("How many pictures the game shows in each second"),
-    Toggle("Frame time", showFrameTime).about("How many milliseconds the game needs for one picture"),
-    Toggle("CPU temperature", showCpu).about("How warm the processor of the console is"),
-    Toggle("GPU temperature", showChip).about("How warm the whole chip is that has the graphics in it"),
-    Toggle("Fan speed", showFan).about("How fast the fan of the console turns"),
-    Toggle("Police status", showPolice)
+    Toggle("FPS", showRate).about("游戏每秒显示多少张图片"),
+    Toggle("帧时间", showFrameTime).about("游戏一张图片需要多少毫秒"),
+    Toggle("CPU 温度", showCpu).about("控制台处理器的温度有多高"),
+    Toggle("GPU 温度", showChip).about("包含图形的整个芯片有多热"),
+    Toggle("风扇转速", showFan).about("控制台风扇转多快"),
+    Toggle("警察状态", showPolice)
         .needs(policeNeeds)
-        .about("Tells you if the police chase you or search for you, and for how long"),
-    Choice("Temperature unit", degreeUnit, degreeNames)
+        .about("告诉您警察是否追捕或搜查您，以及持续多长时间"),
+    Choice("温度单位", degreeUnit, degreeNames)
         .partOf([] { return showCpu || showChip; })
-        .about("For the temperatures on the screen"),
+        .about("对于屏幕上的温度"),
 };
 
 } // namespace
@@ -284,4 +284,4 @@ const Feature overlayFeature = {
         },
 };
 
-const Page overlayPage = {.title = "Numbers on the screen", .items = items};
+const Page overlayPage = {.title = "屏幕数值", .items = items};

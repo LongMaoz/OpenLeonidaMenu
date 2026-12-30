@@ -6,8 +6,8 @@
  * Pages whose rows come from several features. A feature has its rows in groups, and a file in tree/ puts the groups on
  * pages:
  *
- *     constexpr Part jumpParts[] = {superJumpRows, Section("In the air"), airDashRows, Submenu("Flying", flyingPage)};
- *     Page jumpPage = {.title = "Jump"};
+ *     constexpr Part jumpParts[] = {superJumpRows, Section("空中"), airDashRows, Submenu("飞行", flyingPage)};
+ *     Page jumpPage = {.title = "跳跃"};
  *     constexpr ArrangedPage pages[] = {{jumpPage, jumpParts}};
  *     const ArrangedPages jumpPages = pages;
  */

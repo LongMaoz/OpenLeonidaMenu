@@ -63,7 +63,7 @@ const VehicleInfo *infoOf(const OwnedVehicle &vehicle) {
 /* --- Those on the map ------------------------------------------------------------------------ */
 
 enum Way : uint8_t { Bring, GoTo };
-constexpr const char *wayNames[] = {"Bring it", "Go to it", nullptr};
+constexpr const char *wayNames[] = {"取来", "前往", nullptr};
 
 struct MarkedVehicle {
     GameMark mark;
@@ -203,7 +203,7 @@ void addThoseOnMap() {
         }
     }
     if (marked.size() == 0) {
-        rows.add(Info("The map shows none", nullptr));
+        rows.add(Info("地图上未显示", nullptr));
         return;
     }
     findWhichIsWhich();
@@ -214,7 +214,7 @@ void addThoseOnMap() {
                      .withoutPosition()
                      .onConfirm(use)
                      .with(&each)
-                     .about("Left and right choose whether it comes to you or you go to it"));
+                     .about("左右选择是它来找你还是你去它"));
     }
 }
 
@@ -237,21 +237,21 @@ void addThoseInGarage() {
             rows.add(Action(nameOf(vehicle), callOut)
                          .with(&vehicle)
                          .needs(needs<deliveryNeeds>)
-                         .about("Cross has it delivered to you for free, like a call with your phone"));
+                         .about("Cross 免费为您提供服务，就像用您的手机拨打电话一样"));
         } else {
             rows.add(Info(nameOf(vehicle), nullptr));
         }
     }
     if (parked.size() == 0) {
-        rows.add(Info("The garage is empty", nullptr));
+        rows.add(Info("车库为空", nullptr));
     }
 }
 
 void fillRows() {
     rows.clear();
-    rows.add(Section("On the map"));
+    rows.add(Section("在地图上"));
     addThoseOnMap();
-    rows.add(Section("In the garage"));
+    rows.add(Section("在车库"));
     addThoseInGarage();
     ownedVehiclesPage.items = rows;
 }
@@ -352,6 +352,6 @@ const char *nameOf(const OwnedVehicle &vehicle) {
     return info ? nameOf(*info) : gameText(vehicle.nameKey);
 }
 
-Page ownedVehiclesPage = {.title = "Garage", .opened = open};
+Page ownedVehiclesPage = {.title = "车库", .opened = open};
 
 const Feature ownedVehiclesFeature = {.frame = refresh};

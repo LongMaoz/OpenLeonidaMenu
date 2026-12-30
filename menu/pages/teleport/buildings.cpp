@@ -190,9 +190,9 @@ constexpr Events events = {
     .playerDied = [] { visit.cancel(); },
 };
 
-constexpr Item leaveItem = Action("Back outside", leave)
+constexpr Item leaveItem = Action("返回外部", leave)
                                .needs(needs<BuildingVisit::needs>)
-                               .about("Brings you back to where you were before you went in");
+                               .about("带您回到进入之前的位置");
 
 constexpr Catalog buildings = {
     .groups = groups,
@@ -215,7 +215,7 @@ const Feature buildingsFeature = {
 };
 
 Page buildingsPage = {
-    .title = "Inside buildings",
+    .title = "建筑内部",
     .opened = [](const Page & /*page*/) { buildings.open(buildingsPage); },
     .keepsRows = true,
 };

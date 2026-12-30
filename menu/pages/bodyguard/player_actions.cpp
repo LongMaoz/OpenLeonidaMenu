@@ -13,7 +13,7 @@ namespace walk {
 constexpr int32_t off = 0;
 constexpr int32_t slow = 1;
 constexpr int32_t wander = 3;
-constexpr const char *names[] = {"Off", "Walk", "Run", "Wander", nullptr};
+constexpr const char *names[] = {"关闭", "行走", "奔跑", "闲逛", nullptr};
 
 } // namespace walk
 
@@ -67,7 +67,7 @@ void frame() {
     }
     if ((Player::current().position() - destination).horizontalLength() < arrived) {
         stop();
-        showHelp("You have arrived.");
+        showHelp("你已到达。");
     }
 }
 
@@ -78,11 +78,11 @@ void reset() {
 
 constexpr Item walkToWaypointItems[] = {
     who::forPlayer(
-        Choice("Walk me to waypoint", choice, walk::names)
+        Choice("带我前往导航点", choice, walk::names)
             .onChange(changeWalk)
             .needs(
                 needs<natives::pedWalkTo, menu::natives::pedWander, natives::pedStopTasks, menu::addresses::waypoint>)
-            .about("Your character goes there without you; Wander just walks around")),
+            .about("你的角色去那里时没有你；闲逛只是四处走走")),
 };
 
 } // namespace

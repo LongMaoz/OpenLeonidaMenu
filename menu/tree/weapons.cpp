@@ -12,45 +12,45 @@ constexpr Part aimParts[] = {
     crosshairRows,
     invisibleWeaponRows,
 };
-Page aimPage = {.title = "Aim & sight"};
+Page aimPage = {.title = "瞄准与准星"};
 
 constexpr Part bulletsParts[] = {
-    bulletRows, moreBulletRows, Section("Effects"), impactRows, quietExplosionRows,
+    bulletRows, moreBulletRows, Section("效果"), impactRows, quietExplosionRows,
 };
-Page bulletsPage = {.title = "Bullets & damage"};
+Page bulletsPage = {.title = "子弹与伤害"};
 
 constexpr Part funGunsParts[] = {
     gunModeRows,
     shootThingsRows,
-    Section("Gravity gun"),
+    Section("重力枪"),
     gravityGunRows,
 };
-Page funGunsPage = {.title = "Fun guns"};
+Page funGunsPage = {.title = "趣味武器"};
 
 constexpr Part punchesParts[] = {
     punchRows,
 };
-Page punchesPage = {.title = "Punches"};
+Page punchesPage = {.title = "拳击"};
 
 constexpr Part weaponsParts[] = {
     ammoRows,
-    Submenu("Get a weapon", givePage).about("Every weapon of the game, by kind"),
-    Submenu("Customize a gun", editorPage)
+    Submenu("获取武器", givePage).about("游戏中的每种武器，按种类分类"),
+    Submenu("改装武器", editorPage)
         .icon(icons::gunSwap)
-        .about("Attachments, colours and finishes for the gun in your hand"),
-    Submenu("My guns", inventoryPage).about("What you carry, and a loadout to come back to"),
-    Submenu("Aimbot", aimbotPage).about("The gun aims by itself"),
-    Submenu("Aim & sight", aimPage).about("No recoil, a laser, a triggerbot and other crosshairs"),
-    Submenu("Bullets & damage", bulletsPage).about("What your shots do, and how hard they hit"),
-    Submenu("Fun guns", funGunsPage).about("Shoot vehicles, people, objects or yourself"),
-    Submenu("Punches", punchesPage).about("Harder, explosive or deadly"),
-    Section("Without limits"),
+        .about("您手中的枪的附件、颜色和饰面"),
+    Submenu("我的武器", inventoryPage).about("你携带的物品，以及可随时恢复的配置"),
+    Submenu("自瞄", aimbotPage).about("枪自己瞄准"),
+    Submenu("瞄准与准星", aimPage).about("无后坐力、激光、扳机机器人和其他准星"),
+    Submenu("子弹与伤害", bulletsPage).about("你的击球会生成什么效果，以及击球的力度有多大"),
+    Submenu("趣味武器", funGunsPage).about("拍摄载具、人物、物体或您自己"),
+    Submenu("拳击", punchesPage).about("更坚硬、具有爆炸性或致命"),
+    Section("无限制"),
     noLimitRows,
 };
 
 } // namespace
 
-Page weaponsTree = {.title = "Weapons"};
+Page weaponsTree = {.title = "武器"};
 
 namespace {
 

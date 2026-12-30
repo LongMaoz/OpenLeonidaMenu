@@ -213,64 +213,64 @@ constexpr auto strikeNeeds = listOf<menu::natives::lightning, natives::explosion
 constexpr const OffsetId *waypointNeeds = needs<natives::explosion, menu::addresses::waypoint>;
 
 constexpr Item lightningItems[] = {
-    Action("Lightning strike", strikeAim)
+    Action("雷击", strikeAim)
         .needs(needs<strikeNeeds, cameraRayNeeds>)
-        .about("Hits the place you look at, up to 300 m away"),
-    Toggle("Lightning storm", storm)
+        .about("击中您所看到的地方，最远可达 300 m"),
+    Toggle("雷暴", storm)
         .needs(needs<strikeNeeds, nearbyNeeds>)
-        .about("Lightning hits people around you every 3 seconds"),
+        .about("每 3 秒闪电就会击中你周围的人"),
 };
 
 constexpr Item chaosItems[] = {
-    Toggle("Chaos mode", chaosOn)
+    Toggle("混乱模式", chaosOn)
         .needs(needs<launchNeeds, strikeNeeds, natives::vehicleStartEngine>)
-        .about("Something bad happens again and again, such as lightning or explosions"),
-    Number("Chaos every", chaosSeconds, chaosRange, " s").partOf(chaosOn).about("The time between two events"),
-    Choice("Wild people", pedChaos::choice, pedChaos::names)
+        .about("不好的事情一次又一次发生，例如闪电或爆炸"),
+    Number("混乱间隔", chaosSeconds, chaosRange, " s").partOf(chaosOn).about("两个事件之间的时间"),
+    Choice("狂暴行人", pedChaos::choice, pedChaos::names)
         .foundBy("ped chaos riot")
         .needs(needs<nearbyNeeds, fightNeeds>)
-        .about("Riot: people fight each other; Aggressive: they attack you; Purge: both"),
-    Action("Arm people nearby", pedChaos::armNearby)
+        .about("暴动：人们互相打斗；攻击性：他们攻击你；清除：两者"),
+    Action("武装附近人物", pedChaos::armNearby)
         .foundBy("peds weapons")
         .needs(needs<nearbyNeeds, Inventory::weaponNeeds>)
-        .about("Everybody on foot within 60 m gets a gun"),
-    Choice("Blood", blood::amount, blood::names)
+        .about("60 m 范围内步行的每个人都配有枪"),
+    Choice("血迹", blood::amount, blood::names)
         .needs(needs<bloodNeeds>)
-        .about("How much of it there is when somebody gets hurt"),
-    Toggle("Massacre", massacre)
+        .about("当一个人受伤时会有多少"),
+    Toggle("屠杀", massacre)
         .needs(needs<nearbyNeeds, natives::entitySetHealth>)
-        .about("People within 60 m die one after another, but not those close to you"),
-    Toggle("Random teleports", jumping)
+        .about("60m以内的人陆续死去，但离你较近的人却不会"),
+    Toggle("随机传送", jumping)
         .foundBy("jump around")
         .needs(needs<Player::teleportNeeds>)
-        .about("Takes you to a random place 25 to 60 m away every 3 seconds"),
-    Toggle("Fans around me", fansOn).needs(needs<fansNeeds>).about("People nearby run to you and cheer"),
+        .about("每 3 秒带您前往 25 至 60 m 外的随机地点"),
+    Toggle("周围粉丝", fansOn).needs(needs<fansNeeds>).about("附近的人跑向你并欢呼"),
 };
 
 constexpr Item bigBangItems[] = {
-    Action("Launch everything into the sky", launchAll)
+    Action("将一切射向天空", launchAll)
         .needs(needs<launchNeeds>)
-        .about("All vehicles and people within 80 m, once"),
-    Toggle("Keep launching everything", launching)
+        .about("80 m 范围内的所有载具和人员，一次"),
+    Toggle("持续发射一切", launching)
         .needs(needs<launchNeeds>)
-        .about("Everything within 80 m flies up again every 2 seconds"),
-    Action("Nuke the waypoint", [] { nuke.start(); })
+        .about("80 m 内的所有物体每 2 秒再次飞起"),
+    Action("核爆导航点", [] { nuke.start(); })
         .needs(waypointNeeds)
-        .about("A big explosion at your waypoint on the map"),
-    Toggle("Waypoint blasts", waypointBlasts).needs(waypointNeeds).about("Rockets keep exploding around your waypoint"),
+        .about("地图上你的路径点发生大爆炸"),
+    Toggle("导航点爆炸", waypointBlasts).needs(waypointNeeds).about("火箭在你的航点周围不断爆炸"),
 };
 
 constexpr Item zombieItems[] = {
-    Toggle("Zombie mode", zombies::isOn).needs(needs<zombieNeeds>).about("Zombies come from all sides and attack you"),
-    Number("Most zombies", zombies::most, zombies::mostRange)
+    Toggle("僵尸模式", zombies::isOn).needs(needs<zombieNeeds>).about("僵尸从四面八方涌来攻击你"),
+    Number("僵尸数量上限", zombies::most, zombies::mostRange)
         .partOf(zombies::isOn)
-        .about("How many there can be at the same time"),
-    Choice("Speed of new zombies", zombies::spawnSpeed, zombies::spawnSpeedNames)
+        .about("可以同时有多少个"),
+    Choice("新僵尸速度", zombies::spawnSpeed, zombies::spawnSpeedNames)
         .partOf(zombies::isOn)
-        .about("How fast new ones come"),
-    Choice("Difficulty", zombies::difficulty, zombies::difficultyNames)
+        .about("新的来得有多快"),
+    Choice("难度", zombies::difficulty, zombies::difficultyNames)
         .partOf(zombies::isOn)
-        .about("Harder zombies have more health; Nightmare ones are also faster"),
+        .about("越坚硬的僵尸拥有越多的生命值；噩梦的速度也更快"),
 };
 
 } // namespace

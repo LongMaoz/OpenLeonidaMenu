@@ -9,14 +9,14 @@ using namespace ol;
 namespace {
 
 constexpr Part policeParts[] = {
-    wantedRows,    Section("Not seen, not heard"), invisibleRows, flashInvisibleRows,
-    stepNoiseRows, Section("Stealing vehicles"),   stealRows,     Section("Police"),
+    wantedRows,    Section("不被看见、不被听见"), invisibleRows, flashInvisibleRows,
+    stepNoiseRows, Section("偷窃载具"),   stealRows,     Section("警察"),
     policeRows,
 };
 
 } // namespace
 
-Page policeTree = {.title = "Police & stealth"};
+Page policeTree = {.title = "警察与潜行"};
 
 namespace {
 

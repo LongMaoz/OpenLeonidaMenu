@@ -437,7 +437,7 @@ class Garage {
 
 Garage garage;
 
-constexpr Item noVehicle[] = {Info("Get in a vehicle first", nullptr)};
+constexpr Item noVehicle[] = {Info("请先进入载具", nullptr)};
 
 /* --- The parts of one slot ------------------------------------------------------------------- */
 
@@ -505,9 +505,9 @@ void writePartItems(const VehiclePart &worn) {
     };
     int32_t used = 0;
     if (shownSlot->isRemovable) {
-        partItems[used++] = marked(Action("None", takeOff).needs(needs<Vehicle::partNeeds>), !worn);
+        partItems[used++] = marked(Action("无", takeOff).needs(needs<Vehicle::partNeeds>), !worn);
     } else {
-        partItems[used++] = marked(Action("Standard", fitStandard).needs(needs<Vehicle::partNeeds>),
+        partItems[used++] = marked(Action("标准", fitStandard).needs(needs<Vehicle::partNeeds>),
                                    worn == garage.standardIn(shownSlot->slot));
     }
     for (int32_t i = 0; i < shownCount; i++) {
@@ -772,10 +772,10 @@ Item groupItems[count(groups) + 2]; /* with the styles and the switch */
 List<const Item> writeGroups() {
     int32_t used = 0;
     if (writeStyles().size() > 0) {
-        stylesPage = {.title = "Styles", .items = {styleItems, 1}, .opened = openStyles};
-        groupItems[used++] = Submenu("Styles", stylesPage)
+        stylesPage = {.title = "样式", .items = {styleItems, 1}, .opened = openStyles};
+        groupItems[used++] = Submenu("样式", stylesPage)
                                  .icon(icons::carSport)
-                                 .about("Complete looks of the game for the whole vehicle; other parts come off");
+                                 .about("游戏中整车的完整外观；其他零件脱落");
     }
     for (int32_t i = 0; i < count(groups); i++) {
         if (garage.offers(groups[i])) {
@@ -791,9 +791,9 @@ List<const Item> writeGroups() {
             groupItems[used++] = Submenu(groups[i].name, groupPages[i]).icon(groups[i].icon);
         }
     }
-    groupItems[used++] = Toggle("Parts of all vehicles", everyVehicle)
+    groupItems[used++] = Toggle("所有载具部件", everyVehicle)
                              .onChange([] { customizePage.opened(customizePage); })
-                             .about("Also shows parts of other vehicles; many do not look right");
+                             .about("还显示其他载具的零件；很多看起来不对劲");
     return {groupItems, used};
 }
 
@@ -804,7 +804,7 @@ VehiclePart partRoom[mostInSlot];
 const Feature customizeFeature = {.init = [] { garage.forget(); }};
 
 Page customizePage = {
-    .title = "Parts",
+    .title = "部件",
     .items = noVehicle,
     .opened =
         [](const Page & /*page*/) {

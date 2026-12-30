@@ -186,17 +186,17 @@ constexpr Setting settings[] = {
 };
 
 constexpr Item masterKeyItems[] = {
-    Toggle("Master key", masterKey)
+    Toggle("万能钥匙", masterKey)
         .needs(
             needs<nearbyNeeds, menu::natives::doorLocked, menu::natives::doorSetLocked, menu::addresses::objectMapName,
                   menu::addresses::doorNumber, menu::addresses::doorFind, menu::values::doorWish>)
-        .about("Unlocks the doors of buildings within 6 m; switching it off locks them again"),
+        .about("解锁6m范围内建筑物的门；关闭它会再次锁定它们"),
 };
 
 constexpr Item safeCodeItems[] = {
-    Action("Learn all safe codes", [] { safeCodes.press(); })
+    Action("学会所有保险箱密码", [] { safeCodes.press(); })
         .needs(needs<menu::natives::safeCodeKnown, menu::natives::safeCodeLearn, menu::addresses::safeCodes>)
-        .about("It stays in your save, so you have to press it twice"),
+        .about("它保留在您的保存中，因此您必须按两次"),
 };
 
 } // namespace

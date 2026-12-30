@@ -17,7 +17,7 @@ int32_t forcefield;
 int32_t pushSpeed;    /* metres per second */
 int32_t vehicleRange; /* metres */
 int32_t personRange;
-constexpr const char *names[] = {"Off", "Push", "Destroy", "Push and destroy", nullptr};
+constexpr const char *names[] = {"关闭", "推开", "摧毁", "推开并摧毁", nullptr};
 
 void push(const Entity &entity) {
     const auto speed = static_cast<float>(pushSpeed);
@@ -96,23 +96,23 @@ bool isForcefieldOn() {
 }
 
 constexpr Item forcefieldItems[] = {
-    Choice("Forcefield", forcefield, names)
+    Choice("力场", forcefield, names)
         .foundBy("force field")
         .needs(needs<nearbyNeeds, natives::entitySetVelocity, natives::vehicleExplode, natives::entitySetHealth,
                      natives::explosion>)
-        .about("Works on the vehicles and people around you"),
-    Number("Range for vehicles", vehicleRange, vehicleRanges, " m")
+        .about("适用于您周围的载具和人员"),
+    Number("载具范围", vehicleRange, vehicleRanges, " m")
         .partOf(isForcefieldOn)
-        .about("Parked vehicles further away than about 20 m do not move"),
-    Number("Range for people", personRange, personRanges, " m")
+        .about("停放距离超过约20m的载具不移动"),
+    Number("人物范围", personRange, personRanges, " m")
         .partOf(isForcefieldOn)
-        .about("How close people have to be to feel it"),
-    Number("Push speed", pushSpeed, speedRange, " m/s")
+        .about("人们必须离得有多近才能感受到它"),
+    Number("推动速度", pushSpeed, speedRange, " m/s")
         .partOf([] {
             return forcefield == static_cast<int32_t>(Force::Push) ||
                    forcefield == static_cast<int32_t>(Force::PushAndDestroy);
         })
-        .about("How hard Push throws them away"),
+        .about("Push 有多狠才把它们扔掉"),
 };
 
 } // namespace

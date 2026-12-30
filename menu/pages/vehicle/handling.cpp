@@ -197,7 +197,7 @@ void copyHandling() {
     if (handlingCopy.isEmpty()) {
         showProblem("This vehicle has no handling to copy.");
     } else {
-        showHelp("Copied. Get in another vehicle and switch on Use copied handling.");
+        showHelp("已复制。进入另一辆载具并开启“使用复制的操控”。");
     }
 }
 
@@ -290,49 +290,49 @@ constexpr const OffsetId *numberNeeds = needs<handlingNeeds, menu::addresses::ha
                                               menu::addresses::handlingWheels, menu::addresses::handlingBody>;
 
 constexpr Item handlingItems[] = {
-    Number("Engine power", engine, strongRange, "%")
+    Number("引擎功率", engine, strongRange, "%")
         .shows(percentOfNormal)
         .needs(numberNeeds)
-        .about("How strong the engine is; 100% is normal"),
-    Number("Top speed", topSpeed, speedRange, "%")
+        .about("发动机有多强劲； 100%是正常的"),
+    Number("最高速度", topSpeed, speedRange, "%")
         .shows(percentOfNormal)
         .needs(needs<menu::natives::vehicleTopSpeed>)
-        .about("How fast it can go; 100% is normal"),
-    Number("Brakes", brakes, strongRange, "%")
+        .about("它能走多快； 100%是正常的"),
+    Number("刹车", brakes, strongRange, "%")
         .shows(percentOfNormal)
         .foundBy("force")
         .needs(numberNeeds)
-        .about("How hard the brakes work"),
-    Number("Handbrake", handbrake, strongRange, "%")
+        .about("刹车有多费力"),
+    Number("手刹", handbrake, strongRange, "%")
         .shows(percentOfNormal)
         .needs(numberNeeds)
-        .about("How hard the handbrake works"),
-    Number("Grip", grip, gripRange, "%")
+        .about("手刹的作用有多大"),
+    Number("抓地力", grip, gripRange, "%")
         .shows(percentOfNormal)
         .needs(numberNeeds)
-        .about("How well the tyres hold the road"),
-    Number("Slide grip", slideGrip, gripRange, "%")
+        .about("轮胎的抓地力如何"),
+    Number("漂移抓地力", slideGrip, gripRange, "%")
         .shows(percentOfNormal)
         .needs(numberNeeds)
-        .about("How well the tyres hold while the vehicle slides; low is good for drifting"),
-    Number("Steering angle", steering, steeringRange, "%")
+        .about("载具滑动时轮胎的保持力如何；低有利于漂移"),
+    Number("转向角", steering, steeringRange, "%")
         .shows(percentOfNormal)
         .foundBy("lock")
         .needs(numberNeeds)
-        .about("How far the front wheels can turn"),
-    Number("Weight", mass, massRange, "%")
+        .about("前轮可以转动多远"),
+    Number("重量", mass, massRange, "%")
         .shows(percentOfNormal)
         .foundBy("mass")
         .needs(numberNeeds)
-        .about("A heavy vehicle pushes others away more easily"),
-    Action("Copy this vehicle's handling", copyHandling)
+        .about("重型载具更容易将他人推开"),
+    Action("复制此载具操控", copyHandling)
         .needs(numberNeeds)
-        .about("Remembers how it drives, to use it in another vehicle"),
-    Toggle("Use copied handling", useCopied)
+        .about("记住它的驾驶方式，以便在另一辆车上使用它"),
+    Toggle("使用复制的操控", useCopied)
         .onChange(changeUseCopied)
         .needs(numberNeeds)
-        .about("Every vehicle you drive gets the grip, brakes and steering you copied"),
-    Action("Reset handling", reset).about("All of these back to 100%, and Drift mode off"),
+        .about("您驾驶的每辆车都拥有您复制的抓地力、刹车和转向系统"),
+    Action("重置操控", reset).about("所有这些都回到 100%，并且漂移模式关闭"),
 };
 
 } // namespace

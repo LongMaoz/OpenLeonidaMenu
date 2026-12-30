@@ -48,7 +48,7 @@ constinit SavedList<count(cars)> list({
 });
 
 constexpr Page savedVehiclesPage = {
-    .title = "Saved vehicles",
+    .title = "已保存载具",
     .items = list.rows(),
     .opened = [](const Page & /*page*/) { list.open(); },
     .hasFixedRows = true,
@@ -75,17 +75,17 @@ template <typename T, T... i> struct Settings {
 
 using AllSettings = __make_integer_seq<Settings, int32_t, count(cars)>;
 
-constexpr Item savedItem = Submenu("Saved vehicles", savedVehiclesPage)
+constexpr Item savedItem = Submenu("已保存载具", savedVehiclesPage)
                                .foundBy("garage cars")
                                .id("all_saved_cars")
-                               .about("With their parts and paint, also after a restart");
+                               .about("连同他们的零件和油漆，也在重新启动后");
 
 constexpr Item savedItems[] = {savedItem};
 
 constexpr Item bankItems[] = {
-    Number("Bank", bank, banks).about("The guards use one bank: 10 of your vehicles, in the order you saved them"),
-    Number("Slot", slot, slots).about("The vehicle of the bank that comes first"),
-    Info("In this slot", writeChosen).about("The first vehicle that your guards take"),
+    Number("银行", bank, banks).about("保镖使用一组：你的 10 辆载具，按照你保存的顺序排列"),
+    Number("车位", slot, slots).about("首先是银行的载具"),
+    Info("在此车位", writeChosen).about("你的保镖乘坐的第一辆车"),
     savedItem,
 };
 
@@ -95,7 +95,7 @@ const Feature garageFeature = {.settings = AllSettings::table};
 
 const Rows savedVehicleRows = savedItems;
 
-const Page garagePage = {.title = "Which saved vehicles", .items = bankItems};
+const Page garagePage = {.title = "选择已保存载具", .items = bankItems};
 
 GarageVehicle garageVehicle(int32_t turn) {
     static VehiclePart room[mostWornParts];

@@ -15,19 +15,19 @@ namespace {
 constexpr Part animationsParts[] = {
     whoRows,
     animationRows,
-    who::forPlayer(Submenu("With somebody", pairedPage).about("Moves for two: you and the nearest person")),
+    who::forPlayer(Submenu("与他人", pairedPage).about("两人移动：您和最近的人")),
     favouriteClipRows,
-    who::forPlayer(Submenu("Face & walk", facePage).about("The mood on your face, and how you walk")),
+    who::forPlayer(Submenu("表情与走路", facePage).about("你脸上的情绪以及你走路的方式")),
     walkToWaypointRows,
-    who::forPlayer(Submenu("Adult", adultAnimationsPage).icon(icons::person)),
-    Section("Options"),
+    who::forPlayer(Submenu("成人", adultAnimationsPage).icon(icons::person)),
+    Section("选项"),
     clipOptionRows,
 };
 
 } // namespace
 
 Page animationsTree = {
-    .title = "Animations",
+    .title = "动作",
     .opened = [](const Page &page) { who::open(page, animated::mayPlay); },
     .hasFixedRows = true,
 };

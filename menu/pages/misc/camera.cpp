@@ -336,30 +336,30 @@ constexpr Setting settings[] = {
 };
 
 constexpr Item cameraItems[] = {
-    Toggle("Free camera", freeCam)
+    Toggle("自由视角", freeCam)
         .foundBy("cam noclip")
         .onChange(chooseView)
         .needs(needs<cameraNeeds, menu::natives::cameraSetRotation, natives::sceneFocus, Player::teleportNeeds>)
-        .about("Left stick moves, right stick turns, R1 up, L1 down, L3 fast; Square takes you there"),
-    Toggle("Top-down camera", topDown)
+        .about("左摇杆移动，右摇杆转向，R1 上升，L1 下降，L3 加速；按 □ 键前往"),
+    Toggle("俯视视角", topDown)
         .onChange(chooseView)
         .needs(needs<cameraNeeds, menu::natives::cameraSetRotation, menu::natives::cameraAttach,
                      menu::addresses::gameCamera, menu::values::gameCameraView>)
-        .about("Looks at you from straight above; the right stick turns the view"),
-    Number("Top-down height", height, heightRange, " m")
+        .about("从正上方看着你；右摇杆可以改变视角"),
+    Number("俯视高度", height, heightRange, " m")
         .partOf(topDown)
         .onChange([] { views.changeHeight(); })
-        .about("How high above you the camera is"),
-    Toggle("Orbit camera", orbit)
+        .about("视角离你有多高"),
+    Toggle("环绕视角", orbit)
         .foundBy("cam")
         .onChange(chooseView)
         .needs(needs<cameraNeeds, menu::natives::cameraLookAt>)
-        .about("The camera goes around you in a circle"),
-    Number("Orbit distance", distance, distanceRange, " m").partOf(orbit).about("How far from you the camera is"),
-    Number("Orbit speed", turnSpeed, speedRange)
+        .about("视角绕着你转一圈"),
+    Number("环绕距离", distance, distanceRange, " m").partOf(orbit).about("视角离你有多远"),
+    Number("环绕速度", turnSpeed, speedRange)
         .partOf(orbit)
-        .about("How many degrees it turns in a second; less than 0 turns the other way"),
-    Toggle("Invert up and down", isInverted).partOf(freeCam).about("In the free camera, the right stick down looks up"),
+        .about("一秒钟转了多少度；反方向转数小于 0"),
+    Toggle("反转上下", isInverted).partOf(freeCam).about("在自由视角中，右摇杆向下看向上"),
 };
 
 } // namespace

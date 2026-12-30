@@ -42,7 +42,7 @@ class MapRevealer {
             return;
         }
         next_ = 0;
-        showHelp("Revealing the map...");
+        showHelp("正在显示地图……");
     }
 
     void update() {
@@ -55,7 +55,7 @@ class MapRevealer {
             reveal(next_);
         }
         if (!isRunning()) {
-            showHelp("The whole map is revealed.");
+            showHelp("整张地图已显示。");
         }
     }
 
@@ -89,7 +89,7 @@ MapRevealer revealer;
 
 void removeMarks() {
     if (removeAllMapMarks() > 0) {
-        showHelp("The marks of the menu are gone.");
+        showHelp("菜单标记已清除。");
     } else {
         showProblem("There are no marks of the menu.");
     }
@@ -102,22 +102,22 @@ constexpr Setting settings[] = {
 };
 
 constexpr Item revealMapItems[] = {
-    Action("Reveal the whole map", [] { revealer.press(); })
+    Action("显示整张地图", [] { revealer.press(); })
         .needs(needs<menu::natives::mapReveal>)
-        .about("It stays in your save, so you have to press it twice"),
+        .about("它保留在您的保存中，因此您必须按两次"),
 };
 
 constexpr Item mapItems[] = {
     minimapShapeItem,
-    Choice("Minimap zoom", minimapZoom, minimapZoomNames)
+    Choice("小地图缩放", minimapZoom, minimapZoomNames)
         .needs(needs<menu::natives::minimapZoom>)
-        .about("Far shows more of the map; does nothing with the shape Circle"),
-    Toggle("Show the name of each area", showsAreaNames)
+        .about("远显示地图的更多部分；对圆形形状不执行任何操作"),
+    Toggle("显示区域名称", showsAreaNames)
         .needs(needs<areaNamesNeeds>)
-        .about("When you get to another part of the map"),
-    Action("Remove marks left by the menu", removeMarks)
+        .about("当你到达地图的另一部分时"),
+    Action("清除菜单标记", removeMarks)
         .needs(needs<mapMarkNeeds, menu::addresses::mapMarks>)
-        .about("For marks that stayed on the map after the menu was closed"),
+        .about("对于菜单关闭后留在地图上的标记"),
 };
 
 } // namespace

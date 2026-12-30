@@ -286,7 +286,7 @@ void restore() {
     noticeCharacter();
     if (worn.model == 0) {
         chosen::put(playerCharacter(), {});
-        showHelp("You are your own character.");
+        showHelp("你正使用自己的角色。");
     } else if (wear(ownModel, 0)) {
         isReturning = worn.model != ownModel;
     }
@@ -566,7 +566,7 @@ void goBack() {
         showProblem(reason);
     } else if (isCancelled && !hasOtherModel()) {
         chosen::put(playerCharacter(), {});
-        showHelp("The change is cancelled.");
+        showHelp("已取消更换。");
     } else {
         bringBack();
     }
@@ -603,7 +603,7 @@ void openModels(const Page & /*page*/) {
     models.open(modelsPage);
 }
 
-Page modelsPage = {.title = "Choose a character", .opened = openModels, .keepsRows = true};
+Page modelsPage = {.title = "选择角色", .opened = openModels, .keepsRows = true};
 
 /* --- Favourites ------------------------------------------------------------------------------ */
 
@@ -681,10 +681,10 @@ void changeFavourite() {
     const int32_t place = favourites::find(model);
     if (place < favourites::size()) {
         favourites::remove(place);
-        showHelp("It is not a favourite any more.");
+        showHelp("已取消收藏。");
     } else {
         if (favourites::add(model)) {
-            showHelp("It is a favourite now.");
+            showHelp("已加入收藏。");
         } else {
             showProblem("There is no room for more favourites.");
         }
@@ -712,7 +712,7 @@ void openFavourites(const Page & /*page*/) {
     }
 }
 
-Page favouritesPage = {.title = "Favourite characters", .opened = openFavourites};
+Page favouritesPage = {.title = "收藏角色", .opened = openFavourites};
 
 /* --- Game Ready Outfits ---------------------------------------------------------------------- */
 
@@ -757,7 +757,7 @@ void openOutfits(const Page & /*page*/) {
     outfits.openGroup(outfitsPage, 0);
 }
 
-Page outfitsPage = {.title = "Ready-made outfits", .opened = openOutfits};
+Page outfitsPage = {.title = "预设服装", .opened = openOutfits};
 
 /* --- The page -------------------------------------------------------------------------------- */
 
@@ -775,53 +775,53 @@ const Setting settings[] = {
 constexpr const OffsetId *modelNeeds = needs<outfitNeeds>;
 
 constexpr Item bodyAndOutfitItems[] = {
-    who::forPlayer(Submenu("Body shape", bodyShapePage).about("Fat, muscles and size of each part of the body")),
-    who::forEverybody(Submenu("Ready-made outfits", outfitsPage)
+    who::forPlayer(Submenu("体型", bodyShapePage).about("身体各部位的脂肪、肌肉和大小")),
+    who::forEverybody(Submenu("预设服装", outfitsPage)
                           .needs(modelNeeds)
-                          .about("Complete outfits that the game has for this character")),
+                          .about("游戏为该角色提供的完整服装")),
 };
 
 constexpr Item resetOutfitItems[] = {
-    who::forPlayer(Action("Reset my outfit", [] { wear(visibleModel(), 0); })
+    who::forPlayer(Action("重置我的服装", [] { wear(visibleModel(), 0); })
                        .needs(modelNeeds)
-                       .about("Puts on the first outfit of your character")),
+                       .about("穿上你角色的第一套服装")),
 };
 
 constexpr Item modelItems[] = {
-    Submenu("Choose a character", modelsPage)
+    Submenu("选择角色", modelsPage)
         .foundBy("model ped swap")
         .shows(writeMyModel)
         .needs(modelNeeds)
-        .about("Play as other people or animals; your own body may stay where it is"),
-    Submenu("Favourite characters", favouritesPage)
+        .about("扮演其他人或动物；你自己的身体可能会留在原处"),
+    Submenu("收藏角色", favouritesPage)
         .foundBy("models")
         .needs(modelNeeds)
-        .about("Those you added with the last row of this list"),
-    Action("Random character", chooseRandom)
+        .about("您添加到此列表最后一行的那些"),
+    Action("随机角色", chooseRandom)
         .foundBy("model")
         .needs(modelNeeds)
-        .about("Any person or animal of the game"),
-    Action("Back to my character", goBack)
+        .about("游戏中的任何人或动物"),
+    Action("回到我的角色", goBack)
         .needs(modelNeeds)
-        .about("Also gives back the clothes from before, and stops a body that still loads"),
-    Action("Add or remove as favourite", changeFavourite).about("The character that you are now"),
+        .about("还返还之前的衣服，并停止仍在加载的身体"),
+    Action("添加/取消收藏", changeFavourite).about("你现在的性格"),
 };
 
 constexpr Item modelOptionItems[] = {
-    Toggle("Swap the whole body", swapsBody)
+    Toggle("替换整个身体", swapsBody)
         .needs(playAsWholeNeeds)
-        .about("Your own body stays behind. Switch it off before a mission or to change between Jason and Lucia"),
-    Toggle("Keep my weapons in a new body", keepWeapons)
+        .about("你自己的身体留在后面。在执行任务之前或在杰森和露西亚之间切换时将其关闭"),
+    Toggle("换身后保留武器", keepWeapons)
         .needs(needs<carriedNeeds, Inventory::weaponNeeds>)
-        .about("Gives back the weapons that a new body does not have"),
-    Toggle("Stay this character after death", keepAfterDeath)
+        .about("归还新身体所没有的武器"),
+    Toggle("死亡后保持该角色", keepAfterDeath)
         .foundBy("keep model")
         .needs(needs<outfitNeeds, natives::entityHealth>)
-        .about("When this is off, you are your own character again after you die"),
-    Toggle("Always play as this character", keepForGood)
+        .about("关闭此功能后，死后您将再次成为自己的角色"),
+    Toggle("始终扮演该角色", keepForGood)
         .foundBy("keep model")
         .needs(needs<outfitNeeds, natives::entityHealth, addresses::entityObject>)
-        .about("You also get it back after loading a save; Jason and Lucia each have their own"),
+        .about("您也可以在加载保存后将其取回；杰森和露西亚各有各的"),
 };
 
 } // namespace

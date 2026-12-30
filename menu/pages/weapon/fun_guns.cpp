@@ -97,48 +97,48 @@ constexpr const OffsetId *punchNeeds =
     needs<menu::natives::pedCanRagdoll, nearbyNeeds, menu::natives::pedMeleeTarget, natives::entitySetVelocity>;
 
 constexpr Item noLimitItems[] = {
-    Toggle("Shoot anywhere", shootAnywhere)
+    Toggle("任意射击", shootAnywhere)
         .needs(needs<shootAnywhereNeeds>)
-        .about("Lets you use weapons where the game forbids it"),
-    Toggle("Hurt protected people", hurtProtected)
+        .about("允许您在游戏禁止的地方使用武器"),
+    Toggle("伤害受保护的人", hurtProtected)
         .needs(needs<hurtProtectedNeeds>)
-        .about("Also hurts people and vehicles that the game protects; aim at them first"),
+        .about("还会伤害游戏保护的人和载具；首先瞄准他们"),
 };
 
 constexpr Item shootThingsItems[] = {
-    Toggle("Teleport gun", teleportGun)
+    Toggle("传送枪", teleportGun)
         .needs(needs<shotNeeds, Player::teleportNeeds>)
-        .about("Takes you to the place you shoot"),
-    Toggle("Throw vehicles", shootVehicles)
+        .about("带你到拍摄地点"),
+    Toggle("抛掷载具", shootVehicles)
         .foundBy("shoot cars")
         .needs(needs<shotNeeds, vehicleNeeds>)
-        .about("Every shot also throws a random vehicle"),
-    Choice("Throw people or animals", shootPeople, shootPeopleNames)
+        .about("每次射击还会抛出一辆随机载具"),
+    Choice("抛掷人物或动物", shootPeople, shootPeopleNames)
         .foundBy("shoot peds")
         .needs(needs<shotNeeds, personNeeds>)
-        .about("Every shot also throws one of these"),
+        .about("每一次射击也会抛出其中一个"),
 };
 
 constexpr Item gravityGunItems[] = {
-    Toggle("Gravity gun", gravityGun)
+    Toggle("重力枪", gravityGun)
         .needs(needs<cameraRayNeeds, natives::entitySetVelocity, addresses::entityObject>)
-        .about("Hold R2 to lift what you look at, and let go to throw it; on foot only"),
-    Number("Launch power", launchPower, powerRange).partOf(gravityGun).about("How hard the gravity gun throws"),
-    Number("Grab reach", grabReach, reachRange, " m")
+        .about("按住R2可以举起你看到的东西，松开则可以扔掉它；只能步行"),
+    Number("发射力度", launchPower, powerRange).partOf(gravityGun).about("重力枪投掷的力度有多大"),
+    Number("抓取距离", grabReach, reachRange, " m")
         .partOf(gravityGun)
-        .about("How far away the gravity gun can grab something"),
-    Toggle("Pull closer or push away", canPull)
+        .about("重力枪能抓取多远的东西"),
+    Toggle("拉近或推开", canPull)
         .partOf(gravityGun)
-        .about("L1 brings what you hold with the gravity gun closer, R1 moves it away"),
+        .about("L1 使你用重力枪握住的东西更近，R1 将其移开"),
 };
 
 constexpr Item punchItems[] = {
-    Toggle("Super punch", superPunch).needs(punchNeeds).about("Your punches send people and vehicles flying"),
-    Number("Punch power", punchPower, punchRange)
+    Toggle("超级拳", superPunch).needs(punchNeeds).about("你的拳头让人和车飞起来"),
+    Number("拳击力度", punchPower, punchRange)
         .partOf([] { return superPunch || explosivePunch; })
-        .about("How far Super punch and Explosive punch throw"),
-    Toggle("Explosive punch", explosivePunch).needs(punchNeeds).about("What you punch flies away and then explodes"),
-    Toggle("One hit kill", deadlyPunch).needs(punchNeeds).about("Whoever you hit without a gun dies"),
+        .about("超级拳和爆炸拳扔多远"),
+    Toggle("爆炸拳", explosivePunch).needs(punchNeeds).about("你打出的东西会飞走然后爆炸"),
+    Toggle("一击必杀", deadlyPunch).needs(punchNeeds).about("没枪打到谁就死"),
 };
 
 } // namespace

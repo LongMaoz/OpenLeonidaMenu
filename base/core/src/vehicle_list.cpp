@@ -524,13 +524,13 @@ constexpr VehicleInfo vehicles[] = {
 };
 
 constexpr const char *kindNames[] = {
-    "Super cars", "Sports cars", "Muscle and classics",
-    "Coupes",     "Sedans",      "Compacts",
-    "SUVs",       "Pickups",     "Off-road",
-    "Vans",       "Motorcycles", "Bicycles",
-    "Trucks",     "Service",     "Emergency",
-    "Military",   "Boats",       "Helicopters",
-    "Planes",     "Trains",      "Trailers",
+    "超级跑车", "跑车", "肌肉车与经典车",
+    "双门轿跑",     "轿车",      "紧凑型",
+    "SUV",       "皮卡",     "越野",
+    "厢型车",       "摩托车", "自行车",
+    "卡车",     "服务车辆",     "紧急车辆",
+    "军用车辆",   "船只",       "直升机",
+    "飞机",     "火车",      "拖车",
 };
 
 static_assert(count(kindNames) == vehicleKinds);

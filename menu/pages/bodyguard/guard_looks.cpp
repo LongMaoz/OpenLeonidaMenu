@@ -203,10 +203,10 @@ int32_t collectGuns(List<OwnedGun> room) {
     return used;
 }
 
-constexpr Item noGun[] = {Info("Give your bodyguards a gun first", nullptr)};
+constexpr Item noGun[] = {Info("先给保镖配枪", nullptr)};
 
 Page gunsPage = {
-    .title = "Their weapon",
+    .title = "他们的武器",
     .items = noGun,
     .opened =
         [](const Page & /*page*/) {
@@ -224,27 +224,27 @@ Page gunsPage = {
 constexpr IntRange guardRange = {.min = 0, .max = FormationOrders::most, .step = 1, .initial = 0};
 
 constexpr Item guardLookItems[] = {
-    Number("Which guard", chosenGuard, guardRange)
+    Number("哪个保镖", chosenGuard, guardRange)
         .shows(lowestIs<"All">)
         .onChange(listOutfits)
-        .about("Who the rows below are about; a yellow box shows you"),
-    Choice("Outfit", outfits.chosen, outfits.names)
+        .about("下面几行是关于谁的；黄色框显示您"),
+    Choice("服装", outfits.chosen, outfits.names)
         .onConfirm(wearChosen)
         .needs(needs<outfitNeeds>)
-        .about("Cross puts it on them"),
-    Action("Random clothes", [] { dressChosen(OutfitQueue::anyVariant); })
+        .about("×键把它放在他们身上"),
+    Action("随机服装", [] { dressChosen(OutfitQueue::anyVariant); })
         .needs(needs<outfitNeeds>)
-        .about("Puts any of the clothes of their character on them"),
-    Action("Look like me", dressLikeMe)
+        .about("将其角色的任何衣服穿上"),
+    Action("外观与我相同", dressLikeMe)
         .needs(needs<Lookalike::needs>)
-        .about("Gives them your clothes and body; not for animals"),
-    Action("Same weapon as mine", [] { weaponCopy.start(); })
+        .about("把你的衣服和身体给他们；不适合动物"),
+    Action("与我相同的武器", [] { weaponCopy.start(); })
         .needs(needs<Inventory::weaponNeeds, Gun::partNeeds>)
-        .about("The one in your hand, with the same attachments"),
-    Submenu("Customize their weapon", gunsPage)
+        .about("你手里的那个，有同样的附件"),
+    Submenu("自定义他们的武器", gunsPage)
         .icon(icons::gun)
         .needs(needs<Inventory::weaponNeeds, Gun::partNeeds>)
-        .about("Attachments, camo and colours for the guns they carry"),
+        .about("他们携带的枪支的附件、迷彩和颜色"),
 };
 
 } // namespace

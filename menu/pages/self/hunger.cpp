@@ -89,21 +89,21 @@ constexpr Setting settings[] = {
 constexpr const OffsetId *known = needs<menu::addresses::fitnessMemory>;
 
 constexpr Item items[] = {
-    Number("Food", food, levelRange, "%")
+    Number("食物", food, levelRange, "%")
         .onChange([] { Fitness::ofPlayed().setFood(food); })
         .needs(known)
-        .about("At 0 the game makes you hungry: health comes back slower. A meal fills it"),
-    Number("Rest", rest, levelRange, "%")
+        .about("0 时，游戏会让你感到饥饿：生命值恢复得较慢。一顿饭就饱了"),
+    Number("休息", rest, levelRange, "%")
         .onChange([] { Fitness::ofPlayed().setRest(rest); })
         .needs(known)
-        .about("At 0 the game makes you tired: stamina comes back slower. Sleep fills it"),
-    Toggle("Never hungry", neverHungry).needs(known).about("Keeps the food of Jason and Lucia at 100%"),
-    Toggle("Never tired", neverTired).needs(known).about("Keeps the rest of Jason and Lucia at 100%"),
-    Toggle("Show it on the screen", isShown).needs(known).about("Shows food and rest beside the minimap"),
+        .about("0 时，游戏会让你感到疲倦：耐力恢复得更慢。睡眠将其填满"),
+    Toggle("永不饥饿", neverHungry).needs(known).about("让杰森和露西亚的食物保持在100%"),
+    Toggle("永不疲倦", neverTired).needs(known).about("保持 Jason 和 Lucia 的其余部分处于 100%"),
+    Toggle("在屏幕上显示", isShown).needs(known).about("在小地图旁边显示食物和休息"),
 };
 
 } // namespace
 
 const Feature hungerFeature = {.settings = settings, .init = Fitness::forget, .frame = frame};
 
-const Page hungerPage = {.title = "Hunger and tiredness", .items = items};
+const Page hungerPage = {.title = "饥饿与疲劳", .items = items};

@@ -280,60 +280,60 @@ constexpr Item items[] = {
     nearbyPick::placeItem<pick>,
     nearbyPick::radiusItem,
     nearbyPick::who<pick>,
-    Section("Driving"),
-    Action("Drive to me", withRiders<driveToPlayer>).needs(needs<driverNeeds>).about("Only for vehicles with a driver"),
-    Action("Drive away", withRiders<driveAway>).needs(needs<driverNeeds>).about("Only for vehicles with a driver"),
-    Action("Driver out", withRiders<ejectDriver>).needs(needs<getOutNeeds>).about("The driver gets out"),
-    Action("Everyone out", withRiders<getOut>).needs(needs<getOutNeeds>).about("The driver and all passengers get out"),
+    Section("驾驶"),
+    Action("开到我身边", withRiders<driveToPlayer>).needs(needs<driverNeeds>).about("仅适用于有驾驶员的载具"),
+    Action("开走", withRiders<driveAway>).needs(needs<driverNeeds>).about("仅适用于有驾驶员的载具"),
+    Action("司机下车", withRiders<ejectDriver>).needs(needs<getOutNeeds>).about("司机下车"),
+    Action("所有人下车", withRiders<getOut>).needs(needs<getOutNeeds>).about("司机及所有乘客下车"),
     act<speedUp>("Speed up", moveNeeds),
     act<stopAtOnce>("Stop at once", moveNeeds),
-    Choice("Trick", trick, stunts::trickNames)
+    Choice("特技", trick, stunts::trickNames)
         .onConfirm([] { pick.each(withVehicle<doTrick>); })
         .needs(moveNeeds)
-        .about("Cross lets the vehicle do it"),
+        .about("Cross 让载具做到这一点"),
     act<bringVehicle>("Teleport to me", needs<needed, bringVehicleNeeds>),
     act<setOnWheels>("Set on its wheels", needs<needed, natives::vehicleOnGround>)
-        .about("For one that lies on its side or roof"),
-    Section("Destroy"),
+        .about("对于侧卧或屋顶侧卧的情况"),
+    Section("摧毁"),
     act<explode>("Explode", needs<needed, natives::vehicleExplode>),
     action<pick, nearbyActs::setOnFire>("Set on fire", needs<nearbyActs::burnNeeds>),
     action<pick, nearbyActs::putOut>("Put out the fire", needs<nearbyActs::burnNeeds>),
     act<launch>("Launch into the sky", moveNeeds),
-    act<crash>("Crash it", moveNeeds).about("Shoots it forward very fast"),
+    act<crash>("Crash it", moveNeeds).about("非常快地向前射击"),
     act<killEngine>("Break the engine", needs<needed, natives::vehicleSetEngineHealth>).foundBy("kill"),
     act<devices::burstTyres>("Burst the tyres", needs<needed, menu::natives::vehicleBreak>),
     act<devices::smashWindows>("Smash the windows", needs<needed, menu::natives::vehicleSmashWindow>),
     act<devices::wreckBody>("Wreck the body", needs<needed, menu::natives::vehicleBreak>)
         .foundBy("destroy")
-        .about("It still drives, but looks like after a bad crash"),
+        .about("它仍然可以行驶，但看起来像是经历了一次严重的碰撞之后"),
     act<emptyFuel>("Empty the tank", needs<needed, natives::vehicleSetFuel>).foundBy("fuel gas"),
-    Section("Fix"),
-    act<repairVehicle>("Repair", needs<needed, Vehicle::repairNeeds>).about("As good as new"),
+    Section("修复"),
+    act<repairVehicle>("Repair", needs<needed, Vehicle::repairNeeds>).about("和新的一样好"),
     act<refuel>("Refuel", needs<needed, natives::vehicleSetFuel>),
     act<wash>("Wash", needs<needed, natives::vehicleWash>),
-    Section("Look"),
+    Section("外观"),
     act<paintRandomly>("Random colour", partNeeds),
-    act<customise>("Random look", partNeeds).about("Random parts, a random colour and the best performance"),
-    act<maxOut>("Max out", partNeeds).about("The best parts and chrome"),
-    Choice("Neon underglow", neon, devices::neonNames)
+    act<customise>("Random look", partNeeds).about("随机零件、随机颜色和最佳性能"),
+    act<maxOut>("Max out", partNeeds).about("最好的零件和镀铬"),
+    Choice("霓虹底盘灯", neon, devices::neonNames)
         .color(devices::neonColorOf)
         .onConfirm([] { pick.each(withVehicle<useNeon>); })
         .needs(partNeeds)
-        .about("Cross puts it on"),
+        .about("×键穿上它"),
     act<makeDirty>("Make it dirty", needs<needed, menu::natives::vehicleSetDirt>),
     act<devices::lowerWindows>("Roll down the windows", needs<needed, menu::natives::vehicleLowerWindows>),
     act<devices::raiseWindows>("Roll up the windows", needs<needed, menu::natives::vehicleRaiseWindow>),
     NearbySwitch::item<rainbow>("Rainbow paint", partNeeds),
     NearbySwitch::item<seeThrough>("See-through", needs<nearbyActs::seeThroughNeeds>),
     NearbySwitch::item<invisible>("Invisible", needs<needed, natives::entityVisible>),
-    Section("Switches"),
+    Section("开关"),
     NearbySwitch::item<frozen>("Freeze", needs<needed, menu::natives::entityHold>)
-        .about("It stays where it is, also in the air"),
-    NearbySwitch::item<invincible>("Invincible", needs<needed, Entity::invincibleNeeds>).about("Nothing can damage it"),
+        .about("它停留在原处，也在空中"),
+    NearbySwitch::item<invincible>("Invincible", needs<needed, Entity::invincibleNeeds>).about("没有什么可以损坏它"),
     NearbySwitch::item<solidTyres>("Bulletproof tyres", needs<needed, menu::natives::vehicleTyresBurst>)
-        .about("Nothing can burst them"),
+        .about("没有什么可以击碎他们"),
     NearbySwitch::item<locked>("Lock the doors", needs<needed, menu::natives::vehicleLock>)
-        .about("Nobody gets in, not even you"),
+        .about("没人能进去，连你也不能进去"),
     NearbySwitch::item<open>("Open the doors",
                              needs<needed, menu::natives::vehicleOpenDoor, menu::natives::vehicleShutDoor>),
     NearbySwitch::item<lit>("Headlights on", needs<needed, menu::natives::vehicleSetLights>),
@@ -341,11 +341,11 @@ constexpr Item items[] = {
     NearbySwitch::item<honking>("Honk", needs<needed, menu::natives::vehicleHonk, menu::natives::vehicleStopHonking>),
     NearbySwitch::item<alarm>("Alarm", needs<needed, menu::natives::vehicleStartAlarm, menu::natives::vehicleSetAlarm>),
     NearbySwitch::item<siren>("Siren", needs<needed, menu::natives::vehicleSiren>),
-    NearbySwitch::item<floating>("No gravity", moveNeeds).foundBy("zero").about("It floats where it is"),
+    NearbySwitch::item<floating>("No gravity", moveNeeds).foundBy("zero").about("它漂浮在它所在的地方"),
     NearbySwitch::item<spinning>("Spin", moveNeeds),
-    NearbySwitch::item<pulled>("Pull to me", moveNeeds).about("It flies to you and stops 5 m away"),
-    Section("Other"),
-    action<pick, nearbyActs::remove>("Remove", needs<needed, Entity::removeNeeds>).about("Takes it out of the world"),
+    NearbySwitch::item<pulled>("Pull to me", moveNeeds).about("它飞向你并停在 5 m 外"),
+    Section("其他"),
+    action<pick, nearbyActs::remove>("Remove", needs<needed, Entity::removeNeeds>).about("把它带离世界"),
 };
 
 void frame() {
@@ -370,7 +370,7 @@ bool stop() {
 const Feature nearbyVehiclesFeature = {.init = init, .frame = frame, .stop = stop};
 
 const Page nearbyVehiclesPage = {
-    .title = "Vehicles near me",
+    .title = "附近载具",
     .items = items,
     .opened = [](const Page & /*page*/) { pick.open(); },
 };

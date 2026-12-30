@@ -127,54 +127,54 @@ constexpr Setting settings[] = {
 constexpr const OffsetId *moneyNeeds = needs<Player::moneyNeeds>;
 
 constexpr Item characterItems[] = {
-    Submenu("Jason", jasonPage).icon(icons::letterJ).about("Health, stamina, fitness, body and profile"),
-    Submenu("Lucia", luciaPage).icon(icons::letterL).about("Health, stamina, fitness, body and profile"),
-    Choice("Relationship", relationship::tier, relationship::tierNames)
+    Submenu("杰森", jasonPage).icon(icons::letterJ).about("生命值、耐力、健身、身体和形象"),
+    Submenu("露西娅", luciaPage).icon(icons::letterL).about("生命值、耐力、健身、身体和形象"),
+    Choice("关系", relationship::tier, relationship::tierNames)
         .icons(relationship::tierIcons)
         .onChange(relationship::changeTier)
         .needs(needs<relationshipNeeds>)
-        .about("Changes the points below too"),
-    Number("Relationship points", relationship::points, relationship::pointRange)
+        .about("也更改以下几点"),
+    Number("好感度", relationship::points, relationship::pointRange)
         .icon(icons::arrowUp)
         .onChange(relationship::changePoints)
         .needs(needs<relationshipNeeds>)
-        .about("The stage above follows the points"),
+        .about("上面的阶段遵循以下几点"),
 };
 
 constexpr Item cashItems[] = {
-    Choice("Add cash", amount, amountNames)
+    Choice("增加现金", amount, amountNames)
         .withoutPosition()
         .onConfirm([] { deposit.start(Account::Cash, amounts[amount]); })
         .needs(moneyNeeds)
-        .about("Cross adds this much; large amounts come in parts"),
-    Choice("Remove cash", amount, amountNames)
+        .about("×键增加了这么多；大量的东西分成几部分"),
+    Choice("减少现金", amount, amountNames)
         .withoutPosition()
         .onConfirm([] { take(Account::Cash, cash); })
         .needs(moneyNeeds)
-        .about("Cross takes this much away"),
-    Choice("Drop a bag of cash", amount, amountNames)
+        .about("×键带走了这么多"),
+    Choice("掉落一袋现金", amount, amountNames)
         .withoutPosition()
         .onConfirm([] { bags::drop(amounts[amount]); })
         .needs(needs<Player::moneyNeeds, bagNeeds>)
-        .about("Cross puts a bag in front of you; walk over it to get the money"),
-    Toggle("Lock cash", lockCash).foundBy("freeze").needs(moneyNeeds).about("Gives back what you spend"),
+        .about("×键把一个包放在你面前；走过去拿钱"),
+    Toggle("锁定现金", lockCash).foundBy("freeze").needs(moneyNeeds).about("回馈您所花费的钱"),
 };
 
 constexpr Item bankItems[] = {
-    Choice("Add to the bank", amount, amountNames)
+    Choice("存入银行", amount, amountNames)
         .withoutPosition()
         .onConfirm([] { deposit.start(Account::Bank, amounts[amount]); })
         .needs(moneyNeeds)
-        .about("Cross adds this much; large amounts come in parts"),
-    Choice("Remove from the bank", amount, amountNames)
+        .about("×键增加了这么多；大量的东西分成几部分"),
+    Choice("从银行取出", amount, amountNames)
         .withoutPosition()
         .onConfirm([] { take(Account::Bank, bank); })
         .needs(moneyNeeds)
-        .about("Cross takes this much away"),
-    Toggle("Lock bank", lockBank)
+        .about("×键带走了这么多"),
+    Toggle("锁定银行", lockBank)
         .foundBy("freeze")
         .needs(moneyNeeds)
-        .about("Gives back what you spend from your BuckMe account"),
+        .about("返还您从 BuckMe 账户中支出的费用"),
 };
 
 } // namespace

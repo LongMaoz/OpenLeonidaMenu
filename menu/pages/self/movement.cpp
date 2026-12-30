@@ -17,10 +17,10 @@ bool throughWalls;
 bool wingsuit;
 
 constexpr const char *runNames[] = {"x2", "x3", "x4", "x5", nullptr};
-constexpr const char *noClipNames[] = {"Slow", "Normal", "Fast", "Very fast", "Max", nullptr};
+constexpr const char *noClipNames[] = {"慢", "普通", "快速", "非常快", "最大", nullptr};
 constexpr float noClipSpeeds[] = {2.0F, 8.0F, 25.0F, 60.0F, 150.0F};
 static_assert(count(noClipNames) == count(noClipSpeeds) + 1, "one name for each speed");
-constexpr const char *airJumpNames[] = {"Off", "Double", "Triple", nullptr};
+constexpr const char *airJumpNames[] = {"关闭", "双倍", "三倍", nullptr};
 
 /* --- On foot --------------------------------------------------------------------------------- */
 
@@ -423,47 +423,47 @@ constexpr const OffsetId *airNeeds = needs<menu::natives::pedJumping, Entity::mo
 constexpr const OffsetId *noClipNeeds = needs<natives::entityFreeze, natives::entityMove, addresses::cameraForward>;
 
 constexpr Item runJumpItems[] = {
-    Toggle("Super run", superRun).needs(runNeeds).about("You run faster; walking and swimming stay the same"),
-    Choice("Run speed", runSpeed, runNames)
+    Toggle("超级奔跑", superRun).needs(runNeeds).about("你跑得更快；步行和游泳保持不变"),
+    Choice("奔跑速度", runSpeed, runNames)
         .partOf(superRun)
         .withoutPosition()
         .needs(runNeeds)
-        .about("How much faster you run"),
-    Toggle("Super jump", superJump).needs(jumpNeeds).about("You jump much higher"),
-    Number("Jump height", jumpHeight, heightRange, " m").partOf(superJump).needs(jumpNeeds).about("How high you jump"),
-    Choice("Multi jump", airJumps, airJumpNames)
+        .about("你跑得快多少"),
+    Toggle("超级跳跃", superJump).needs(jumpNeeds).about("你跳得更高"),
+    Number("跳跃高度", jumpHeight, heightRange, " m").partOf(superJump).needs(jumpNeeds).about("你跳多高"),
+    Choice("多段跳", airJumps, airJumpNames)
         .needs(airNeeds)
-        .about("Press the jump button again while you are in the air"),
-    Toggle("Air dash", airDash)
+        .about("当你在空中时再次按下跳跃按钮"),
+    Toggle("空中冲刺", airDash)
         .needs(airNeeds)
-        .about("Square in the air shoots you where the left stick points; Cross if you jump with Square"),
-    Number("Dash speed", dashSpeed, dashRange, " m/s")
+        .about("空中按 □ 键会朝左摇杆指向的方向射击；用 □ 键起跳时按 × 键"),
+    Number("冲刺速度", dashSpeed, dashRange, " m/s")
         .partOf(airDash)
         .needs(airNeeds)
-        .about("How fast the air dash is"),
+        .about("空中冲刺的速度有多快"),
 };
 
 constexpr Item glideItems[] = {
-    Toggle("Wingsuit glide", wingsuit)
+    Toggle("翼装滑翔", wingsuit)
         .needs(needs<Entity::velocityNeeds, natives::entityHeight>)
-        .about("When you fall, you glide to where the camera looks; look down to dive"),
-    Action("Sky drop", dropFromSky)
+        .about("当你跌倒时，你会滑向镜头所看到的地方；低头潜水"),
+    Action("高空落下", dropFromSky)
         .needs(needs<Player::teleportNeeds, Inventory::itemNeeds>)
-        .about("Puts you 1200 m up, with a parachute if you have none; on foot only"),
+        .about("将您带到 1200 米高空，如果您没有降落伞，请带上降落伞；只能步行"),
 };
 
 constexpr Item noClipItems[] = {
-    Toggle("No clip", noClip)
+    Toggle("穿墙模式", noClip)
         .foundBy("noclip walls")
         .needs(noClipNeeds)
-        .about("Fly through everything, also in a vehicle: left stick, R1 up, L1 down, L3 fast"),
-    Choice("No clip speed", noClipSpeed, noClipNames)
+        .about("飞越一切，也可以乘坐载具：左摇杆，R1向上，L1向下，L3快速"),
+    Choice("穿墙速度", noClipSpeed, noClipNames)
         .partOf(noClip)
         .needs(noClipNeeds)
-        .about("How fast you fly without L3"),
-    Toggle("Walk through walls", throughWalls)
+        .about("没有L3你能飞多快"),
+    Toggle("穿墙行走", throughWalls)
         .needs(needs<Entity::moveNeeds, menu::natives::entityCollision, natives::surfaceHeight>)
-        .about("Walk against a wall to go through it"),
+        .about("靠着墙走才能穿过它"),
 };
 
 } // namespace

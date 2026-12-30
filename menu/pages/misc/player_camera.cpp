@@ -33,7 +33,7 @@ struct Shift {
     float up;
 };
 
-constexpr const char *drivingViewNames[] = {"Normal", "Close", "Far", "Very far", "High", nullptr};
+constexpr const char *drivingViewNames[] = {"普通", "近", "远", "很远", "高", nullptr};
 constexpr Shift drivingShifts[] = {
     {.forward = 0.0F, .up = 0.0F},  {.forward = 1.5F, .up = -0.2F}, {.forward = -3.0F, .up = 0.5F},
     {.forward = -7.0F, .up = 1.2F}, {.forward = -2.0F, .up = 1.8F},
@@ -177,23 +177,23 @@ constexpr const OffsetId *firstPersonNeeds =
     needs<menu::natives::firstPersonOn, menu::natives::firstPersonSet, menu::natives::gameCameraShown>;
 
 constexpr Item myViewItems[] = {
-    Number("Field of view", fieldOfView, fieldRange, "%")
+    Number("视野", fieldOfView, fieldRange, "%")
         .shows(percentOfNormal)
         .needs(needs<hookNeeds>)
-        .about("More shows you more of what is around you; 100% is normal"),
-    Action("Reset field of view", [] { fieldOfView = normalFieldOfView; }).about("Back to 100%"),
-    Choice("Driving camera", drivingView, drivingViewNames)
+        .about("更多的内容可以让你更多地了解你周围的事物； 100%是正常的"),
+    Action("重置视野", [] { fieldOfView = normalFieldOfView; }).about("回到100%"),
+    Choice("驾驶视角", drivingView, drivingViewNames)
         .needs(needs<hookNeeds, menu::natives::firstPersonOn, natives::pedVehicle>)
-        .about("Where the camera is while you drive"),
-    Toggle("First person on foot", firstPersonOnFoot)
+        .about("开车时视角在哪里"),
+    Toggle("步行第一人称", firstPersonOnFoot)
         .needs(firstPersonNeeds)
-        .about("The game may leave it, but this brings it back"),
-    Toggle("First person in vehicles", firstPersonInVehicles)
+        .about("游戏可能会留下它，但这让它回来"),
+    Toggle("载具第一人称", firstPersonInVehicles)
         .needs(firstPersonNeeds)
-        .about("The game may leave it, but this brings it back"),
-    Toggle("No slow motion camera in crashes", noCrashCamera)
+        .about("游戏可能会留下它，但这让它回来"),
+    Toggle("碰撞时不触发慢动作", noCrashCamera)
         .needs(crashCameraNeeds)
-        .about("The camera stays behind your vehicle in a hard crash"),
+        .about("在发生严重碰撞事故时，摄像头位于载具后方"),
 };
 
 } // namespace

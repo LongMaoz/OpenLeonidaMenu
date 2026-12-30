@@ -50,7 +50,7 @@ class NearbyPick {
 /* The rows at the top, which are the same on all of these pages. */
 namespace nearbyPick {
 
-inline constexpr const char *amountNames[] = {"The marked one", "All nearby", nullptr};
+inline constexpr const char *amountNames[] = {"已标记对象", "附近全部", nullptr};
 inline constexpr ol::IntRange radiusRange = {.min = 10, .max = 100, .step = 10, .initial = 40};
 
 extern int32_t amount;
@@ -64,32 +64,32 @@ inline constexpr auto needed = ol::listOf<ol::nearbyNeeds, screenBoxNeeds, menu:
 
 /* Only for all of them, as the row "Which one" shows who the marked one is. */
 template <NearbyPick &pick>
-inline constexpr ol::Item who = ol::Info("Marked", [](ol::TextWriter &out) { pick.write(out); })
+inline constexpr ol::Item who = ol::Info("已标记", [](ol::TextWriter &out) { pick.write(out); })
                                     .shownWhile(isAll)
-                                    .about("The yellow boxes in the world show you who or what it is");
+                                    .about("世界上的黄色方框告诉你它是谁或是什么");
 
-inline constexpr ol::Item amountItem = ol::Choice("Use on", amount, amountNames)
+inline constexpr ol::Item amountItem = ol::Choice("作用于", amount, amountNames)
                                            .needs(ol::needs<needed>)
-                                           .about("Whether the rows below work on one of them or on all");
+                                           .about("下面的行是否适用于其中之一或所有");
 
 template <NearbyPick &pick> void openList(const ol::Page &page);
 
-template <NearbyPick &pick> inline ol::Page listPage = {.title = "Which one", .opened = openList<pick>};
+template <NearbyPick &pick> inline ol::Page listPage = {.title = "哪一个", .opened = openList<pick>};
 
 template <NearbyPick &pick> void openList(const ol::Page & /*page*/) {
     pick.openList(listPage<pick>);
 }
 
 template <NearbyPick &pick>
-inline constexpr ol::Item placeItem = ol::Submenu("Which one", listPage<pick>)
+inline constexpr ol::Item placeItem = ol::Submenu("哪一个", listPage<pick>)
                                           .shows([](ol::TextWriter &out) { pick.write(out); })
                                           .shownWhile([] { return !isAll(); })
                                           .needs(ol::needs<needed>)
-                                          .about("The yellow box in the world shows you who or what it is");
+                                          .about("世界上的黄色方框告诉你它是谁或是什么");
 
-inline constexpr ol::Item radiusItem = ol::Number("How far", radius, radiusRange, " m")
+inline constexpr ol::Item radiusItem = ol::Number("距离", radius, radiusRange, " m")
                                            .needs(ol::needs<needed>)
-                                           .about("Who or what is further away does not count");
+                                           .about("谁或什么更远的不算数");
 
 /* An action for each of them. */
 template <NearbyPick &pick, void (*act)(const ol::Entity &entity)>

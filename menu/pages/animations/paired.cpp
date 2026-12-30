@@ -64,7 +64,7 @@ constexpr Pair knockoutUppercut = pairOf(punching, "takedown_front_d2_v1_ko_uppe
 namespace beginner {
 
 constexpr int32_t me = 0;
-constexpr const char *names[] = {"Me", "The other one", nullptr};
+constexpr const char *names[] = {"我", "对方", nullptr};
 
 } // namespace beginner
 
@@ -118,22 +118,22 @@ constexpr Setting settings[] = {
 };
 
 constexpr Item items[] = {
-    Action("Stop animation", stop).needs(needs<natives::pedStopTasks>).about("You both move normally again"),
-    Choice("Who begins", begins, beginner::names).about("The one who begins does it to the other one"),
-    Number("Distance", distance, distanceRange, " cm").about("How far apart you stand at the start"),
-    Section("Teasing"),
+    Action("停止动作", stop).needs(needs<natives::pedStopTasks>).about("你们又恢复正常行动了"),
+    Choice("谁先开始", begins, beginner::names).about("开始的人对另一个人这样做"),
+    Number("距离", distance, distanceRange, " cm").about("一开始你们站的距离有多远"),
+    Section("挑逗"),
     animation("Flip the hat", hatFlip),
     animation("Slap that misses", dodgedSlap),
     animation("Push the head", headPush),
     animation("Trip up", trip),
-    Section("Shoving"),
+    Section("推搡"),
     animation("Light shove", lightShove),
     animation("Shove", shove),
     animation("Hard shove", hardShove),
     animation("Shove back", shoveBack),
     animation("Shove back harder", shoveBackHarder),
     animation("Shove to the ground", shoveDown),
-    Section("Fighting"),
+    Section("打斗"),
     animation("Countered grab", counteredGrab),
     animation("Break free", breakFree),
     animation("Counter a high punch", counterHigh),
@@ -157,4 +157,4 @@ const Feature pairedFeature = {
         },
 };
 
-const Page pairedPage = {.title = "With somebody", .items = items};
+const Page pairedPage = {.title = "与他人", .items = items};

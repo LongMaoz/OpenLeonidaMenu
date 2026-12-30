@@ -30,7 +30,7 @@ Vehicle nearestTrailer() {
 
 void showResult() {
     if (hasTrailer(Player::current().lastVehicle())) {
-        showHelp("The trailer is on.");
+        showHelp("拖车已连接。");
     } else {
         showProblem("The trailer does not fit on this vehicle.");
     }
@@ -76,18 +76,18 @@ void openTrailers(const Page & /*page*/) {
     trailers.openGroup(trailersPage, static_cast<int32_t>(VehicleKind::Trailer));
 }
 
-Page trailersPage = {.title = "Get a trailer", .opened = openTrailers};
+Page trailersPage = {.title = "获取拖车", .opened = openTrailers};
 
 constexpr Item trailerItems[] = {
-    Action("Attach nearest trailer", attach)
+    Action("连接最近拖车", attach)
         .needs(needs<menu::natives::vehicleAttachTrailer, menu::natives::vehicleHasTrailer, nearbyNeeds>)
-        .about("A trailer within 30 m; not every vehicle can pull every trailer"),
-    Action("Detach trailer", detach)
+        .about("30m以内的拖车；并非每辆车都能牵引每辆拖车"),
+    Action("断开拖车", detach)
         .needs(needs<menu::natives::vehicleDetachTrailer, menu::natives::vehicleHasTrailer>)
-        .about("Lets go of the trailer behind you"),
-    Submenu("Get a trailer", trailersPage)
+        .about("让我们离开你身后的拖车"),
+    Submenu("获取拖车", trailersPage)
         .foundBy("spawn")
-        .about("Puts it 10 m in front of you, and you stay in your vehicle"),
+        .about("将其放在您前方 10 m 处，您留在车内"),
 };
 
 } // namespace

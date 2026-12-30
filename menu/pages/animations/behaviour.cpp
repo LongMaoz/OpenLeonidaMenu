@@ -103,9 +103,9 @@ void doThing(const CatalogEntry &entry) {
 
 void openThings(const Page & /*page*/) {
     static Catalog catalog;
-    static constexpr Item stop = Action("Stop", animated::stopPeople)
+    static constexpr Item stop = Action("停止", animated::stopPeople)
                                      .needs(needs<natives::pedStopTasks>)
-                                     .about("Those you chose move normally again");
+                                     .about("你选择的那些人再次正常移动");
     catalog = {
         .groups = thingsToDo,
         .choose = doThing,
@@ -118,8 +118,8 @@ void openThings(const Page & /*page*/) {
 /* --- Face and walk --------------------------------------------------------------------------- */
 
 constexpr const char *faceNames[] = {
-    "Normal",  "Angry",    "Furious", "Agitated", "Anxious", "Brave", "Curious",   "Excited",
-    "Nervous", "Panicked", "Sad",     "Scared",   "Shocked", "Tired", "Exhausted", nullptr,
+    "普通",  "愤怒",    "暴怒", "焦躁", "焦虑", "勇敢", "好奇",   "兴奋",
+    "紧张", "恐慌", "悲伤",     "害怕",   "震惊", "疲惫", "精疲力竭", nullptr,
 };
 constexpr uint32_t faces[] = {
     textKeyOf("default_angry"),   textKeyOf("default_furious"),   textKeyOf("default_agitated"),
@@ -130,7 +130,7 @@ constexpr uint32_t faces[] = {
 };
 static_assert(count(faceNames) == count(faces) + 2, "one name for each face");
 
-constexpr const char *walkNames[] = {"Normal", "Slow zombie", "Fast zombie", nullptr};
+constexpr const char *walkNames[] = {"普通", "慢速僵尸", "快速僵尸", nullptr};
 constexpr uint32_t walks[] = {0, 0xb4de951e, 0x49ffcfdb};
 static_assert(count(walkNames) == count(walks) + 1, "one name for each walk");
 
@@ -229,18 +229,18 @@ constexpr Setting settings[] = {
 };
 
 constexpr Item items[] = {
-    Choice("Face", face, faceNames)
+    Choice("表情", face, faceNames)
         .needs(needs<menu::natives::pedMood, menu::natives::pedClearMood>)
-        .about("The mood that you can see on your face"),
-    Choice("Walk", walk, walkNames).needs(needs<menu::natives::pedWalkStyle>).about("How you walk"),
-    Toggle("My bodyguards too", guardsToo).about("They get the same face and walk"),
-    Toggle("Ready to fight", isReadyToFight)
+        .about("你的心情可以从你的脸上看到"),
+    Choice("行走", walk, walkNames).needs(needs<menu::natives::pedWalkStyle>).about("你走路的方式"),
+    Toggle("包括我的保镖", guardsToo).about("他们有相同的面孔和走路方式"),
+    Toggle("准备战斗", isReadyToFight)
         .needs(needs<menu::natives::pedFightStance>)
-        .about("You stand with your fists up"),
+        .about("你高举拳头站着"),
 };
 
 } // namespace
 
-Page thingsToDoPage = {.title = "Things to do", .opened = openThings, .keepsRows = true};
-const Page facePage = {.title = "Face & walk", .items = items};
+Page thingsToDoPage = {.title = "可做动作", .opened = openThings, .keepsRows = true};
+const Page facePage = {.title = "表情与走路", .items = items};
 const Feature behaviourFeature = {.settings = settings, .frame = frame};

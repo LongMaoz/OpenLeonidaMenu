@@ -55,10 +55,10 @@ class AutoDriver {
             stop();
         } else if (distance < arrived) {
             stop();
-            showHelp("You have arrived.");
+            showHelp("你已到达。");
         } else if (stillSeconds_ > endOfRoadSeconds && distance < endOfRoad) {
             stop();
-            showHelp("The road goes no nearer.");
+            showHelp("前方已无道路。");
         }
     }
 
