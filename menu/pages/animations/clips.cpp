@@ -115,7 +115,7 @@ constexpr CatalogEntry gestures[] = {
     {.name = "生气（男）", .id = clip(0x68a40019, textKeyOf("aggro_con_punct_frontmid_lr_003"))},
     {.name = "生气（女）", .id = clip(0x68a04ae2, 0x4e4fd0a)},
     {.name = "生气", .id = clip(0x3af55c24, 0x2eaee3e2)},
-    {.name = "Shocked", .id = clip(0x1b8737c5, 0xcc6ab7ae)},
+    {.name = "震惊", .id = clip(0x1b8737c5, 0xcc6ab7ae)},
     {.name = "凯伦大喊", .id = clip(0xab906998, 0x7b5430cf)},
     {.name = "欢呼（女）", .id = clip(scenario("stand@cheer@drink@female_a"))},
 };
@@ -190,7 +190,7 @@ constexpr CatalogEntry stripClub[] = {
 };
 
 constexpr CatalogEntry twerk[] = {
-    {.name = "Twerk", .id = clip(0x2bab5202)},
+    {.name = "电臀舞", .id = clip(0x2bab5202)},
     {.name = "电臀舞 2", .id = clip(0x6e5a327a)},
     {.name = "扭臀（舞台）", .id = clip(0xab3118e5)},
     {.name = "电臀舞（摊位）", .id = clip(0xcdd5d05c)},
@@ -224,7 +224,7 @@ constexpr CatalogEntry privateDance[] = {
 constexpr CatalogGroup adult[] = {
     {.name = "性感", .entries = sexy},
     {.name = "脱衣舞俱乐部", .entries = stripClub},
-    {.name = "Twerk", .entries = twerk},
+    {.name = "电臀舞", .entries = twerk},
     {.name = "私人舞蹈", .entries = privateDance},
 };
 

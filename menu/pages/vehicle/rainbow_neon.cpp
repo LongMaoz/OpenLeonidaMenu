@@ -18,7 +18,7 @@ uint8_t shade(uint32_t part) {
 } // namespace
 
 int32_t speed;
-const char *const speedNames[] = {"Off", "Slow", "Normal", "Fast", nullptr};
+const char *const speedNames[] = {"关闭", "慢", "普通", "快速", nullptr};
 static_assert(count(speedNames) == count(partFrames) + 2, "one name for each speed");
 
 /* The game shows a light for one frame. */

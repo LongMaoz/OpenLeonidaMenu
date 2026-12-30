@@ -214,8 +214,8 @@ constexpr Item items[] = {
     about<writeKind>("类型").needs(needs<findNeeds>).about("无论是人、动物、载具还是物体"),
     about<writeName>("名称").needs(needs<findNeeds>),
     about<writeModel>("模型").needs(needs<findNeeds>).about("游戏知道的数字"),
-    about<writeHealth>("Health").needs(needs<findNeeds>),
-    about<writeDistance>("Distance").needs(needs<findNeeds>),
+    about<writeHealth>("生命值").needs(needs<findNeeds>),
+    about<writeDistance>("距离").needs(needs<findNeeds>),
     about<writeSpeed>("速度").needs(needs<findNeeds>),
     Section("操作"),
     Action("复制", withTarget<copy>)

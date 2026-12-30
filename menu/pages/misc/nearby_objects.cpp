@@ -140,28 +140,28 @@ constexpr Item items[] = {
         .needs(needs<needed, Player::teleportNeeds>)
         .about("只有你在移动，物体却没有移动"),
     action<pick, kick>("踢", moveNeeds).about("它飞离你而去"),
-    action<pick, jump>("Jump", moveNeeds).about("它跳到空中一次"),
-    action<pick, launch>("Launch into the sky", moveNeeds),
+    action<pick, jump>("跳跃", moveNeeds).about("它跳到空中一次"),
+    action<pick, launch>("射向天空", moveNeeds),
     action<pick, putOnGround>("放在地上", needs<needed, natives::entitySetPosition, natives::surfaceHeight>)
         .about("对于一个悬挂在空中的人来说"),
     NearbySwitch::item<orbiting>("在我周围飞翔", moveNeeds).about("它在 4 m 外围绕着您转"),
     NearbySwitch::item<pulled>("拉到我身边", moveNeeds).about("它飞向你并停在 5 m 外"),
-    NearbySwitch::item<floating>("No gravity", moveNeeds).foundBy("zero").about("它漂浮在它所在的地方"),
-    NearbySwitch::item<spinning>("Spin", moveNeeds),
+    NearbySwitch::item<floating>("无重力", moveNeeds).foundBy("zero").about("它漂浮在它所在的地方"),
+    NearbySwitch::item<spinning>("旋转", moveNeeds),
     Section("开关"),
-    NearbySwitch::item<frozen>("Freeze", needs<needed, menu::natives::entityHold>)
+    NearbySwitch::item<frozen>("冻结", needs<needed, menu::natives::entityHold>)
         .about("它停留在原处，也在空中"),
     NearbySwitch::item<passable>("走过它", needs<needed, menu::natives::entityCollision>)
         .about("人、车、子弹也穿过它"),
-    NearbySwitch::item<invisible>("Invisible", needs<needed, natives::entityVisible>),
-    NearbySwitch::item<seeThrough>("See-through", needs<nearbyActs::seeThroughNeeds>),
+    NearbySwitch::item<invisible>("隐身", needs<needed, natives::entityVisible>),
+    NearbySwitch::item<seeThrough>("透视", needs<nearbyActs::seeThroughNeeds>),
     Section("摧毁"),
-    action<pick, nearbyActs::explode>("Explode", needs<needed, natives::pedExplosion>),
+    action<pick, nearbyActs::explode>("爆炸", needs<needed, natives::pedExplosion>),
     action<pick, nearbyActs::setOnFire>("放火烧", needs<nearbyActs::burnNeeds>),
     action<pick, nearbyActs::putOut>("把火扑灭", needs<nearbyActs::burnNeeds>),
     Section("其他"),
     Action("复制", copy).needs(needs<needed, propNeeds>).about("在它旁边放另一张"),
-    action<pick, nearbyActs::remove>("Remove", needs<needed, Entity::removeNeeds>).about("把它带离世界"),
+    action<pick, nearbyActs::remove>("移除", needs<needed, Entity::removeNeeds>).about("把它带离世界"),
 };
 
 void frame() {

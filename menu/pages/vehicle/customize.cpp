@@ -44,7 +44,7 @@ constexpr Slot wheels[] = {
     {"轮圈颜色", PartSlot::RimColour},
     {"轮圈布局", PartSlot::RimLayout},
     {"轮辋饰面", PartSlot::RimFinish},
-    {"Tyres", PartSlot::Tyres, false},
+    {"轮胎", PartSlot::Tyres, false},
     {"轮胎刻字", PartSlot::TyreLetters, true, Offer::All},
     {"轮胎形状", PartSlot::TyreShape, false},
     {"后轮胎形状", PartSlot::RearTyreShape},
@@ -149,7 +149,7 @@ constexpr Slot performance[] = {
     {"就职", PartSlot::Induction},
     {"传播", PartSlot::Transmission, true, Offer::Fitting, Control::Choice},
     {"促进", PartSlot::Boost},
-    {"Brakes", PartSlot::Brakes},
+    {"刹车", PartSlot::Brakes},
     {"暂停", PartSlot::Suspension, true, Offer::Fitting, Control::Slider},
     {"前悬架", PartSlot::FrontSuspension, true, Offer::Fitting, Control::Slider},
     {"后悬架", PartSlot::RearSuspension, true, Offer::Fitting, Control::Slider},
@@ -159,7 +159,7 @@ constexpr Slot performance[] = {
 constexpr Slot interior[] = {
     {"方向盘", PartSlot::SteeringWheel},
     {"齿轮旋钮", PartSlot::GearKnob},
-    {"Seats", PartSlot::Seats},
+    {"座位", PartSlot::Seats},
     {"防滚架", PartSlot::Rollcage},
 };
 
@@ -178,17 +178,17 @@ constexpr Slot plate[] = {
 };
 // NOLINTEND(modernize-use-designated-initializers)
 
-constexpr Group paintGroup = {.name = "Garage paints", .icon = icons::brush, .slots = paint};
+constexpr Group paintGroup = {.name = "车库车漆", .icon = icons::brush, .slots = paint};
 
 constexpr Group groups[] = {
-    {.name = "Wheels", .icon = icons::carGear, .slots = wheels},
+    {.name = "轮毂", .icon = icons::carGear, .slots = wheels},
     {.name = "车身", .icon = icons::wrenchDouble, .slots = body},
     {.name = "灯和窗户", .icon = icons::battery, .slots = lights},
     {.name = "化妆品", .icon = icons::brush, .slots = cosmetics},
     {.name = "表现", .icon = icons::engine, .slots = performance},
     {.name = "内部的", .icon = icons::carKey, .slots = interior},
     {.name = "附加功能", .icon = icons::plus, .slots = extras},
-    {.name = "License plate", .icon = icons::cards, .slots = plate},
+    {.name = "车牌", .icon = icons::cards, .slots = plate},
 };
 
 constexpr int32_t mostSlots = count(body); /* in one group */
@@ -483,9 +483,9 @@ void writeWorn(TextWriter &out, const Item &item) {
     if (const char *const name = worn ? nameOf(worn) : nullptr) {
         out.append(name);
     } else if (!slot.isRemovable && worn == garage.standardIn(slot.slot)) {
-        out.append("Standard");
+        out.append("标准");
     } else if (!worn) {
-        out.append("None");
+        out.append("无");
     } else if (const int32_t number = garage.numberOf(worn);
                number > 0 && worn.slot == slot.slot && offerOf(slot) == Offer::Fitting) {
         out.append(slot.label, " ", number);
@@ -591,7 +591,7 @@ class QuickSlot {
         collectParts(all);
         slot_ = &slot;
         size_ = clamp(shownCount, 0, mostParts);
-        names_[0] = "None";
+        names_[0] = "无";
         for (int32_t i = 0; i < size_; i++) {
             parts_[i] = shownParts[i];
             names_[i + 1] = parts_[i].name;

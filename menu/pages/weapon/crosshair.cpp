@@ -3,7 +3,7 @@
 using namespace ol;
 
 const char *const crosshairNames[] = {
-    "Game's own",       "None",       "点",   "简单的", "Pistol", "自动的", "霰弹枪", "狙击手", "火箭发射器",
+    "游戏默认",       "无",       "点",   "简单的", "手枪", "自动的", "霰弹枪", "狙击手", "火箭发射器",
     "榴弹发射器", "中心点", nullptr,
 };
 int32_t crosshair; /* 0 leaves it to the game */
@@ -11,11 +11,11 @@ int32_t crosshair; /* 0 leaves it to the game */
 namespace {
 
 constexpr uint32_t styles[] = {
-    textKeyOf("None"),
+    textKeyOf("无"),
     textKeyOf("点"),
     textKeyOf("简单的"),
-    textKeyOf("Pistol"),
-    textKeyOf("Auto"),
+    textKeyOf("手枪"),
+    textKeyOf("自动"),
     textKeyOf("霰弹枪"),
     textKeyOf("狙击手"),
     textKeyOf("Rocket_Launcher"),

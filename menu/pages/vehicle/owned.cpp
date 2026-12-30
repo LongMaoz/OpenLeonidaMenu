@@ -174,7 +174,7 @@ void writeLabel(MarkedVehicle &marked) {
         writeEntityName(label, vehicle);
     } else {
         const char *const kind = gameText(marked.mark.name);
-        label.append(kind ? kind : "Vehicle");
+        label.append(kind ? kind : "载具");
     }
     const float distance = Player::current().position().distance(marked.mark.position);
     label.append(", ", static_cast<int32_t>(distance), " 米");

@@ -43,9 +43,9 @@ const char *const openLeftNames[] = {
     "方向键右", "方向键左", "方向键上", "方向键下", "L1", "L2", "L3", nullptr,
 };
 const char *const openRightNames[] = {"R3", "R1", "R2", "□键", "△键", nullptr};
-const char *const menuStyleNames[] = {"Classic", "类别", nullptr};
-const char *const anchorNames[] = {"Right", "居中", "Left", nullptr};
-const char *const hintPlaceNames[] = {"Off", "菜单中", "屏幕底部", nullptr};
+const char *const menuStyleNames[] = {"经典", "类别", nullptr};
+const char *const anchorNames[] = {"右", "居中", "左", nullptr};
+const char *const hintPlaceNames[] = {"不显示", "菜单中", "屏幕底部", nullptr};
 
 static_assert(count(openLeftNames) == count(leftButtons) + 1, "every button needs a name");
 static_assert(count(openRightNames) == count(rightButtons) + 1, "every button needs a name");
@@ -144,7 +144,7 @@ void resetColorsAndFonts() {
 void orOfTheme(TextWriter &out, const Item &item) {
     const auto &[value, range, unit] = item.number();
     if (*value == range->min) {
-        out.append("Theme");
+        out.append("主题");
     } else {
         out.append(*value, unit);
     }

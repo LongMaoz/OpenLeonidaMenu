@@ -236,7 +236,7 @@ constexpr Item speedItems[] = {
         .needs(needs<handlingNeeds>)
         .about("如果动力充足，可超过游戏允许的 540 公里/小时（335 英里/小时）"),
     Number("加速上限", throttleSpeed, throttleRange, " km/h")
-        .shows(lowestIs<"Off">)
+        .shows(lowestIs<"关闭">)
         .needs(speedNeeds)
         .about("按住 R2 可以比单独使用发动机更快，直到这个速度"),
 };

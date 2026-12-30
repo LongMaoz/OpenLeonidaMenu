@@ -145,7 +145,7 @@ struct Area {
 };
 
 constexpr Area areas[] = {
-    {"Head", TattooArea::Head},          {"脖子", TattooArea::Neck},          {"Chest", TattooArea::Chest},
+    {"头部", TattooArea::Head},          {"脖子", TattooArea::Neck},          {"胸部", TattooArea::Chest},
     {"胃", TattooArea::Stomach},    {"返回", TattooArea::Back},          {"左臂", TattooArea::LeftArm},
     {"右臂", TattooArea::RightArm}, {"手", TattooArea::Hands},        {"左腿", TattooArea::LeftLeg},
     {"右腿", TattooArea::RightLeg}, {"其他地方", TattooArea::Other},

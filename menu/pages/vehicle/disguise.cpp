@@ -8,7 +8,7 @@ namespace disguise {
 
 int32_t choice;
 const char *const names[] = {
-    "Off",
+    "关闭",
     "沙发",
     "床",
     "台球桌",

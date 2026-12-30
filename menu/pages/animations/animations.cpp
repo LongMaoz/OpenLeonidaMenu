@@ -49,7 +49,7 @@ class NowPlaying {
         } else if (progress_ >= 0) {
             out.append(nameOf(doing_.clip), ", ", static_cast<int32_t>(progress_ * 100.0F), " %");
         } else {
-            out.append("Nothing");
+            out.append("无");
         }
     }
 

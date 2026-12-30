@@ -50,7 +50,7 @@ StationSettings settingsAt(int32_t place) {
 FixedList<StationId, mostStations> ids;
 char nameTexts[mostStations][32];
 const char *names[mostStations + 1] = {"-", nullptr};
-const char *everyCarNames[mostStations + 2] = {"Off", nullptr};
+const char *everyCarNames[mostStations + 2] = {"关闭", nullptr};
 int32_t stationChoice;
 
 int32_t placeOf(StationId station) {

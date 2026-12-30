@@ -8,7 +8,7 @@ using namespace ol;
 int32_t bulletType;
 bool guidedRockets;
 
-const char *const bulletTypeNames[] = {"Normal", "火箭", "击晕", nullptr};
+const char *const bulletTypeNames[] = {"普通", "火箭", "击晕", nullptr};
 
 namespace {
 

@@ -133,7 +133,7 @@ void dropWhatIsLeft() {
 } // namespace
 
 int32_t mode;
-const char *const modeNames[] = {"Off", "在我之上", "在我的屋顶上", "在我身后", nullptr};
+const char *const modeNames[] = {"关闭", "在我之上", "在我的屋顶上", "在我身后", nullptr};
 
 void reset() {
     carried = {};

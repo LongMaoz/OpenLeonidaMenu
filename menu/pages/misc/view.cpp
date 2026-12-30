@@ -142,7 +142,7 @@ Page allEffectsPage = {.title = "所有画面效果", .opened = openEffects, .ke
 
 void writeChosenEffect(TextWriter &out) {
     const char *const name = nameIn(screenEffectGroups, chosenEffect);
-    out.append(name ? name : "None");
+    out.append(name ? name : "无");
 }
 
 constexpr IntRange amountRange = {.min = 10, .max = 300, .step = 10, .initial = 100};

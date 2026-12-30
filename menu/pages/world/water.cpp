@@ -165,7 +165,7 @@ constexpr Item items[] = {
     Choice("波浪", waves, waveNames).needs(waterNeeds).about("海浪有多高"),
     Choice("水色", color, colorNames).color(waterSample).needs(waterNeeds).about("水看起来如何"),
     Number("水位", height, heightRange, " 米")
-        .shows(firstIs<"Normal">)
+        .shows(firstIs<"普通">)
         .needs(needs<menu::natives::waterHeight>)
         .about("升高或降低水位，也适用于船只；旱地通常不会被淹没"),
     Toggle("水体力场", forceField)

@@ -172,7 +172,7 @@ void showsHotkey(TextWriter &out) {
     if (!isAtOnce) {
         out.append(notForNumbers);
     } else if (index < 0) {
-        out.append("None");
+        out.append("无");
     } else {
         out.append("R3 + R1 + ", hotkeyButtons[index].label);
     }
@@ -183,7 +183,7 @@ void showsWheel(TextWriter &out) {
         out.append(notForNumbers);
         return;
     }
-    out.append(wheelRows.find(added) ? "On" : "Off", ", ", wheelRows.size(), " / ", mostOnWheel, " 已使用");
+    out.append(wheelRows.find(added) ? "开启" : "关闭", ", ", wheelRows.size(), " / ", mostOnWheel, " 已使用");
 }
 
 Item items[4];

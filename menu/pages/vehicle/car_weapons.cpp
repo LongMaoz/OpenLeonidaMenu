@@ -183,7 +183,7 @@ constexpr CarWeapon weapons[] = {
 
 int32_t weapon;
 const char *const weaponNames[] = {
-    "Off", "机枪", "手榴弹", "火箭", "莫洛托夫", "Flare", "炸弹", nullptr,
+    "关闭", "机枪", "手榴弹", "火箭", "莫洛托夫", "信号弹", "炸弹", nullptr,
 };
 static_assert(count(weaponNames) == count(weapons) + 2, "one name for each weapon");
 

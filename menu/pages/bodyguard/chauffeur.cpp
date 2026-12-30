@@ -231,9 +231,9 @@ void Chauffeur::driveToWaypoint() {
     const bool isStanding = isOrdered_ && vehicle_.speed() < standing;
     stillSeconds_ = isStanding ? stillSeconds_ + frameSeconds() : 0.0F;
     if (distance < arrived) {
-        wait("You have arrived.");
+        wait("你已到达。");
     } else if (stillSeconds_ > endOfRoadSeconds && distance < endOfRoad) {
-        wait("The road goes no nearer.");
+        wait("前方已无道路。");
     } else if (!isOrdered_) {
         destination_ = waypoint;
         destination_.z = vehicle_.position().z + 1.0F;

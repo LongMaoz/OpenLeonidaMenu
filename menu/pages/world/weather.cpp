@@ -195,7 +195,7 @@ constexpr Item items[] = {
     pick<Weather::Rain>("雨"),
     pick<Weather::Thunder>("雷"),
     pick<Weather::Thunderstorm>("雷雨"),
-    pick<Weather::Hurricane>("Hurricane"),
+    pick<Weather::Hurricane>("飓风"),
     pick<Weather::Sandstorm>("沙暴"),
 };
 

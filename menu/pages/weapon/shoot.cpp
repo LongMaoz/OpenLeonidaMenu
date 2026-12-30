@@ -94,7 +94,7 @@ const Setting settings[] = {
 } // namespace
 
 const char *const shootPeopleNames[] = {
-    "Off", "人物", "狗", "猫", "野猪", "鳄鱼", "火烈鸟", "鹈", "鹿", nullptr,
+    "关闭", "人物", "狗", "猫", "野猪", "鳄鱼", "火烈鸟", "鹈", "鹿", nullptr,
 };
 static_assert(count(shootPeopleNames) == count(animals) + 3, "one name for each animal");
 

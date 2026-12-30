@@ -55,7 +55,7 @@ struct OutfitList {
     static constexpr int32_t most = 64;
 
     int32_t chosen = 0;
-    const char *names[most + 1] = {"None"};
+    const char *names[most + 1] = {"无"};
     uint32_t variants[most] = {}; /* 0 when there are none */
 
     void collect(uint64_t model) {
@@ -225,7 +225,7 @@ constexpr IntRange guardRange = {.min = 0, .max = FormationOrders::most, .step =
 
 constexpr Item guardLookItems[] = {
     Number("哪个保镖", chosenGuard, guardRange)
-        .shows(lowestIs<"All">)
+        .shows(lowestIs<"全部">)
         .onChange(listOutfits)
         .about("下面几行是关于谁的；黄色框显示您"),
     Choice("服装", outfits.chosen, outfits.names)

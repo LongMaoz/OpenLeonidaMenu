@@ -295,24 +295,24 @@ constexpr Item items[] = {
     act<setOnWheels>("设置在轮子上", needs<needed, natives::vehicleOnGround>)
         .about("对于侧卧或屋顶侧卧的情况"),
     Section("摧毁"),
-    act<explode>("Explode", needs<needed, natives::vehicleExplode>),
+    act<explode>("爆炸", needs<needed, natives::vehicleExplode>),
     action<pick, nearbyActs::setOnFire>("放火烧", needs<nearbyActs::burnNeeds>),
     action<pick, nearbyActs::putOut>("把火扑灭", needs<nearbyActs::burnNeeds>),
-    act<launch>("Launch into the sky", moveNeeds),
+    act<launch>("射向天空", moveNeeds),
     act<crash>("让它崩溃", moveNeeds).about("非常快地向前射击"),
-    act<killEngine>("Break the engine", needs<needed, natives::vehicleSetEngineHealth>).foundBy("kill"),
-    act<devices::burstTyres>("Burst the tyres", needs<needed, menu::natives::vehicleBreak>),
+    act<killEngine>("损坏引擎", needs<needed, natives::vehicleSetEngineHealth>).foundBy("kill"),
+    act<devices::burstTyres>("爆胎", needs<needed, menu::natives::vehicleBreak>),
     act<devices::smashWindows>("砸碎窗户", needs<needed, menu::natives::vehicleSmashWindow>),
-    act<devices::wreckBody>("Wreck the body", needs<needed, menu::natives::vehicleBreak>)
+    act<devices::wreckBody>("损坏车身", needs<needed, menu::natives::vehicleBreak>)
         .foundBy("destroy")
         .about("它仍然可以行驶，但看起来像是经历了一次严重的碰撞之后"),
-    act<emptyFuel>("Empty the tank", needs<needed, natives::vehicleSetFuel>).foundBy("fuel gas"),
+    act<emptyFuel>("清空油箱", needs<needed, natives::vehicleSetFuel>).foundBy("fuel gas"),
     Section("修复"),
     act<repairVehicle>("维修", needs<needed, Vehicle::repairNeeds>).about("和新的一样好"),
     act<refuel>("加油", needs<needed, natives::vehicleSetFuel>),
-    act<wash>("Wash", needs<needed, natives::vehicleWash>),
+    act<wash>("清洗", needs<needed, natives::vehicleWash>),
     Section("外观"),
-    act<paintRandomly>("Random colour", partNeeds),
+    act<paintRandomly>("随机颜色", partNeeds),
     act<customise>("随意看看", partNeeds).about("随机零件、随机颜色和最佳性能"),
     act<maxOut>("最大输出", partNeeds).about("最好的零件和镀铬"),
     Choice("霓虹底盘灯", neon, devices::neonNames)
@@ -323,14 +323,14 @@ constexpr Item items[] = {
     act<makeDirty>("把它弄脏", needs<needed, menu::natives::vehicleSetDirt>),
     act<devices::lowerWindows>("摇下车窗", needs<needed, menu::natives::vehicleLowerWindows>),
     act<devices::raiseWindows>("把车窗摇起来", needs<needed, menu::natives::vehicleRaiseWindow>),
-    NearbySwitch::item<rainbow>("Rainbow paint", partNeeds),
-    NearbySwitch::item<seeThrough>("See-through", needs<nearbyActs::seeThroughNeeds>),
-    NearbySwitch::item<invisible>("Invisible", needs<needed, natives::entityVisible>),
+    NearbySwitch::item<rainbow>("彩虹车漆", partNeeds),
+    NearbySwitch::item<seeThrough>("透视", needs<nearbyActs::seeThroughNeeds>),
+    NearbySwitch::item<invisible>("隐身", needs<needed, natives::entityVisible>),
     Section("开关"),
-    NearbySwitch::item<frozen>("Freeze", needs<needed, menu::natives::entityHold>)
+    NearbySwitch::item<frozen>("冻结", needs<needed, menu::natives::entityHold>)
         .about("它停留在原处，也在空中"),
-    NearbySwitch::item<invincible>("Invincible", needs<needed, Entity::invincibleNeeds>).about("没有什么可以损坏它"),
-    NearbySwitch::item<solidTyres>("Bulletproof tyres", needs<needed, menu::natives::vehicleTyresBurst>)
+    NearbySwitch::item<invincible>("无敌", needs<needed, Entity::invincibleNeeds>).about("没有什么可以损坏它"),
+    NearbySwitch::item<solidTyres>("防弹轮胎", needs<needed, menu::natives::vehicleTyresBurst>)
         .about("没有什么可以击碎他们"),
     NearbySwitch::item<locked>("锁好门", needs<needed, menu::natives::vehicleLock>)
         .about("没人能进去，连你也不能进去"),
@@ -339,13 +339,13 @@ constexpr Item items[] = {
     NearbySwitch::item<lit>("车头灯亮起", needs<needed, menu::natives::vehicleSetLights>),
     NearbySwitch::item<blinking>("危险警示灯", needs<needed, menu::natives::vehicleIndicator>),
     NearbySwitch::item<honking>("鸣喇叭", needs<needed, menu::natives::vehicleHonk, menu::natives::vehicleStopHonking>),
-    NearbySwitch::item<alarm>("Alarm", needs<needed, menu::natives::vehicleStartAlarm, menu::natives::vehicleSetAlarm>),
-    NearbySwitch::item<siren>("Siren", needs<needed, menu::natives::vehicleSiren>),
-    NearbySwitch::item<floating>("No gravity", moveNeeds).foundBy("zero").about("它漂浮在它所在的地方"),
-    NearbySwitch::item<spinning>("Spin", moveNeeds),
+    NearbySwitch::item<alarm>("警报", needs<needed, menu::natives::vehicleStartAlarm, menu::natives::vehicleSetAlarm>),
+    NearbySwitch::item<siren>("警笛", needs<needed, menu::natives::vehicleSiren>),
+    NearbySwitch::item<floating>("无重力", moveNeeds).foundBy("zero").about("它漂浮在它所在的地方"),
+    NearbySwitch::item<spinning>("旋转", moveNeeds),
     NearbySwitch::item<pulled>("拉到我身边", moveNeeds).about("它飞向你并停在 5 m 外"),
     Section("其他"),
-    action<pick, nearbyActs::remove>("Remove", needs<needed, Entity::removeNeeds>).about("把它带离世界"),
+    action<pick, nearbyActs::remove>("移除", needs<needed, Entity::removeNeeds>).about("把它带离世界"),
 };
 
 void frame() {

@@ -216,7 +216,7 @@ void goBack() {
     } else if (isInAnotherBody()) {
         returnToOwnBody();
     } else {
-        showHelp(isCancelled ? "The change is cancelled." : "你在你自己的身体里。");
+        showHelp(isCancelled ? "已取消更换。" : "你在你自己的身体里。");
     }
 }
 

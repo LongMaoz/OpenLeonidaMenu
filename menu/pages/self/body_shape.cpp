@@ -512,7 +512,7 @@ constexpr Item partItems[] = {
     part("建造", BodyPart::Build).about("故事和进度下的肌肉或身体脂肪评级位于此之前"),
     slider("机身尺寸", bodyNow.size, sizeRange).about("使整个身体变大"),
     part("身体脂肪", BodyPart::BodyFat),
-    part("Muscle", BodyPart::Muscle),
+    part("肌肉车", BodyPart::Muscle),
     part("肌肉外观", BodyPart::MuscleLook),
     Section("胸部"),
     part("胸部脂肪", BodyPart::ChestFat),

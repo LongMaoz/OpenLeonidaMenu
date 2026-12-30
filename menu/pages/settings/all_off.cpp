@@ -49,12 +49,12 @@ bool canBeOff(const Item::ChoiceValue &choice) {
 
 /* Whether the number it has at first leaves the game as it is. */
 bool isNormalAtFirst(const Item &item) {
-    return item.shownText() == TextFunction(firstIs<"Normal">) || item.shownText() == TextFunction(percentOfNormal);
+    return item.shownText() == TextFunction(firstIs<"普通">) || item.shownText() == TextFunction(percentOfNormal);
 }
 
 /* Whether one of its numbers leaves the game as it is. */
 bool canBeOff(const Item &item) {
-    return item.shownText() == TextFunction(lowestIs<"Off">) || isNormalAtFirst(item);
+    return item.shownText() == TextFunction(lowestIs<"关闭">) || isNormalAtFirst(item);
 }
 
 /* The value that switches it off. */

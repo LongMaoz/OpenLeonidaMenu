@@ -14,8 +14,8 @@ struct Slot {
 };
 
 // NOLINTBEGIN(modernize-use-designated-initializers): tables in the order of Slot
-constexpr Slot camo = {"Camo", WeaponSlot::Camo};
-constexpr Slot wood = {"Wood", WeaponSlot::Wood};
+constexpr Slot camo = {"迷彩", WeaponSlot::Camo};
+constexpr Slot wood = {"木纹", WeaponSlot::Wood};
 
 /* The colours, and then the finishes of the same surfaces. */
 constexpr Slot surfaces[] = {
@@ -44,7 +44,7 @@ struct Layout {
 
 /* The game has no names for these. */
 constexpr Layout camoLayouts[] = {
-    {.id = 0xf4e5e1e4, .name = "Standard"},
+    {.id = 0xf4e5e1e4, .name = "标准"},
     {.id = 0xa994bb62, .name = "部分的"},
     {.id = 0x290d3a59, .name = "满的"},
 };
@@ -68,17 +68,17 @@ const char *labelOf(WeaponPartKind kind) {
     case WeaponPartKind::Handguard:
         return "护手";
     case WeaponPartKind::Grip:
-        return "Grip";
+        return "抓地力";
     case WeaponPartKind::Foregrip:
         return "前握把";
     case WeaponPartKind::Light:
-        return "Light";
+        return "小";
     case WeaponPartKind::Trigger:
         return "扳机";
     case WeaponPartKind::Signature:
         return "签名";
     case WeaponPartKind::Look:
-        return "Look";
+        return "外观";
     case WeaponPartKind::Other:
         break;
     }
@@ -354,7 +354,7 @@ class QuickSlot {
 
         int32_t used = 0;
         if (canBeEmpty_) {
-            names_[used++] = "None";
+            names_[used++] = "无";
         }
         chosen_ = 0;
         for (int32_t i = 0; i < list_.size(); i++) {
@@ -618,7 +618,7 @@ WornName wornNames[count(surfaces) + 2]; /* with camo and wood */
 void WornName::write(TextWriter &out, const Item &item) {
     WornName &worn = wornNames[&item.context<WornName>() - wornNames];
     worn.update();
-    out.append(worn.part_ ? worn.name_ : "None");
+    out.append(worn.part_ ? worn.name_ : "无");
 }
 
 /* A page for each colour and finish. */

@@ -483,7 +483,7 @@ constexpr Item spawnGuardItems[] = {
     Number("数量", amount, amountRange).about("当你按“获取保镖”时会有多少人来"),
     Submenu("身份", modelPage)
         .shows(writeModel)
-        .disabledWhile(randomModels, "Turn off \"Everyone different\" first")
+        .disabledWhile(randomModels, "请先关闭\"各不相同\"")
         .about("新保镖的性格；当下面的行打开时不会"),
     Toggle("各不相同", randomModels)
         .foundBy("random model")

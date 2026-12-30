@@ -71,7 +71,7 @@ struct Refusal {
 constexpr Refusal pageGone = {404, "page_gone", "此页面不再存在。"};
 constexpr Refusal rowGone = {404, "row_gone", "这一行已经不存在了。"};
 constexpr Refusal notInGame = {409, "not_in_game", "该玩家现在不在游戏中。"};
-constexpr Refusal notAvailable = {409, "not_available", "This does not work in this version of the game."};
+constexpr Refusal notAvailable = {409, "not_available", "此版本游戏中无法使用。"};
 constexpr Refusal pictureGone = {404, "picture_gone", "游戏里没有这个图。"};
 constexpr Refusal menuClosed = {409, "not_now", "菜单已关闭。"};
 constexpr Refusal buttonUnused = {409, "not_now", "菜单现在不使用此按钮。"};

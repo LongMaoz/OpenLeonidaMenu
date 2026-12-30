@@ -131,7 +131,7 @@ static_assert(count(trickNames) == count(tricks) + 2, "one name for each trick, 
 int32_t speedLimit;
 
 int32_t balance;
-const char *const balanceNames[] = {"Off", "前轮离地", "斯托皮", "两个轮子，左边", "两个轮子，右侧", nullptr};
+const char *const balanceNames[] = {"关闭", "前轮离地", "斯托皮", "两个轮子，左边", "两个轮子，右侧", nullptr};
 
 void runTrick() {
     const Vehicle vehicle = Player::current().vehicle();

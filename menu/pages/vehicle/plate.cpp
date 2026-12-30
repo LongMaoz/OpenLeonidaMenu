@@ -152,7 +152,7 @@ void useChoice() {
 }
 
 void typeOwn() {
-    typeText("License plate", ownText, [](const char *text) {
+    typeText("车牌", ownText, [](const char *text) {
         fitToPlate(ownText, text);
         useText(ownText);
     });

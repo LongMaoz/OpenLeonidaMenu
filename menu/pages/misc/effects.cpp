@@ -129,7 +129,7 @@ constexpr const OffsetId *pictureNeeds =
 
 constexpr Item slider(const char *label, PictureEffect &effect, const IntRange &range) {
     return Number(label, effect.wanted(), range)
-        .shows(range.initial == range.min ? lowestIs<"Off"> : firstIs<"Normal">)
+        .shows(range.initial == range.min ? lowestIs<"关闭"> : firstIs<"普通">)
         .needs(pictureNeeds);
 }
 

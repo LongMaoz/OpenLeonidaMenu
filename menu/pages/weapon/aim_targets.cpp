@@ -118,7 +118,7 @@ class Crowd {
 } // namespace
 
 TargetRules targetRules;
-const char *const aimPartNames[] = {"Head", "Body", nullptr};
+const char *const aimPartNames[] = {"头部", "身体", nullptr};
 
 Gaze Gaze::now() {
     const Vec3 way = cameraForward();

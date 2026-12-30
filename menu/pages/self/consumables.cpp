@@ -100,10 +100,10 @@ constexpr CatalogEntry other[] = {
 };
 
 constexpr CatalogGroup groups[] = {
-    {.name = "Food", .entries = food},
+    {.name = "食物", .entries = food},
     {.name = "饮料", .entries = drinks},
     {.name = "医疗及装甲", .entries = medical},
-    {.name = "Other", .entries = other},
+    {.name = "其他", .entries = other},
 };
 
 const char *gameNameOf(const CatalogEntry &entry) {

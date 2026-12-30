@@ -249,7 +249,7 @@ constexpr Item items[] = {
     Section("行为"),
     NearbySwitch::item<coming>("到我这里来", needs<nearbyPick::needed, natives::pedWalkTo>)
         .about("他们会一直跑向你，直到你把它关掉"),
-    NearbySwitch::item<following>("Follow me", needs<nearbyPick::needed, Person::followNeeds>)
+    NearbySwitch::item<following>("跟随我", needs<nearbyPick::needed, Person::followNeeds>)
         .about("他们像朋友一样与你同行"),
     action<pick, walkAway>("走开", needs<nearbyPick::needed, menu::natives::pedWander>)
         .about("他们继续他们的一天"),
@@ -265,7 +265,7 @@ constexpr Item items[] = {
     action<pick, calmDown>("冷静下来", fightItemNeeds).about("结束战斗以及你还让他们做什么"),
     Section("伤害"),
     action<pick, kill>("杀", needs<nearbyPick::needed, natives::entitySetHealth>),
-    action<pick, nearbyActs::explode>("Explode", needs<nearbyPick::needed, natives::pedExplosion>),
+    action<pick, nearbyActs::explode>("爆炸", needs<nearbyPick::needed, natives::pedExplosion>),
     action<pick, nearbyActs::setOnFire>("放火烧", needs<nearbyActs::burnNeeds>),
     action<pick, nearbyActs::putOut>("把火扑灭", needs<nearbyActs::burnNeeds>),
     Action("射向天空", [] { pick.each([](const Entity &entity) { launch.start(entity); }); })
@@ -282,15 +282,15 @@ constexpr Item items[] = {
                               needs<nearbyPick::needed, carriedNeeds, menu::natives::pedRemoveItem>)
         .about("他们携带的一切"),
     Section("开关"),
-    NearbySwitch::item<frozen>("Freeze", needs<nearbyPick::needed, natives::entityFreeze>).about("他们无法移动"),
-    NearbySwitch::item<invincible>("Invincible", needs<nearbyPick::needed, Entity::invincibleNeeds>)
+    NearbySwitch::item<frozen>("冻结", needs<nearbyPick::needed, natives::entityFreeze>).about("他们无法移动"),
+    NearbySwitch::item<invincible>("无敌", needs<nearbyPick::needed, Entity::invincibleNeeds>)
         .about("没有什么能伤害他们"),
-    NearbySwitch::item<invisible>("Invisible", needs<nearbyPick::needed, natives::entityVisible>),
+    NearbySwitch::item<invisible>("隐身", needs<nearbyPick::needed, natives::entityVisible>),
     Section("其他"),
     action<pick, bring>("传送到我身边",
                         needs<nearbyPick::needed, natives::entitySetPosition, menu::natives::pedLeaveVehicle>),
     action<pick, revive>("复活", needs<nearbyPick::needed, Person::reviveNeeds>).about("死去的人再次站起来"),
-    action<pick, nearbyActs::remove>("Remove", needs<nearbyPick::needed, Entity::removeNeeds>)
+    action<pick, nearbyActs::remove>("移除", needs<nearbyPick::needed, Entity::removeNeeds>)
         .about("带他们走出这个世界"),
 };
 

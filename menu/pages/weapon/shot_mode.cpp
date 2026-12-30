@@ -85,12 +85,12 @@ void attract(const Entity &entity, const Vec3 &place) {
 } // namespace
 
 const char *const shotModeNames[] = {
-    "Off",   "Remove",     "Push", "复活",        "维修", "抓钩",
-    "Paint", "Open doors", "复制", "随机对象", "Magnet", nullptr,
+    "关闭",   "移除",     "推开", "复活",        "维修", "抓钩",
+    "车漆", "打开车门", "复制", "随机对象", "磁铁", nullptr,
 };
 
 int32_t magnetTarget;
-const char *const magnetTargetNames[] = {"Everything", "Vehicles", "People", "Animals", nullptr};
+const char *const magnetTargetNames[] = {"全部", "载具", "人物", "动物", nullptr};
 
 void useShotMode(ShotMode mode, const RayEnd &end) {
     constexpr float pushSpeed = 25.0F;

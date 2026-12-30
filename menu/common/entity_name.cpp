@@ -23,9 +23,9 @@ const char *listedName(const Entity &entity) {
 const char *kindOf(const Entity &entity) {
     switch (entity.kind()) {
     case EntityKind::Vehicle:
-        return "Vehicle";
+        return "载具";
     case EntityKind::Person:
-        return entity.asPerson().isAnimal() ? "Animal" : "人物";
+        return entity.asPerson().isAnimal() ? "动物" : "人物";
     default:
         return "物体";
     }

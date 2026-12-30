@@ -5,7 +5,7 @@
 
 namespace ol {
 
-const char *const particleColors[] = {"Natural", "Red", "Green", "Blue", "Purple", "金子", "Rainbow", nullptr};
+const char *const particleColors[] = {"自然", "红色", "绿色", "蓝色", "紫色", "金色", "彩虹", nullptr};
 
 namespace {
 

@@ -202,7 +202,7 @@ RowUse useHotkey(const RowPath &path) {
         TextWriter out(text);
         out.append(use.item->label(), ": ");
         if (use.item->kind() == ItemKind::Toggle) {
-            out.append(use.item->toggle() ? "On" : "Off");
+            out.append(use.item->toggle() ? "开启" : "关闭");
         } else {
             writeItemValue(*use.item, out);
         }

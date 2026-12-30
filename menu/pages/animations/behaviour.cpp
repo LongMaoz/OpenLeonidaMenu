@@ -15,7 +15,7 @@ constexpr CatalogEntry thing(const char *name, const char *gameName) {
 
 constexpr CatalogEntry standing[] = {
     thing("等待", "stand_wait"),
-    thing("Smoke", "stand_smoke"),
+    thing("烟雾", "stand_smoke"),
     thing("抽烟斗", "stand_smoke_pipe"),
     thing("喝", "stand_drink"),
     thing("喝酒，喝醉了", "stand_drink_drunk"),

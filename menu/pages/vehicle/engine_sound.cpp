@@ -150,5 +150,5 @@ void writeEngineSound(TextWriter &out) {
     }
     const bool isBorrowed = vehicle == borrowed.vehicle && borrowed.model != static_cast<VehicleModel>(vehicle.model());
     const VehicleInfo *const info = isBorrowed ? infoOf(borrowed.model) : nullptr;
-    out.append(info ? nameOf(*info) : "Its own");
+    out.append(info ? nameOf(*info) : "原厂");
 }

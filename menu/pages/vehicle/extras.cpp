@@ -277,7 +277,7 @@ constexpr Item drivingHelpItems[] = {
             needs<menu::natives::pedDriveTo, natives::pedStopTasks, menu::natives::pedSeat, menu::addresses::waypoint>)
         .about("坐在方向盘上：游戏为您驾驶并在您到达时停止"),
     Number("限速器", stunts::speedLimit, stunts::speedLimits, " km/h")
-        .shows(lowestIs<"Off">)
+        .shows(lowestIs<"关闭">)
         .needs(moveNeeds)
         .about("您的载具永远不会比这更快"),
 };

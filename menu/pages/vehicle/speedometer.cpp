@@ -23,7 +23,7 @@ constexpr TextBox boxes[] = {
 } // namespace
 
 int32_t unit;
-const char *const unitNames[] = {"Off", "km/h", "mph", nullptr};
+const char *const unitNames[] = {"关闭", "km/h", "mph", nullptr};
 
 int32_t place;
 const char *const placeNames[] = {

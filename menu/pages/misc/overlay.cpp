@@ -190,7 +190,7 @@ void drawPolice() {
     TextWriter out(status);
     uint32_t color = good;
     if (stars == 0 && !menu::natives::policeActive.call<bool>(player, 0, 1)) {
-        out.append("Calm");
+        out.append("平稳");
     } else {
         if (stars > 0) {
             out.append(stars, stars == 1 ? "星星，" : "星星,");

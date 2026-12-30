@@ -289,7 +289,7 @@ void WheelObjects::updateSlice(SliceObjects &objects, const Slice &slice, const 
     if (item.kind() == ItemKind::Toggle && item.isAvailable()) {
         const bool isOn = item.toggle();
         lines[size++] = {
-            .text = isOn ? "On" : "Off",
+            .text = isOn ? "开启" : "关闭",
             .size = sized(whole * 0.73F),
             .color = isOn ? colors.state : colors.disabled,
             .font = font,
@@ -354,7 +354,7 @@ void WheelObjects::update() {
     const Item *const item = chosen >= 0 && chosen < size ? wheelView.slices[chosen].load() : nullptr;
     writeWheelNotes(first, second, wheelView.mode.load(), item);
     TextSpan title = {
-        .text = item ? item->label() : "Quick wheel",
+        .text = item ? item->label() : "快捷轮盘",
         .size = sized(static_cast<float>(look_.titleStyle.size)),
         .color = look_.title,
         .font = look_.titleStyle.font,
@@ -385,7 +385,7 @@ void WheelObjects::showChanged(const Item &item) {
     TextWriter out(text);
     out.append(item.label(), ": ");
     if (item.kind() == ItemKind::Toggle) {
-        out.append(item.toggle() ? "On" : "Off");
+        out.append(item.toggle() ? "开启" : "关闭");
     } else {
         writeItemValue(item, out);
     }

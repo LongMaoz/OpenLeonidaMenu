@@ -158,7 +158,7 @@ void reset() {
 } // namespace
 
 int32_t choice;
-const char *const names[] = {"Off", "暴动", "挑衅的", "清除", nullptr};
+const char *const names[] = {"关闭", "暴动", "挑衅的", "清除", nullptr};
 
 void armNearby() {
     armed.clear();
