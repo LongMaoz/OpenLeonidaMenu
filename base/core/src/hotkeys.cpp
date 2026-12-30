@@ -1,4 +1,5 @@
 #include "core/notice.hpp"
+#include "core/i18n.hpp"
 #include "core/shortcuts.hpp"
 #include "ol/game.hpp"
 
@@ -42,9 +43,9 @@ RowCopy copies[buttonCount];
 
 template <int32_t index> void showsRow(TextWriter &out) {
     if (!RowPath(saved[index])) {
-        out.append("Free");
+        out.append(zh("Free"));
     } else if (asked == index) {
-        out.append(picked ? "Replace " : "Take off ", copies[index].label, "?");
+        out.append(zh(picked ? "Replace " : "Take off "), copies[index].label, "？");
     } else {
         out.append(copies[index].label);
     }
@@ -96,14 +97,14 @@ void choose(const Item &item) {
         showNotice("Triangle on any row of the menu gives it a hotkey");
     } else if (now && now != picked && asked != index) {
         asked = index;
-        say("Press Cross again to ", picked ? "replace" : "take off", " what is there");
+        say(zh("Press Cross again to "), picked ? "替换" : "脱下", zh(" what is there"));
     } else if (!picked || now == picked) {
         setHotkey(index, {});
         asked = none;
-        say("R3 + R1 + ", label, " is free now");
+        say(zh("R3 + R1 + "), label, zh(" is free now"));
     } else {
         setHotkey(index, picked);
-        say("Now on R3 + R1 + ", label, "");
+        say(zh("Now on R3 + R1 + "), label, "");
         requestBack();
     }
 }
@@ -134,7 +135,7 @@ Page hotkeyPickPage = {
 
 void pickHotkeyFor(const RowPath &path, const char *label) {
     picked = path;
-    TextWriter(pickTitle).append("Hotkey: ", label);
+    TextWriter(pickTitle).append(zh("Hotkey: "), label);
     requestPage(hotkeyPickPage);
 }
 

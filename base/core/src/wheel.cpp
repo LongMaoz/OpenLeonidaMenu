@@ -381,7 +381,7 @@ void avoidOpenCombo(uint32_t openCombo) {
         buttonChoice = wrap(buttonChoice + (goesBack ? -1 : 1), size);
         if (!isByPlayer) {
             char text[96];
-            showNotice(TextWriter(text).append("The quick wheel is on ", buttonNames[buttonChoice], " now").text());
+            showNotice(TextWriter(text).append(zh("The quick wheel is on "), buttonNames[buttonChoice], zh(" now")).text());
         }
     }
     choiceBefore = buttonChoice;

@@ -1,4 +1,5 @@
 #include "self/wardrobe.hpp"
+#include "core/i18n.hpp"
 
 #include "bodyguard/bodyguard.hpp"
 #include "bodyguard/lookalike.hpp"
@@ -741,8 +742,8 @@ bool isAboutPlayer() {
 
 void writeSavedOutfit(TextWriter &out, int32_t slot) {
     const SavedOutfit &outfit = outfits[slot];
-    out.append("Outfit ", slot + 1, outfit.madeFor() == MadeFor::Women ? " (for women, " : " (for men, ");
-    out.append(outfit.size(), " pieces)");
+    out.append("服装 ", slot + 1, outfit.madeFor() == MadeFor::Women ? "（女，" : "（男，");
+    out.append(outfit.size(), " 件）");
 }
 
 constinit SavedList<count(outfits)> outfitList({

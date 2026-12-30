@@ -1,4 +1,5 @@
 #include "misc/misc.hpp"
+#include "core/i18n.hpp"
 
 using namespace ol;
 
@@ -137,7 +138,7 @@ void writeDegrees(TextWriter &out, int32_t degrees) {
     if (degreeUnit == 0) {
         out.append(degrees, " \u00b0C");
     } else {
-        out.append((degrees * 9 / 5) + 32, " \u00b0F");
+        out.append((degrees * 9 / 5) + 32, zh(" \u00b0F"));
     }
 }
 
@@ -156,7 +157,7 @@ void drawSensor(Sensor &sensor, const char *name, void (*write)(TextWriter &out,
         out.append("--");
     }
     const TextSpan spans[] = {
-        {.text = name, .size = 26, .color = 0xD2D2D2},
+        {.text = zh(name), .size = 26, .color = 0xD2D2D2},
         {.text = number, .size = 32, .color = sensor.color()},
     };
     showOverlayText(box, spans);
@@ -190,22 +191,22 @@ void drawPolice() {
     TextWriter out(status);
     uint32_t color = good;
     if (stars == 0 && !menu::natives::policeActive.call<bool>(player, 0, 1)) {
-        out.append("Calm");
+        out.append(zh("Calm"));
     } else {
         if (stars > 0) {
-            out.append(stars, stars == 1 ? " star, " : " stars, ");
+            out.append(stars, zh(stars == 1 ? " star, " : " stars, "));
         }
         const auto hidden = menu::natives::policeHiddenTime.call<float>(player, 0, 1);
         if (hidden > lostSight) {
-            out.append("searching for you, ", static_cast<int32_t>(hidden), " s");
+            out.append(zh("searching for you, "), static_cast<int32_t>(hidden), zh(" s"));
             color = fair;
         } else {
-            out.append("chasing you");
+            out.append(zh("chasing you"));
             color = poor;
         }
     }
     const TextSpan spans[] = {
-        {.text = "POLICE  ", .size = 26, .color = 0xD2D2D2},
+        {.text = zh("POLICE  "), .size = 26, .color = 0xD2D2D2},
         {.text = status, .size = 32, .color = color},
     };
     showOverlayText(box, spans);
@@ -231,9 +232,9 @@ void drawRate() {
     } else {
         numberText.appendFixed(meter.milliseconds(), 1);
     }
-    unitText.append(showRate ? "  FPS" : "  ms");
+    unitText.append(showRate ? zh("  FPS") : zh("  ms"));
     if (showRate && showFrameTime && rate > 0) {
-        unitText.append("  ").appendFixed(meter.milliseconds(), 1).append(" ms");
+        unitText.append("  ").appendFixed(meter.milliseconds(), 1).append(zh(" ms"));
     }
     const TextSpan spans[] = {
         {.text = number, .size = 46, .color = colorOf(rate)},

@@ -1,4 +1,5 @@
 #include "vehicle/devices.hpp"
+#include "core/i18n.hpp"
 #include "vehicle/rainbow_neon.hpp"
 #include "vehicle/vehicle.hpp"
 
@@ -146,9 +147,9 @@ void frame() {
 
 void writeDoor(TextWriter &out) {
     if (door == 0) {
-        out.append("All doors");
+        out.append(zh("All doors"));
     } else {
-        out.append("Door ", door);
+        out.append(zh("Door "), door);
     }
 }
 

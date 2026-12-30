@@ -1,4 +1,5 @@
 #include "self/body_shape.hpp"
+#include "core/i18n.hpp"
 
 #include "common/parts.hpp"
 #include "common/saved_list.hpp"
@@ -413,8 +414,8 @@ void useBody(int32_t slot) {
 }
 
 void writeBody(TextWriter &out, int32_t slot) {
-    constexpr const char *owners[characterCount] = {" (for women)", " (for men)"};
-    out.append("Body ", slot + 1, owners[savedBodies[slot].character()]);
+    constexpr const char *owners[characterCount] = {"（女）", "（男）"};
+    out.append("体型 ", slot + 1, owners[savedBodies[slot].character()]);
 }
 
 constexpr const OffsetId *bodyNeeds = needs<outfitNeeds, partListNeeds, shapeNeeds>;

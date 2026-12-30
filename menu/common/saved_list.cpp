@@ -1,4 +1,5 @@
 #include "common/saved_list.hpp"
+#include "core/i18n.hpp"
 
 using namespace ol;
 
@@ -107,6 +108,6 @@ void SavedSlots::saveNew() {
     slots_[slot].name[0] = '\0';
     writeLabels();
     char text[sizeof(SlotName) + 16];
-    TextWriter(text).append("Saved: ", slots_[slot].label);
+    TextWriter(text).append(zh("Saved: "), slots_[slot].label);
     showHelp(text);
 }

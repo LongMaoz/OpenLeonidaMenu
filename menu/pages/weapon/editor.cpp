@@ -327,7 +327,7 @@ class OptionList {
             if (part.slot == slot && size_ < room_.size() && !nameOf(part)) {
                 Option &added = room_[size_++];
                 added.part = part;
-                TextWriter(added.name).append("Type ", ++number);
+                TextWriter(added.name).append("类型 ", ++number);
             }
         }
     }

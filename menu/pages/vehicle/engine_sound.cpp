@@ -1,4 +1,5 @@
 #include "vehicle/engine_sound.hpp"
+#include "core/i18n.hpp"
 #include "vehicle/engine_sound_abi.hpp"
 
 #include "common/entity_data.hpp"
@@ -120,7 +121,7 @@ void useOwn() {
 
 void useEngineOf(const CatalogEntry &entry) {
     char text[128];
-    TextWriter(text).append("Your vehicle now sounds like: ", entry.name);
+    TextWriter(text).append(zh("Your vehicle now sounds like: "), entry.name);
     useEngineOf(Player::current().vehicle(), vehicleOf(entry), text);
 }
 

@@ -1,4 +1,5 @@
 #include "core/shortcuts.hpp"
+#include "core/i18n.hpp"
 
 #include "core/notice.hpp"
 #include "core/pins.hpp"
@@ -62,7 +63,7 @@ void RowCopy::update(const RowPath &from) {
     looksUp = nullptr;
     own = {};
     if (!isThere) {
-        TextWriter(label).append(path.name(), " (gone)");
+        TextWriter(label).append(path.name(), zh(" (gone)"));
         item = Info(label, nullptr);
         picture = {};
         return;
@@ -183,7 +184,7 @@ void showsWheel(TextWriter &out) {
         out.append(notForNumbers);
         return;
     }
-    out.append(wheelRows.find(added) ? "On" : "Off", ", ", wheelRows.size(), " of ", mostOnWheel, " used");
+    out.append(wheelRows.find(added) ? "开" : "关", "，", wheelRows.size(), " / ", mostOnWheel, " 已使用");
 }
 
 Item items[4];
@@ -269,8 +270,10 @@ void showAddTo(Navigation &navigation) {
         }
         isAtOnce = isUsedAtOnce(*row.item);
         TextWriter(addedLabel).append(row.item->label());
-        TextWriter(title).append("Add to: ", addedLabel);
-        TextWriter(pinLabel).append("Pin to top of ", row.on.page->title);
+        TextWriter(title).append(zh("Add to: "), addedLabel);
+        TextWriter pinOut(pinLabel);
+        pinOut.append(zh("Pin to top of "));
+        writeZh(pinOut, row.on.page->title);
     }
     navigation.show(addToPage);
 }

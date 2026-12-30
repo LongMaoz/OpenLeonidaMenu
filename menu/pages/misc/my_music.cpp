@@ -1,4 +1,5 @@
 #include "misc/my_music.hpp"
+#include "core/i18n.hpp"
 
 #include "misc/radio_songs.hpp"
 
@@ -130,7 +131,7 @@ class MyMusic {
         }
         if (Music::songCount() == 0) {
             char text[96];
-            TextWriter(text).append("Put songs into ", files::music, " first.");
+            TextWriter(text).append(zh("Put songs into "), files::music, zh(" first."));
             showProblem(text);
             return false;
         }
