@@ -1,5 +1,5 @@
 #include "self/body_shape.hpp"
-#include "core/i18n.hpp"
+#include "ol/i18n.hpp"
 
 #include "common/parts.hpp"
 #include "common/saved_list.hpp"
