@@ -1,0 +1,56 @@
+# Builds OpenLeonidaMenu on GitHub with the PS5 payload SDK built from source (master branch),
+# the way the upstream author builds it, instead of the v0.50 release zip.
+name: zh-build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [leonida-menu-070, leonida-menu]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install LLVM 18.1.8 (same version as the official release build)
+        run: |
+          wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg
+          echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/noble/ llvm-toolchain-noble-18 main" | sudo tee /etc/apt/sources.list.d/llvm18.list
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang-18 lld-18 llvm-18 cmake make wget zip
+          for b in clang clang++ ld.lld llvm-objcopy llvm-nm llvm-config llvm-ar; do
+            sudo ln -sf "/usr/lib/llvm-18/bin/$b" "/usr/local/bin/$b"
+          done
+          clang++ --version | head -2
+          ld.lld --version
+
+      - name: Build PS5 payload SDK from master
+        run: |
+          git clone --depth 1 https://github.com/ps5-payload-dev/sdk.git /tmp/sdk-src
+          echo "SDK commit: $(git -C /tmp/sdk-src rev-parse HEAD)"
+          export DESTDIR="$RUNNER_TEMP/ps5-payload-sdk"
+          export PS5_PAYLOAD_SDK="$DESTDIR"
+          mkdir -p "$DESTDIR"
+          make -C /tmp/sdk-src install
+          (cd /tmp/sdk-src && ./libcxx.sh)
+          ls "$DESTDIR/target/lib" | head -30
+
+      - name: Build payload
+        env:
+          PS5_PAYLOAD_SDK: ${{ runner.temp }}/ps5-payload-sdk
+          LLVM_CONFIG: /usr/lib/llvm-18/bin/llvm-config
+        run: |
+          make release
+          ls -l build/release/
+          sha256sum build/release/*.elf
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openleonidamenu-070-sdkmaster-elf
+          path: build/release/*.elf
+          if-no-files-found: error
